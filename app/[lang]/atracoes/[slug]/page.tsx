@@ -7,6 +7,7 @@ import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
+import { bookingUrl } from "@/lib/booking";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -134,7 +135,7 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
                 </div>
               ))}
             </div>
-            <a href="#" className="ad-card-cta" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "54px", marginTop: "30px", background: "#C79A6A", color: "#FFFFFF", textDecoration: "none", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", transition: "filter .15s ease" }}>{dict.atracaoDetail.cardCta}</a>
+            <a href={bookingUrl(lang)} target="_blank" rel="noopener noreferrer" className="ad-card-cta" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "54px", marginTop: "30px", background: "#C79A6A", color: "#FFFFFF", textDecoration: "none", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", transition: "filter .15s ease" }}>{dict.atracaoDetail.cardCta}</a>
           </div>
         </div>
       </section>
@@ -165,7 +166,7 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
           {/* DIREITA: sidebar sticky */}
           <aside>
             <div className="ad-sidebar-sticky" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-              <a href="#" className="ad-side-1" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "11px", width: "100%", height: "56px", background: "#C79A6A", color: "#FFFFFF", textDecoration: "none", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", transition: "filter .15s ease" }}>
+              <a href={bookingUrl(lang)} target="_blank" rel="noopener noreferrer" className="ad-side-1" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "11px", width: "100%", height: "56px", background: "#C79A6A", color: "#FFFFFF", textDecoration: "none", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", transition: "filter .15s ease" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 10h18M8 2v4M16 2v4" /></svg>
                 {dict.atracaoDetail.sideReservar}
               </a>

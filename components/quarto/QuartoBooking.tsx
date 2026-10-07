@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { useDict } from "@/components/i18n/LocaleProvider";
-import { BOOKING_BASE, buildBookingUrl } from "@/lib/booking";
+import { bookingUrl } from "@/lib/booking";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 // Calendario/hóspedes/noites portado 1:1 del script de Quarto.dc.html.
 // Los nombres de meses (MES/MESES) ahora vienen del diccionario (i18n).
@@ -29,6 +30,7 @@ const cellBase: CSSProperties = {
 type Which = "checkin" | "checkout";
 
 export default function QuartoBooking() {
+  const lang = useLocale();
   // Estado inicial: hoje / hoje+1 (igual que o export).
   const [checkin, setCheckin] = useState(() => iso(new Date()));
   const [checkout, setCheckout] = useState(() => iso(new Date(Date.now() + 86400000)));
@@ -212,7 +214,7 @@ export default function QuartoBooking() {
       </div>
 
       <a
-        href={mounted ? buildBookingUrl(checkin, checkout, guests) : BOOKING_BASE}
+        href={mounted ? bookingUrl(lang, { checkin, checkout, guests }) : bookingUrl(lang)}
         target="_blank"
         rel="noopener noreferrer"
         className="qbk-cta"

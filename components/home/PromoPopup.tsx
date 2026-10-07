@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { RESERVA_DIRETA_10_BOOKING_URL } from "@/lib/booking";
+import { bookingUrl } from "@/lib/booking";
 import { PROMO_POPUP } from "@/lib/promos";
 
 // Pop-up promocional de la Home. Imagen localizada (pt/es/en), con título/alt
 // SEO semántico. Al hacer click lleva al motor de reservas con el cupón
-// CATARATAS10 ya aplicado (RESERVA_DIRETA_10_BOOKING_URL). Se muestra SIEMPRE
+// CATARATAS10 ya aplicado (es el defaultCoupon de lib/booking.ts). Se muestra SIEMPRE
 // que se carga la Home (primera visita y cada refresh).
 //
 // El interruptor y la ruta de la imagen viven en lib/promos.ts (PROMO_POPUP),
@@ -108,7 +108,7 @@ export default function PromoPopup() {
           ×
         </button>
         <a
-          href={RESERVA_DIRETA_10_BOOKING_URL}
+          href={bookingUrl(lang)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={close}

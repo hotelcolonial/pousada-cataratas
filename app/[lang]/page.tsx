@@ -10,7 +10,7 @@ import { isLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { format } from "@/i18n/format";
 import { pageMeta } from "@/i18n/seo";
-import { BOOKING_BASE } from "@/lib/booking";
+import { bookingUrl } from "@/lib/booking";
 import { promosAtivas, promosDestaque, promoTexto, PROMO_BTN_BG } from "@/lib/promos";
 import PromoCard from "@/components/promo/PromoCard";
 import type { Metadata } from "next";
@@ -127,7 +127,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               {dict.home.heroTitleB}
             </h1>
             <a
-              href={BOOKING_BASE}
+              href={bookingUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="pc-hero-cta"
@@ -478,7 +478,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <div className="pc-pay-chip">{dict.home.bnrPix}</div>
             </div>
             <a
-              href={BOOKING_BASE}
+              href={bookingUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="pc-bnr-cta"

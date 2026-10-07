@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useDict } from "@/components/i18n/LocaleProvider";
 import { locales, localePath, type Locale } from "@/i18n/config";
-import { BOOKING_BASE } from "@/lib/booking";
+import { bookingUrl } from "@/lib/booking";
 import { WHATSAPP_HREF } from "@/lib/whatsapp";
 
 // Enlaces de navegación — mismos labels que el export (Header.dc.html).
@@ -55,7 +55,7 @@ export default function Header() {
                   ? "blog"
                   : "inicio";
 
-  const reserveHref = BOOKING_BASE;
+  const reserveHref = bookingUrl(routeLang);
   const waHref = WHATSAPP_HREF;
   // Selector de idioma: PT · ES · EN. Al elegir, guarda la preferencia en la
   // cookie NEXT_LOCALE y navega a la MISMA página en el idioma elegido

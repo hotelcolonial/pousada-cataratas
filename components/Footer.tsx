@@ -4,6 +4,7 @@ import CookiePreferencesLink from "@/components/cookies/CookiePreferencesLink";
 import TripAdvisorBadge from "@/components/TripAdvisorBadge";
 import { privacyPolicy } from "@/lib/legal";
 import { WHATSAPP_HREF } from "@/lib/whatsapp";
+import { bookingUrl } from "@/lib/booking";
 
 // Icono de WhatsApp — mismo path del export (Footer.dc.html).
 const WA_PATH =
@@ -89,7 +90,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
                 fontSize: "14.5px",
               }}
             >
-              <a href="#" className="pcf-link">
+              <a href={bookingUrl(lang)} target="_blank" rel="noopener noreferrer" className="pcf-link">
                 {f.linkReservar}
               </a>
               <a href={localePath(lang, "/grupos")} className="pcf-link">

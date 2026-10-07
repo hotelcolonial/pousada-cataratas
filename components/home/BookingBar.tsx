@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { useDict } from "@/components/i18n/LocaleProvider";
-import { BOOKING_BASE, buildBookingUrl } from "@/lib/booking";
+import { bookingUrl } from "@/lib/booking";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 // Lógica de calendario/hóspedes portada 1:1 del script de la Home.
 // Los nombres de meses (MES/MESES) ahora vienen del diccionario (i18n).
@@ -29,6 +30,7 @@ const cellBase: CSSProperties = {
 type Which = "checkin" | "checkout";
 
 export default function BookingBar() {
+  const lang = useLocale();
   // Estado inicial: hoje / hoje+1 (padrão do formulário de reserva).
   const [checkin, setCheckin] = useState(() => iso(new Date()));
   const [checkout, setCheckout] = useState(() => iso(new Date(Date.now() + 86400000)));
@@ -258,7 +260,7 @@ export default function BookingBar() {
         </div>
 
         <a
-          href={mounted ? buildBookingUrl(checkin, checkout, guests) : BOOKING_BASE}
+          href={mounted ? bookingUrl(lang, { checkin, checkout, guests }) : bookingUrl(lang)}
           target="_blank"
           rel="noopener noreferrer"
           className="pc-bk-cta"
