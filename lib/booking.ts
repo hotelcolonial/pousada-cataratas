@@ -2,8 +2,9 @@
 // Todo link para o motor de reservas do site sai de `bookingUrl()` (abaixo). Nenhum
 // componente monta URLs do motor à mão.
 //
-// Hoje: Omnibees, provisório, por causa de um erro no motor Niara.
-// 👉 Para volver a Niara, cambiar provider a 'niara'.
+// Hoje: Niara (de volta desde 08/10/2026). O Omnibees foi usado provisoriamente
+// enquanto o Niara estava com erro; a configuração dele fica guardada abaixo.
+// 👉 Para usar Omnibees de novo, cambiar provider a 'omnibees'.
 //
 // O cupom `defaultCoupon` (o mesmo do pop-up "Reserve direto e ganhe 10% OFF") vai
 // em TODOS os links: no Omnibees como `Code`, no Niara como `promoCode`. Uma promo
@@ -13,8 +14,8 @@ import type { Locale } from "@/i18n/config";
 export type BookingProvider = "omnibees" | "niara";
 
 export const BOOKING_CONFIG = {
-  // Para volver a Niara, cambiar provider a 'niara'.
-  provider: "omnibees" as BookingProvider,
+  // "niara" (padrão) ou "omnibees" (reserva, só se o Niara voltar a falhar).
+  provider: "niara" as BookingProvider,
 
   /** Cupom aplicado em todos os links do motor (CATARATAS10 = 10% OFF reservando direto). */
   defaultCoupon: "CATARATAS10",
@@ -27,7 +28,7 @@ export const BOOKING_CONFIG = {
     base: "https://reservar.pousadacataratas.com.br/hotels/HOTEL_OMNI_53217",
   },
 
-  // Motor Omnibees. Modelo:
+  // Motor Omnibees (guardado, sem uso enquanto provider = "niara"). Modelo:
   //   https://book.omnibees.com/hotelresults?c=7957&q=53217&hotel_folder=&NRooms=1
   //     &CheckIn=DDMMAAAA&CheckOut=DDMMAAAA&ad=2&ch=0&ag=&Code=CUPOM&lang=pt-BR&currencyId=16
   // Testado (07/10/2026): pt-BR, es-ES e en-US funcionam; sem datas o motor abre
@@ -62,7 +63,7 @@ const ddmmaaaa = (iso?: string) => {
   return m ? `${m[3]}${m[2]}${m[1]}` : "";
 };
 
-/** Link do motor de Niara (mantido para quando voltarmos a ele). */
+/** Link do motor de Niara. */
 export function niaraUrl({ checkin, checkout, guests, children, promoCode }: BookingOffer = {}) {
   const params: string[] = [];
   if (checkout) params.push(`endDate=${checkout}`);
