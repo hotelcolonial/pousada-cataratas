@@ -699,9 +699,12 @@ export type ProdutoDetail = {
   // Alt/título SEO específico de la foto (opcional). Si no se define, se usa el
   // texto genérico dict.alt.produtoFoto.
   fotoAlt?: string;
-  // Imagem para redes sociais (og:image), opcional: a arte da promo, que não
-  // entra nas páginas do site. Sem ela, o og:image é a `foto`.
+  // Imagem para redes sociais (og:image), opcional. Sem ela, o og:image é a `foto`.
   ogImage?: string;
+  // Arte larga da promo no lugar do banner (opcional): mostra-se inteira, sem
+  // véu nem texto por cima (o nome já está na arte; o h1 continua no
+  // documento, só para leitores de ecrã e buscadores).
+  bannerArte?: { src: string; width: number; height: number; alt: string };
   // <title> e meta description próprios (opcionais). Sem eles a página usa
   // `name` + " | Pousada Cataratas" e a `desc`.
   seoTitle?: string;
@@ -880,9 +883,16 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
   },
   "reveillon-2027": {
     name: "Réveillon 2027",
+    // O topo da página é a arte larga da promo; `banner` fica só de reserva.
     banner: "/images/real/home/piscina-jardim-espreguicadeiras-pousada-cataratas-foz-do-iguacu.webp",
-    // Dentro do site, só fotos reais da pousada. A arte da promo vai apenas
-    // para as redes sociais (og:image).
+    bannerArte: {
+      src: "/images/promos/reveillon-2027-header-pousada-cataratas-foz-do-iguacu.webp",
+      width: 1920,
+      height: 396,
+      alt: "Réveillon 2027 na Pousada Cataratas em Foz do Iguaçu: charme e tranquilidade para a sua virada, quartos para até 5 pessoas e 1 criança de até 10 anos grátis",
+    },
+    // Ao lado do destaque, foto real da pousada. A arte vertical da promo vai
+    // no card (lib/promos.ts) e no og:image.
     foto: "/images/real/home/piscina-guarda-sois-sombra-pousada-cataratas-foz-do-iguacu.webp",
     fotoAlt: "Piscina com guarda-sol e espreguiçadeiras da Pousada Cataratas em Foz do Iguaçu — promoção Réveillon 2027",
     ogImage: "/images/promos/reveillon-2027-capa-pousada-cataratas-foz-do-iguacu.webp",

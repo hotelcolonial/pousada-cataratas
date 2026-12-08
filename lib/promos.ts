@@ -71,16 +71,11 @@ export const PROMO_SAZONAL = {
     // Sem datas de estadia fixas (não é pacote): anunciada até à noite da
     // virada, 31/12/2026. No dia 01/01 sai sozinha da home e de /promocoes.
     fim: "2026-12-31",
-    // Só fotos reais da pousada (a arte da promo fica para o og:image). O card
-    // recorta em 3/4 pelo centro, onde está a piscina.
+    // O card leva a arte da promo (vertical 3/4, a mesma proporção do card:
+    // entra inteira). A miniatura da lista da home é paisagem: foto da piscina.
     imgHome: "/images/real/home/piscina-espreguicadeiras-arvores-pousada-cataratas-foz-do-iguacu.webp",
-    imgCard: "/images/real/home/piscina-guarda-sois-sombra-pousada-cataratas-foz-do-iguacu.webp",
+    imgCard: "/images/promos/reveillon-2027-capa-pousada-cataratas-foz-do-iguacu.webp",
     cor: "accent",
-    // Arte larga (1920x396) que substitui o banner do topo de /promocoes
-    // enquanto a promo estiver vigente, com link para a página da promo. O
-    // texto alternativo é `promos.sazonal.altHeader` nos dicionários. Sem
-    // `header`, /promocoes mostra o banner de sempre.
-    header: "/images/promos/reveillon-2027-header-pousada-cataratas-foz-do-iguacu.webp",
   },
 
   /** Promos de temporada que já ocuparam o lugar, com a data em que acabaram. */
@@ -101,12 +96,6 @@ export const PROMO_SAZONAL = {
 /** O slot sazonal resolvido no momento do pedido (interruptor + vigência). */
 const slotSazonal = () =>
   PROMO_SAZONAL.ativa && vigente(PROMO_SAZONAL.atual) ? PROMO_SAZONAL.atual : PROMO_SAZONAL.perene;
-
-/** A arte do topo de /promocoes, se a promo de temporada vigente tiver uma. */
-export function headerPromocoes(): { src: string; slug: string } | null {
-  const s = slotSazonal();
-  return "header" in s ? { src: s.header, slug: s.slug } : null;
-}
 
 // ------------------------------ A LISTA ------------------------------
 // A ordem daqui é a ordem em que aparecem na home e na grelha.

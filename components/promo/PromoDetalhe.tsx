@@ -72,7 +72,21 @@ export default function PromoDetalhe({
     <>
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.promocoes, path: "/promocoes" }, { name: p.name, path: `${basePath}/${slug}` }])} />
 
-      {/* ---------- BANNER: nome + gancho ---------- */}
+      {/* ---------- BANNER: nome + gancho (ou a arte larga da promo, inteira) ---------- */}
+      {p.bannerArte ? (
+        <section className="pp-banner-arte">
+          <h1 className="pp-sr">{p.name}</h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={p.bannerArte.src}
+            alt={p.bannerArte.alt}
+            width={p.bannerArte.width}
+            height={p.bannerArte.height}
+            fetchPriority="high"
+            style={{ display: "block", width: "100%", height: "auto" }}
+          />
+        </section>
+      ) : (
       <section className="pp-banner">
         <SlotImg src={p.banner} alt={format(dict.alt.produtoBanner, { name: p.name })} priority />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(20,60,122,.42) 0%,rgba(14,34,70,.66) 100%)" }} />
@@ -82,6 +96,7 @@ export default function PromoDetalhe({
           <p className="pp-banner-hook" style={{ fontSize: "17px", lineHeight: 1.5, color: "rgba(247,243,236,.92)", margin: "18px auto 0", maxWidth: "620px" }}>{p.hook}</p>
         </div>
       </section>
+      )}
 
       {/* ---------- AVISO: PROMO ENCERRADA ---------- */}
       {encerrada && (

@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
-import { headerPromocoes, promosAtivas, promoTexto } from "@/lib/promos";
+import { promosAtivas, promoTexto } from "@/lib/promos";
 import { getProdutos } from "@/lib/data";
 import PromoCard from "@/components/promo/PromoCard";
 import type { Metadata } from "next";
@@ -38,31 +38,10 @@ export default async function Promocoes({ params }: { params: Promise<{ lang: st
   const loc = isLocale(lang) ? lang : "pt";
   const produtos = getProdutos(loc);
   const dict = await getDictionary(lang);
-  const header = headerPromocoes();
   return (
     <>
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.promocoes, path: "/promocoes" }])} />
-      {/* HEADER BANNER: a arte da promo de temporada (lib/promos.ts), quando há,
-          com link para a promo; o h1 fica no documento, só para leitores de ecrã
-          e buscadores. Sem arte, o banner de sempre. */}
-      {header ? (
-        <section style={{ position: "relative", width: "100%", background: "#F3ECE0" }}>
-          <h1 style={{ position: "absolute", width: "1px", height: "1px", margin: "-1px", padding: 0, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 }}>
-            {dict.promocoesList.bannerTitle}
-          </h1>
-          <a href={localePath(lang, "/promocao/" + header.slug)} style={{ display: "block" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={header.src}
-              alt={dict.promos.sazonal.altHeader}
-              width={1920}
-              height={396}
-              fetchPriority="high"
-              style={{ display: "block", width: "100%", height: "auto" }}
-            />
-          </a>
-        </section>
-      ) : (
+      {/* HEADER BANNER */}
       <section
         style={{ position: "relative", width: "100%", height: "40vh", minHeight: "300px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", background: "#143C7A" }}
       >
@@ -72,7 +51,6 @@ export default async function Promocoes({ params }: { params: Promise<{ lang: st
           {dict.promocoesList.bannerTitle}
         </h1>
       </section>
-      )}
 
       {/* INTRO 2 COLUNAS */}
       <section className="pr-sec">

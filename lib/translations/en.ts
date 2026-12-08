@@ -555,6 +555,7 @@ export const en: LocaleContent = {
     },
     "reveillon-2027": {
       name: "New Year's Eve 2027",
+      bannerArte: { alt: "New Year's Eve 2027 at Pousada Cataratas in Foz do Iguaçu: a charming, peaceful place to ring in the New Year, rooms for up to 5 guests and 1 child up to 10 stays free" } as ProdutoDetail["bannerArte"],
       fotoAlt: "Pool with a parasol and sun loungers at Pousada Cataratas in Foz do Iguaçu — New Year's Eve 2027 offer",
       seoTitle: "New Year's Eve 2027 in Foz do Iguaçu | Pousada Cataratas",
       seoDesc: "Ring in the New Year at Pousada Cataratas: rooms for up to 5 guests, one child up to 10 stays free, and the best places to celebrate New Year's Eve in Foz do Iguaçu.",
