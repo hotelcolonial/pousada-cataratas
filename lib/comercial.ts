@@ -12,3 +12,7 @@ export const COMERCIAL_TEL_HREF = `tel:${COMERCIAL.telefone.replace(/\D/g, "")}`
 // Los saltos de línea van como CRLF, que es lo que espera el estándar mailto.
 export const comercialMailtoHref = (subject: string, body: string) =>
   `mailto:${COMERCIAL.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
+
+// Site do grupo Méritum Hotéis: o logo Méritum (header, menu mobile e rodapé)
+// leva para aqui, numa aba nova.
+export const MERITUM_URL = "https://www.meritumhoteis.com.br/";

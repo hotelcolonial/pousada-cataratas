@@ -6,6 +6,7 @@ import { useLocale, useDict } from "@/components/i18n/LocaleProvider";
 import { locales, localePath, type Locale } from "@/i18n/config";
 import { bookingUrl } from "@/lib/booking";
 import { WHATSAPP_HREF } from "@/lib/whatsapp";
+import { MERITUM_URL } from "@/lib/comercial";
 
 // Enlaces de navegación — mismos labels que el export (Header.dc.html).
 // Los href apuntan a las rutas de Next (antes eran *.dc.html).
@@ -131,13 +132,15 @@ export default function Header() {
           clipPath: "polygon(0 0, 100% 0, calc(100% - 32px) 100%, 0 100%)",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/meritum-hoteis-logo.webp"
-          alt={dict.header.meritumAlt}
-          title={dict.header.meritumTitle}
-          style={{ height: "56px", width: "auto", display: "block" }}
-        />
+        <a href={MERITUM_URL} target="_blank" rel="noopener" style={{ display: "block" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/meritum-hoteis-logo.webp"
+            alt={dict.header.meritumAlt}
+            title={dict.header.meritumTitle}
+            style={{ height: "56px", width: "auto", display: "block" }}
+          />
+        </a>
       </div>
 
       {/* ===== FILA 1: faixa superior com os dados de contato =====
@@ -387,13 +390,15 @@ export default function Header() {
                   style={{ height: "40px", width: "auto", display: "block" }}
                 />
                 <span aria-hidden style={{ width: "1px", height: "26px", background: "rgba(20,33,51,.16)" }} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/meritum-hoteis-logo.webp"
-                  alt="Méritum Hotéis — grupo do qual a Pousada Cataratas faz parte"
-                  title="Um hotel do grupo Méritum Hotéis"
-                  style={{ height: "34px", width: "auto", display: "block" }}
-                />
+                <a href={MERITUM_URL} target="_blank" rel="noopener" style={{ display: "block" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/meritum-hoteis-logo.webp"
+                    alt="Méritum Hotéis — grupo do qual a Pousada Cataratas faz parte"
+                    title="Um hotel do grupo Méritum Hotéis"
+                    style={{ height: "34px", width: "auto", display: "block" }}
+                  />
+                </a>
               </div>
               <button
                 onClick={() => setMenuOpen(false)}

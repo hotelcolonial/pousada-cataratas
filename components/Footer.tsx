@@ -4,6 +4,7 @@ import CookiePreferencesLink from "@/components/cookies/CookiePreferencesLink";
 import TripAdvisorBadge from "@/components/TripAdvisorBadge";
 import { privacyPolicy } from "@/lib/legal";
 import { WHATSAPP_HREF } from "@/lib/whatsapp";
+import { MERITUM_URL } from "@/lib/comercial";
 import { bookingUrl } from "@/lib/booking";
 
 // Icono de WhatsApp — mismo path del export (Footer.dc.html).
@@ -26,13 +27,15 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
                 style={{ height: "42px", width: "auto", display: "block" }}
               />
               <span aria-hidden style={{ width: "1px", height: "26px", background: "rgba(20,33,51,.16)" }} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/meritum-hoteis-logo.webp"
-                alt={f.meritumAlt}
-                title={f.meritumTitle}
-                style={{ height: "34px", width: "auto", display: "block" }}
-              />
+              <a href={MERITUM_URL} target="_blank" rel="noopener" style={{ display: "block" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/meritum-hoteis-logo.webp"
+                  alt={f.meritumAlt}
+                  title={f.meritumTitle}
+                  style={{ height: "34px", width: "auto", display: "block" }}
+                />
+              </a>
             </div>
             <p
               style={{
