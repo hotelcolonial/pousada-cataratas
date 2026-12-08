@@ -1,6 +1,7 @@
 import "./artigo.css";
 import ContatoStrip from "@/components/ContatoStrip";
-import { artigoDetails, getArtigos, getBlogPosts, getArtigoTags, getArtigoCategories, getArtigoRecent, getArtigoRelated } from "@/lib/data";
+import BeneficioIcone from "@/components/promo/BeneficioIcone";
+import { type ArtigoBlock, artigoDetails, getArtigos, getBlogPosts, getArtigoTags, getArtigoCategories, getArtigoRecent, getArtigoRelated } from "@/lib/data";
 import { isLocale, locales, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { pageMeta } from "@/i18n/seo";
@@ -99,19 +100,38 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
             {a.body.map((b, i) => {
               if (b.type === "h2") return <h2 key={i} className="ar-h2">{b.text}</h2>;
               if (b.type === "h3") return <h3 key={i} className="ar-h3">{b.text}</h3>;
-              if (b.type === "lugar")
+              if (b.type === "lugar") {
+                // Lugares seguidos formam uma só grelha de cards; o primeiro
+                // da sequência desenha todos e os seguintes não renderizam.
+                if (i > 0 && a.body[i - 1].type === "lugar") return null;
+                const seq: Extract<ArtigoBlock, { type: "lugar" }>[] = [];
+                for (let j = i; j < a.body.length; j++) {
+                  const x = a.body[j];
+                  if (x.type !== "lugar") break;
+                  seq.push(x);
+                }
                 return (
-                  <div key={i}>
-                    <h3 className="ar-h3">{b.nome}</h3>
-                    <p className="ar-p" style={{ marginTop: "12px" }}>{b.text}</p>
-                    <p className="ar-lugar">
-                      {dict.artigo.telefone}: <a href={`tel:+55${b.tel.replace(/\D/g, "")}`} className="ar-tel">{b.tel}</a>
-                      {b.horario.map((h) => (
-                        <span key={h} style={{ display: "block" }}>{h}</span>
-                      ))}
-                    </p>
+                  <div key={i} className="ar-lugares">
+                    {seq.map((l) => (
+                      <div key={l.nome} className="ar-lugar-card">
+                        {l.icone && (
+                          <span style={{ color: "#C79A6A", display: "flex" }}>
+                            <BeneficioIcone nome={l.icone} />
+                          </span>
+                        )}
+                        <h3 className="ar-h3 ar-lugar-h">{l.nome}</h3>
+                        <p className="ar-lugar-desc">{l.text}</p>
+                        <p className="ar-lugar">
+                          {dict.artigo.telefone}: <a href={`tel:+55${l.tel.replace(/\D/g, "")}`} className="ar-tel">{l.tel}</a>
+                          {l.horario.map((h) => (
+                            <span key={h} style={{ display: "block" }}>{h}</span>
+                          ))}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 );
+              }
               if (b.type === "nota") return <p key={i} className="ar-nota">{b.text}</p>;
               if (b.type === "list")
                 return (

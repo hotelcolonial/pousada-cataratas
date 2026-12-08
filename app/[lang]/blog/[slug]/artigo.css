@@ -52,3 +52,12 @@
 .ar-tel{color:#143C7A;text-decoration:underline;text-decoration-color:#C79A6A;text-underline-offset:3px}
 .ar-tel:hover{color:#C79A6A}
 .ar-nota{font-size:13px;line-height:1.65;color:#9AA3AD;margin:22px 0 0}
+
+/* grelha de cards dos lugares (mesmo desenho dos cards da promo) */
+.ar-lugares{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+.ar-lugar-card{display:flex;flex-direction:column;align-items:flex-start;background:#FBFAF8;border:1px solid rgba(20,60,122,.09);padding:26px 24px;transition:border-color .18s,box-shadow .18s,transform .18s}
+.ar-lugar-card:hover{border-color:rgba(199,154,106,.55);box-shadow:0 16px 34px -26px rgba(20,33,51,.5);transform:translateY(-2px)}
+.ar-lugar-h{font-size:22px!important;margin:16px 0 0!important}
+.ar-lugar-desc{font-size:15px;line-height:1.65;color:#3F4D5A;margin:10px 0 0}
+.ar-lugar-card .ar-lugar{font-size:14px;line-height:1.7;margin-top:12px}
+@media(min-width:640px){.ar-lugares{grid-template-columns:1fr 1fr}.ar-lugar-card:last-child:nth-child(odd){grid-column:1/-1}}
