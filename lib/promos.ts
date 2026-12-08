@@ -178,3 +178,22 @@ export const PROMO_POPUP = {
   ativo: true,
   base: "/images/real/home/promo-reserve-direto-10-off-cupom-cataratas10-pousada-cataratas-foz-do-iguacu",
 } as const;
+
+// Pop-up de temporada: enquanto estiver vigente (até `fim`, inclusive), toma o
+// lugar do pop-up acima; no dia seguinte volta sozinho o "10% OFF". Arte
+// quadrada com fundo transparente, a mesma nos três idiomas. O clique leva à
+// página da promo (/promocao/<slug>), que é o "Saiba mais" da arte.
+// 👉 Para desligar antes do prazo: ativo: false.
+export const PROMO_POPUP_TEMPORADA = {
+  ativo: true,
+  slug: "reveillon-2027",
+  fim: "2026-12-31",
+  src: "/images/promos/reveillon-2027-popup-pousada-cataratas-foz-do-iguacu.webp",
+  width: 800,
+  height: 800,
+  alt: {
+    pt: "Réveillon 2027 na Pousada Cataratas em Foz do Iguaçu: quartos para até 5 pessoas e 1 criança de até 10 anos grátis — saiba mais",
+    es: "Año Nuevo 2027 en la Pousada Cataratas en Foz de Iguazú: habitaciones para hasta 5 personas y 1 niño de hasta 10 años gratis — más información",
+    en: "New Year's Eve 2027 at Pousada Cataratas in Foz do Iguaçu: rooms for up to 5 guests and 1 child up to 10 stays free — find out more",
+  } as Record<string, string>,
+};

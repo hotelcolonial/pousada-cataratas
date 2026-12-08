@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { bookingUrl } from "@/lib/booking";
-import { PROMO_POPUP } from "@/lib/promos";
+import { localePath } from "@/i18n/config";
+import { PROMO_POPUP, PROMO_POPUP_TEMPORADA, vigente } from "@/lib/promos";
 
 // Pop-up promocional de la Home. Imagen localizada (pt/es/en), con título/alt
 // SEO semántico. Al hacer click lleva al motor de reservas con el cupón
@@ -13,6 +14,10 @@ import { PROMO_POPUP } from "@/lib/promos";
 // El interruptor y la ruta de la imagen viven en lib/promos.ts (PROMO_POPUP),
 // junto al resto de la configuración de promociones: la arte lleva el mes y el
 // parque impresos, así que caduca con la promoción.
+//
+// Mientras haya un pop-up de temporada vigente (PROMO_POPUP_TEMPORADA, hoy
+// Réveillon 2027 hasta el 31/12/2026) se muestra ese en su lugar: arte con fondo
+// transparente, igual en los tres idiomas, y el clic lleva a la página de la promo.
 
 const BASE = PROMO_POPUP.base;
 
@@ -40,11 +45,16 @@ export default function PromoPopup() {
   const lang = useLocale();
   const promo = PROMO[lang] ?? PROMO.pt;
   const [open, setOpen] = useState(false);
+  // Pop-up de temporada (lib/promos.ts) dentro da vigência? Decide-se no
+  // navegador, junto com a abertura, para não haver diferença de hidratação.
+  const [temporada, setTemporada] = useState(false);
 
   // Al entrar/refrescar la Home: mostrar tras un breve retraso, siempre.
   // Con PROMO_POPUP.ativo en false no se programa nada y el pop-up no aparece.
   useEffect(() => {
-    if (!PROMO_POPUP.ativo) return;
+    const t2 = PROMO_POPUP_TEMPORADA.ativo && vigente(PROMO_POPUP_TEMPORADA);
+    if (!PROMO_POPUP.ativo && !t2) return;
+    setTemporada(t2);
     const t = setTimeout(() => setOpen(true), 700);
     return () => clearTimeout(t);
   }, []);
@@ -63,12 +73,15 @@ export default function PromoPopup() {
 
   if (!open) return null;
 
+  const T = PROMO_POPUP_TEMPORADA;
+  const alt = temporada ? (T.alt[lang] ?? T.alt.pt) : promo.alt;
+
   return (
     <div
       onClick={close}
       role="dialog"
       aria-modal="true"
-      aria-label={promo.alt}
+      aria-label={alt}
       style={{
         position: "fixed",
         inset: 0,
@@ -82,7 +95,7 @@ export default function PromoPopup() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ position: "relative", width: "min(640px, 92vw, 97vh)" }}
+        style={{ position: "relative", width: temporada ? "min(600px, 92vw, 88vh)" : "min(640px, 92vw, 97vh)" }}
       >
         <button
           type="button"
@@ -90,8 +103,10 @@ export default function PromoPopup() {
           onClick={close}
           style={{
             position: "absolute",
-            top: "-14px",
-            right: "-14px",
+            // Na arte de temporada (fundo transparente) o botão fica no canto do
+            // cartão desenhado, não no canto da imagem.
+            top: temporada ? "calc(16% - 18px)" : "-14px",
+            right: temporada ? "calc(12.5% - 18px)" : "-14px",
             width: "36px",
             height: "36px",
             borderRadius: "50%",
@@ -108,19 +123,19 @@ export default function PromoPopup() {
           ×
         </button>
         <a
-          href={bookingUrl(lang)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={temporada ? localePath(lang, "/promocao/" + T.slug) : bookingUrl(lang)}
+          target={temporada ? undefined : "_blank"}
+          rel={temporada ? undefined : "noopener noreferrer"}
           onClick={close}
           style={{ display: "block" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={promo.src}
-            alt={promo.alt}
-            title={promo.alt}
-            width={1080}
-            height={911}
+            src={temporada ? T.src : promo.src}
+            alt={alt}
+            title={alt}
+            width={temporada ? T.width : 1080}
+            height={temporada ? T.height : 911}
             style={{
               display: "block",
               width: "100%",
