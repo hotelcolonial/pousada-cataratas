@@ -703,8 +703,15 @@ export type ProdutoDetail = {
   ogImage?: string;
   // Arte larga da promo no lugar do banner (opcional): mostra-se inteira, sem
   // véu nem texto por cima (o nome já está na arte; o h1 continua no
-  // documento, só para leitores de ecrã e buscadores).
-  bannerArte?: { src: string; width: number; height: number; alt: string };
+  // documento, só para leitores de ecrã e buscadores). `mobile` é a versão
+  // vertical para telas até 767px. Clicar leva ao destaque, logo abaixo.
+  bannerArte?: {
+    src: string;
+    width: number;
+    height: number;
+    mobile?: { src: string; width: number; height: number };
+    alt: string;
+  };
   // <title> e meta description próprios (opcionais). Sem eles a página usa
   // `name` + " | Pousada Cataratas" e a `desc`.
   seoTitle?: string;
@@ -886,9 +893,10 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     // O topo da página é a arte larga da promo; `banner` fica só de reserva.
     banner: "/images/real/home/piscina-jardim-espreguicadeiras-pousada-cataratas-foz-do-iguacu.webp",
     bannerArte: {
-      src: "/images/promos/reveillon-2027-header-pousada-cataratas-foz-do-iguacu.webp",
+      src: "/images/promos/reveillon-2027-banner-desktop-pousada-cataratas-foz-do-iguacu.webp",
       width: 1920,
-      height: 396,
+      height: 540,
+      mobile: { src: "/images/promos/reveillon-2027-banner-mobile-pousada-cataratas-foz-do-iguacu.webp", width: 768, height: 1024 },
       alt: "Réveillon 2027 na Pousada Cataratas em Foz do Iguaçu: charme e tranquilidade para a sua virada, quartos para até 5 pessoas e 1 criança de até 10 anos grátis",
     },
     // Ao lado do destaque, foto real da pousada. A arte vertical da promo vai

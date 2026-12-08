@@ -11,6 +11,7 @@
   .pp-banner-hook{font-family:var(--font-gilda),Georgia,serif;font-style:italic}
   /* Arte larga da promo no lugar do banner (ex.: Réveillon 2027): inteira, sem recorte */
   .pp-banner-arte{position:relative;width:100%;background:#F3ECE0}
+  #oferta{scroll-margin-top:110px}
   .pp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   /* ---------- DESTAQUE + IMAGEM PROTAGONISTA ----------

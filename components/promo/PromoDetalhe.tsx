@@ -76,15 +76,28 @@ export default function PromoDetalhe({
       {p.bannerArte ? (
         <section className="pp-banner-arte">
           <h1 className="pp-sr">{p.name}</h1>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={p.bannerArte.src}
-            alt={p.bannerArte.alt}
-            width={p.bannerArte.width}
-            height={p.bannerArte.height}
-            fetchPriority="high"
-            style={{ display: "block", width: "100%", height: "auto" }}
-          />
+          {/* O "Saiba mais" da arte: leva ao destaque, logo abaixo. */}
+          <a href="#oferta" style={{ display: "block" }}>
+            <picture>
+              {p.bannerArte.mobile && (
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={p.bannerArte.mobile.src}
+                  width={p.bannerArte.mobile.width}
+                  height={p.bannerArte.mobile.height}
+                />
+              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.bannerArte.src}
+                alt={p.bannerArte.alt}
+                width={p.bannerArte.width}
+                height={p.bannerArte.height}
+                fetchPriority="high"
+                style={{ display: "block", width: "100%", height: "auto" }}
+              />
+            </picture>
+          </a>
         </section>
       ) : (
       <section className="pp-banner">
@@ -108,7 +121,7 @@ export default function PromoDetalhe({
       )}
 
       {/* ---------- DESTAQUE + IMAGEM PROTAGONISTA ---------- */}
-      <section className="pp-destaque">
+      <section className="pp-destaque" id="oferta">
         <div className="pp-destaque-foto">
           <SlotImg src={p.foto} alt={p.fotoAlt ?? format(dict.alt.produtoFoto, { name: p.name })} />
         </div>
