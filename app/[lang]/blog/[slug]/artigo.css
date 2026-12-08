@@ -43,3 +43,12 @@
 /* hovers recreados 1:1 del style-hover del runtime. Sin conflicto inline -> sin !important. */
 .ar-share:hover{opacity:.6}
 .ar-cta:hover{filter:brightness(1.12)}
+.ar-cta2{margin-left:12px}
+.ar-cta2:hover{background:rgba(255,255,255,.12)}
+@media(max-width:520px){.ar-cta2{margin-left:0}}
+
+/* bloco "lugar" (estabelecimento) e nota em letra miúda */
+.ar-lugar{font-size:15px;line-height:1.75;color:#5C6B7A;margin:10px 0 0}
+.ar-tel{color:#143C7A;text-decoration:underline;text-decoration-color:#C79A6A;text-underline-offset:3px}
+.ar-tel:hover{color:#C79A6A}
+.ar-nota{font-size:13px;line-height:1.65;color:#9AA3AD;margin:22px 0 0}

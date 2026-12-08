@@ -295,6 +295,7 @@ export type BlogPost = {
 
 // posts — grid de artigos do Blog. Valores sin cambios.
 export const blogPosts: BlogPost[] = [
+  { id: "bl-7", cat: "Roteiros", read: "4 min", date: "8 Dez 2026", href: "Artigo.dc.html?post=reveillon-em-foz-do-iguacu-2027", title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", excerpt: "Opções para celebrar a virada em Foz do Iguaçu, com contatos e horários, e onde se hospedar com charme e tranquilidade.", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp", ph: "Foto — Réveillon em Foz do Iguaçu" },
   { id: "bl-6", cat: "Gastronomia", read: "3 min", date: "9 Set 2026", href: "Artigo.dc.html?post=restaurante-em-foz-do-iguacu-aipim-gastronomia", title: "Aipim Gastronomia em Foz do Iguaçu: o restaurante que vale incluir no seu roteiro", excerpt: "O Aipim Gastronomia é um restaurante em Foz do Iguaçu que combina sabores locais e ambiente aconchegante. Vale incluir no seu roteiro!", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", ph: "Foto — Buffet do restaurante Aipim Gastronomia em Foz do Iguaçu" },
   { id: "bl-5", cat: "Eventos", read: "6 min", date: "18 Ago 2026", href: "Artigo.dc.html?post=maratona-internacional-de-foz-do-iguacu-2026", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo da prova e onde ficar", excerpt: "A 16ª Maratona Internacional de Foz do Iguaçu acontece em 27 de setembro de 2026, da Itaipu às Cataratas. Veja percursos, horários, inscrições e onde se hospedar a 100 m da Avenida das Cataratas.", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", ph: "Foto — Largada da Maratona Internacional de Foz do Iguaçu" },
   { id: "bl-1", cat: "Roteiros", read: "4 min", date: "7 Jul 2026", href: "Artigo.dc.html?post=o-que-fazer-em-foz-do-iguacu-em-3-dias", title: "O que fazer em Foz do Iguaçu em 3 dias: roteiro completo para aproveitar cada hora", excerpt: "Roteiro de 3 dias em Foz do Iguaçu com as melhores atrações, dicas locais e tudo que você precisa saber para aproveitar cada hora.", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp", ph: "Foto — Roteiro 3 dias em Foz" },
@@ -308,7 +309,7 @@ export type BlogCategory = { name: string; count: number };
 export const blogCategories: BlogCategory[] = [
   { name: "Gastronomia", count: 1 },
   { name: "Eventos", count: 1 },
-  { name: "Roteiros", count: 1 },
+  { name: "Roteiros", count: 2 },
   { name: "Dicas de viagem", count: 1 },
   { name: "Hospedagem", count: 1 },
   { name: "Atrações", count: 1 },
@@ -317,6 +318,7 @@ export const blogCategories: BlogCategory[] = [
 export type BlogRecent = { id: string; title: string; date: string; img: string; slug: string };
 
 export const blogRecent: BlogRecent[] = [
+  { id: "bl-rec-7", title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", date: "8 Dez 2026", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp", slug: "reveillon-em-foz-do-iguacu-2027" },
   { id: "bl-rec-6", title: "Aipim Gastronomia: o restaurante para incluir no roteiro", date: "9 Set 2026", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", slug: "restaurante-em-foz-do-iguacu-aipim-gastronomia" },
   { id: "bl-rec-5", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", slug: "maratona-internacional-de-foz-do-iguacu-2026" },
   { id: "bl-rec-1", title: "O que fazer em Foz do Iguaçu em 3 dias", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp", slug: "o-que-fazer-em-foz-do-iguacu-em-3-dias" },
@@ -754,6 +756,8 @@ export type ProdutoDetail = {
     sub: string;
     itens: { icone: BeneficioIcone; nome: string; tel: string; horario: string[] }[];
     nota: string;
+    // Link opcional para um artigo do blog, depois da nota.
+    artigo?: { texto: string; href: string };
   };
 };
 
@@ -932,6 +936,7 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
         { icone: "edificio", nome: "Rafain Palace Hotel", tel: "(45) 98842-6370", horario: ["Central de reservas: horário sob consulta."] },
       ],
       nota: "Horários regulares de funcionamento. Confirme horários de atendimento, programação de Réveillon e disponibilidade diretamente com cada estabelecimento. Eventos contratados separadamente. Programação de Réveillon do Blue Park sujeita à confirmação.",
+      artigo: { texto: "Veja onde celebrar a virada em Foz", href: "/blog/reveillon-em-foz-do-iguacu-2027" },
     },
   },
 };
@@ -962,11 +967,19 @@ export type ArtigoBlock =
   | { type: "figure"; img: string; caption: string }
   // Bloque de llamada a la acción dentro del cuerpo (caja destacada + botón).
   // `href` sale siempre de la base pt; el locale solo traduce title/text/btn.
-  | { type: "cta"; title: string; text: string; btn: string; href: string };
+  // `btn2`/`href2` (opcionais): segundo botão, contornado (ex.: tel:).
+  | { type: "cta"; title: string; text: string; btn: string; href: string; btn2?: string; href2?: string }
+  // Estabelecimento de terceiros: h3 com o nome, descrição, telefone (link tel:)
+  // e linhas de horário. Nome e telefone não se traduzem (vêm da base pt).
+  | { type: "lugar"; nome: string; text: string; tel: string; horario: string[] }
+  // Nota em letra miúda (avisos, condições).
+  | { type: "nota"; text: string };
 
 export type ArtigoDetail = {
   category: string;
   title: string;
+  // Meta description própria (opcional); sem ela, usa o excerpt do listado.
+  seoDesc?: string;
   cover: string;
   date: string;
   author: string;
@@ -975,6 +988,44 @@ export type ArtigoDetail = {
 };
 
 export const artigoDetails: Record<string, ArtigoDetail> = {
+  "reveillon-em-foz-do-iguacu-2027": {
+    category: "Roteiros",
+    title: "O que fazer no Réveillon 2027 em Foz do Iguaçu",
+    seoDesc: "Onde celebrar a virada em Foz do Iguaçu: contatos e horários de restaurantes, parques e hotéis, e dicas para curtir o Réveillon 2027 com tranquilidade.",
+    // Provisória (foto real da pousada): substituir o ficheiro pela capa final.
+    cover: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp",
+    date: "8 de Dezembro, 2026",
+    author: "Equipe Pousada Cataratas",
+    readTime: "4 min de leitura",
+    body: [
+      { type: "p", text: "Passar a virada do ano em Foz do Iguaçu é uma ótima escolha para quem quer celebrar em família, entre amigos ou a dois. A cidade oferece restaurantes, parques e hotéis com opções para o Réveillon, e você pode montar a sua noite do seu jeito. Reunimos alguns lugares para você consultar e planejar a sua comemoração com antecedência." },
+      { type: "h2", text: "Onde celebrar o Réveillon em Foz do Iguaçu" },
+      { type: "lugar", nome: "Blue Park", text: "Uma opção para quem quer aproveitar o dia em um parque aquático antes da virada.", tel: "(45) 3521-2060", horario: ["Horário: 10h às 17h, conforme calendário.", "A programação de Réveillon está sujeita à confirmação."] },
+      { type: "lugar", nome: "Rafain Churrascaria Show", text: "Um clássico de Foz do Iguaçu para quem quer jantar com show.", tel: "(45) 3523-1177", horario: ["Almoço: 11h30 às 16h. Jantar: seg. a sáb., 18h30 às 23h."] },
+      { type: "lugar", nome: "Quinta das Marias", text: "Para quem procura um ambiente mais tranquilo para a comemoração.", tel: "(45) 99991-0153", horario: ["Atendimento sob consulta."] },
+      { type: "lugar", nome: "Restaurante 4 Sorelle", text: "Uma opção para um jantar especial na virada.", tel: "(45) 99984-7886", horario: ["Seg. a sáb.: 11h30 às 14h30 e 18h às 23h.", "Dom.: 11h30 às 15h e 18h30 às 23h."] },
+      { type: "lugar", nome: "Rafain Palace Hotel", text: "Para quem quer conferir a programação de um hotel da cidade.", tel: "(45) 98842-6370", horario: ["Central de reservas: horário sob consulta."] },
+      { type: "nota", text: "Horários regulares de funcionamento. Confirme horários, programação de Réveillon e disponibilidade diretamente com cada estabelecimento. Eventos contratados separadamente." },
+      { type: "h2", text: "Dicas para aproveitar a virada" },
+      { type: "list", items: [
+        "Reserve com antecedência: no fim de ano, restaurantes e eventos costumam lotar.",
+        "Confirme a programação de cada lugar antes de sair, porque os horários podem mudar nas datas festivas.",
+        "Combine o transporte de ida e volta com antecedência, principalmente para a madrugada.",
+        "Garanta a sua hospedagem cedo para escolher o quarto ideal para o seu grupo.",
+      ] },
+      { type: "h2", text: "Onde se hospedar no Réveillon em Foz do Iguaçu" },
+      { type: "p", text: "Depois da festa, nada melhor que descansar em um lugar tranquilo e acolhedor. Na Pousada Cataratas você encontra:" },
+      { type: "list", items: [
+        "Quartos para até 5 pessoas, ideais para famílias e grupos",
+        "1 criança de até 10 anos grátis*",
+        "Café da manhã incluso",
+        "Piscina",
+        "Wi-Fi e estacionamento gratuito",
+      ] },
+      { type: "nota", text: "*1 criança de até 10 anos por apartamento, acompanhada de 2 adultos pagantes. Válido para reservas diretas." },
+      { type: "cta", title: "Celebre a virada com charme e tranquilidade", text: "Garanta já a sua hospedagem para o Réveillon 2027 na Pousada Cataratas.", btn: "Reserve agora", href: "/promocao/reveillon-2027", btn2: "Fale conosco", href2: "tel:08000029215" },
+    ],
+  },
   "restaurante-em-foz-do-iguacu-aipim-gastronomia": {
     category: "Gastronomia",
     title: "Aipim Gastronomia em Foz do Iguaçu: o restaurante que vale incluir no seu roteiro",
@@ -1235,13 +1286,14 @@ export const artigoTags: string[] = ["Cataratas", "Roteiros", "Transporte", "Hos
 export const artigoCategories: { name: string; count: number }[] = [
   { name: "Gastronomia", count: 1 },
   { name: "Eventos", count: 1 },
-  { name: "Roteiros", count: 1 },
+  { name: "Roteiros", count: 2 },
   { name: "Dicas de viagem", count: 1 },
   { name: "Hospedagem", count: 1 },
   { name: "Atrações", count: 1 },
 ];
 
 export const artigoRecent: { title: string; date: string; img: string; slug: string }[] = [
+  { title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", date: "8 Dez 2026", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp", slug: "reveillon-em-foz-do-iguacu-2027" },
   { title: "Aipim Gastronomia: o restaurante para incluir no roteiro", date: "9 Set 2026", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", slug: "restaurante-em-foz-do-iguacu-aipim-gastronomia" },
   { title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", slug: "maratona-internacional-de-foz-do-iguacu-2026" },
   { title: "O que fazer em Foz do Iguaçu em 3 dias", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp", slug: "o-que-fazer-em-foz-do-iguacu-em-3-dias" },
@@ -1252,6 +1304,7 @@ export const artigoRecent: { title: string; date: string; img: string; slug: str
 
 // related: se filtra o post atual na página e mostra até 3.
 export const artigoRelated: { href: string; title: string; date: string; img: string }[] = [
+  { href: "/blog/reveillon-em-foz-do-iguacu-2027", title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", date: "8 Dez 2026", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp" },
   { href: "/blog/restaurante-em-foz-do-iguacu-aipim-gastronomia", title: "Aipim Gastronomia: o restaurante para incluir no roteiro", date: "9 Set 2026", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp" },
   { href: "/blog/maratona-internacional-de-foz-do-iguacu-2026", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp" },
   { href: "/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias", title: "O que fazer em Foz do Iguaçu em 3 dias", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp" },

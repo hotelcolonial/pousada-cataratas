@@ -7,7 +7,7 @@ const photos = (alts: string[]) =>
   alts.map((alt) => ({ alt })) as unknown as ProdutoDetail["galeria"];
 const textos = (valores: string[]) =>
   valores.map((texto) => ({ texto })) as unknown as ProdutoDetail["beneficios"];
-type BodyDraft = { text?: string; items?: string[]; caption?: string; title?: string; btn?: string };
+type BodyDraft = { text?: string; items?: string[]; caption?: string; title?: string; btn?: string; btn2?: string; horario?: string[] };
 const body = (blocks: BodyDraft[]) => blocks as unknown as ArtigoBlock[];
 
 // English (first draft) translation overrides. Keys match the pt base in
@@ -165,6 +165,12 @@ export const en: LocaleContent = {
 
   // ============================ Blog (listado) ============================
   blogPosts: {
+    "bl-7": {
+      cat: "Itineraries",
+      title: "What to do on New Year's Eve 2027 in Foz do Iguaçu",
+      excerpt: "Ideas for ringing in the New Year in Foz do Iguaçu, with contacts and opening hours, and where to stay somewhere charming and peaceful.",
+      ph: "Photo — New Year's Eve in Foz do Iguaçu",
+    },
     "bl-6": {
       cat: "Food & drink",
       title: "Aipim Gastronomia in Foz do Iguaçu: the restaurant worth adding to your itinerary",
@@ -212,6 +218,7 @@ export const en: LocaleContent = {
   },
 
   blogRecent: {
+    "bl-rec-7": { title: "What to do on New Year's Eve 2027 in Foz do Iguaçu" },
     "bl-rec-6": { title: "Aipim Gastronomia: the restaurant to add to your itinerary" },
     "bl-rec-5": { title: "Foz do Iguaçu International Marathon 2026: full guide" },
     "bl-rec-1": { title: "What to do in Foz do Iguaçu in 3 days" },
@@ -582,6 +589,7 @@ export const en: LocaleContent = {
           { horario: ["Reservations desk: hours on request."] },
         ] as unknown as NonNullable<ProdutoDetail["lugares"]>["itens"],
         nota: "Regular opening hours. Please confirm opening hours, New Year's Eve programming and availability directly with each venue. Events are booked separately. Blue Park's New Year's Eve programming is subject to confirmation.",
+        artigo: { texto: "See where to ring in the New Year in Foz", href: "/blog/reveillon-em-foz-do-iguacu-2027" },
       },
     },
   },
@@ -594,6 +602,31 @@ export const en: LocaleContent = {
 
   // ============================ Detalle Artigo ============================
   artigos: {
+    "reveillon-em-foz-do-iguacu-2027": {
+      category: "Itineraries",
+      title: "What to do on New Year's Eve 2027 in Foz do Iguaçu",
+      seoDesc: "Where to ring in the New Year in Foz do Iguaçu: contacts and opening hours for restaurants, parks and hotels, plus tips for a relaxed New Year's Eve 2027.",
+      date: "December 8, 2026",
+      author: "Pousada Cataratas Team",
+      readTime: "4 min read",
+      body: body([
+        { text: "Spending New Year's Eve in Foz do Iguaçu is a great choice, whether you're celebrating with family, with friends or as a couple. The city has restaurants, parks and hotels with New Year's Eve options, so you can plan the night your way. We've put together a few places to look into so you can plan your celebration ahead of time." },
+        { text: "Where to celebrate New Year's Eve in Foz do Iguaçu" },
+        { text: "A good pick if you want to spend the day at a water park before midnight.", horario: ["Hours: 10 am to 5 pm, according to the park calendar.", "New Year's Eve programming is subject to confirmation."] },
+        { text: "A Foz do Iguaçu classic for dinner with a show.", horario: ["Lunch: 11:30 am to 4 pm. Dinner: Mon to Sat, 6:30 pm to 11 pm."] },
+        { text: "For a quieter setting to celebrate.", horario: ["Hours on request."] },
+        { text: "An option for a special New Year's Eve dinner.", horario: ["Mon to Sat: 11:30 am to 2:30 pm and 6 pm to 11 pm.", "Sun: 11:30 am to 3 pm and 6:30 pm to 11 pm."] },
+        { text: "If you'd like to see what one of the city's hotels has planned.", horario: ["Reservations desk: hours on request."] },
+        { text: "Regular opening hours. Please confirm opening hours, New Year's Eve programming and availability directly with each venue. Events are booked separately." },
+        { text: "Tips for making the most of the night" },
+        { items: ["Book ahead: restaurants and events tend to fill up at the end of the year.", "Check each venue's programming before heading out, as hours can change over the holidays.", "Arrange transport there and back in advance, especially for the early hours.", "Book your stay early to get the right room for your group."] },
+        { text: "Where to stay for New Year's Eve in Foz do Iguaçu" },
+        { text: "After the party, there's nothing like resting somewhere quiet and welcoming. At Pousada Cataratas you'll find:" },
+        { items: ["Rooms for up to 5 guests, ideal for families and groups", "1 child up to 10 stays free*", "Breakfast included", "Pool", "Free Wi-Fi and parking"] },
+        { text: "*1 child up to 10 years old per room, staying with 2 paying adults. Valid for direct bookings." },
+        { title: "Ring in the New Year with charm and tranquility", text: "Book your New Year's Eve 2027 stay at Pousada Cataratas now.", btn: "Book now", btn2: "Contact us" },
+      ]),
+    },
     "restaurante-em-foz-do-iguacu-aipim-gastronomia": {
       category: "Food & drink",
       title: "Aipim Gastronomia in Foz do Iguaçu: the restaurant worth adding to your itinerary",
@@ -854,6 +887,7 @@ export const en: LocaleContent = {
   },
 
   artigoRecent: {
+    "reveillon-em-foz-do-iguacu-2027": { title: "What to do on New Year's Eve 2027 in Foz do Iguaçu" },
     "restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: the restaurant to add to your itinerary" },
     "maratona-internacional-de-foz-do-iguacu-2026": { title: "Foz do Iguaçu International Marathon 2026: full guide" },
     "o-que-fazer-em-foz-do-iguacu-em-3-dias": { title: "What to do in Foz do Iguaçu in 3 days" },
@@ -863,6 +897,7 @@ export const en: LocaleContent = {
   },
 
   artigoRelated: {
+    "/blog/reveillon-em-foz-do-iguacu-2027": { title: "What to do on New Year's Eve 2027 in Foz do Iguaçu" },
     "/blog/restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: the restaurant to add to your itinerary" },
     "/blog/maratona-internacional-de-foz-do-iguacu-2026": { title: "Foz do Iguaçu International Marathon 2026: full guide" },
     "/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias": { title: "What to do in Foz do Iguaçu in 3 days" },

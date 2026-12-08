@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     lang: loc,
     path: `/blog/${slug}`,
     title: a.title + dict.meta.titleSuffix,
-    description: artigoExcerpt(loc, slug) ?? dict.meta.descBlog,
+    description: a.seoDesc ?? artigoExcerpt(loc, slug) ?? dict.meta.descBlog,
     image: a.cover,
     type: "article",
     article: { publishedTime: iso, authors: [a.author] },
@@ -65,7 +65,7 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
 
   return (
     <>
-      <JsonLd data={articleLd({ lang: loc, slug, title: a.title, description: artigoExcerpt(loc, slug) ?? dict.meta.descBlog, image: a.cover, author: a.author, datePublished: ptDateToISO((artigoDetails[slug] ?? artigoDetails[FALLBACK_ARTIGO]).date) })} />
+      <JsonLd data={articleLd({ lang: loc, slug, title: a.title, description: a.seoDesc ?? artigoExcerpt(loc, slug) ?? dict.meta.descBlog, image: a.cover, author: a.author, datePublished: ptDateToISO((artigoDetails[slug] ?? artigoDetails[FALLBACK_ARTIGO]).date) })} />
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.blog, path: "/blog" }, { name: a.title, path: `/blog/${slug}` }])} />
       {/* CABEÇALHO DO ARTIGO */}
       <section style={{ position: "relative", width: "100%", minHeight: "62vh", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", background: "#143C7A" }}>
@@ -99,6 +99,20 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
             {a.body.map((b, i) => {
               if (b.type === "h2") return <h2 key={i} className="ar-h2">{b.text}</h2>;
               if (b.type === "h3") return <h3 key={i} className="ar-h3">{b.text}</h3>;
+              if (b.type === "lugar")
+                return (
+                  <div key={i}>
+                    <h3 className="ar-h3">{b.nome}</h3>
+                    <p className="ar-p" style={{ marginTop: "12px" }}>{b.text}</p>
+                    <p className="ar-lugar">
+                      {dict.artigo.telefone}: <a href={`tel:+55${b.tel.replace(/\D/g, "")}`} className="ar-tel">{b.tel}</a>
+                      {b.horario.map((h) => (
+                        <span key={h} style={{ display: "block" }}>{h}</span>
+                      ))}
+                    </p>
+                  </div>
+                );
+              if (b.type === "nota") return <p key={i} className="ar-nota">{b.text}</p>;
               if (b.type === "list")
                 return (
                   <ul key={i} className="ar-ul">
@@ -122,13 +136,22 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
                         abre na mesma aba; externo (o motor de reservas) abre noutra. */}
                     <a
                       href={b.href.startsWith("/") ? localePath(lang, b.href) : b.href}
-                      target={b.href.startsWith("/") ? undefined : "_blank"}
-                      rel={b.href.startsWith("/") ? undefined : "noopener noreferrer"}
+                      target={b.href.startsWith("http") ? "_blank" : undefined}
+                      rel={b.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="ar-cta"
                       style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", height: "54px", padding: "0 34px", marginTop: "26px", background: "#143C7A", color: "#FFFFFF", textDecoration: "none", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", transition: "filter .15s ease" }}
                     >
                       {b.btn}
                     </a>
+                    {b.btn2 && b.href2 && (
+                      <a
+                        href={b.href2.startsWith("/") ? localePath(lang, b.href2) : b.href2}
+                        className="ar-cta ar-cta2"
+                        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", height: "54px", padding: "0 34px", marginTop: "26px", border: "1px solid rgba(255,255,255,.85)", color: "#FFFFFF", textDecoration: "none", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", transition: "background .15s ease" }}
+                      >
+                        {b.btn2}
+                      </a>
+                    )}
                   </div>
                 );
               if (b.type === "figure")

@@ -181,6 +181,11 @@ export default function PromoDetalhe({
           </div>
 
           <p className="pp-lugares-nota">{p.lugares.nota}</p>
+          {p.lugares.artigo && (
+            <p style={{ textAlign: "center", margin: "18px 0 0" }}>
+              <a href={internalHref(lang, p.lugares.artigo.href)} className="pp-lugares-tel">{p.lugares.artigo.texto} →</a>
+            </p>
+          )}
         </section>
       )}
 

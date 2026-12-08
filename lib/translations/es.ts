@@ -9,7 +9,7 @@ const photos = (alts: string[]) =>
 const textos = (valores: string[]) =>
   valores.map((texto) => ({ texto })) as unknown as ProdutoDetail["beneficios"];
 
-type BodyDraft = { text?: string; items?: string[]; caption?: string; title?: string; btn?: string };
+type BodyDraft = { text?: string; items?: string[]; caption?: string; title?: string; btn?: string; btn2?: string; horario?: string[] };
 const body = (blocks: BodyDraft[]) => blocks as unknown as ArtigoBlock[];
 
 export const es: LocaleContent = {
@@ -185,6 +185,12 @@ export const es: LocaleContent = {
 
   // ============================ Blog (listado) ============================
   blogPosts: {
+    "bl-7": {
+      cat: "Rutas",
+      title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú",
+      excerpt: "Opciones para celebrar el Año Nuevo en Foz de Iguazú, con contactos y horarios, y dónde alojarte con encanto y tranquilidad.",
+      ph: "Foto — Año Nuevo en Foz de Iguazú",
+    },
     "bl-6": {
       cat: "Gastronomía",
       title: "Aipim Gastronomia en Foz de Iguazú: el restaurante que vale la pena sumar a tu ruta",
@@ -232,6 +238,7 @@ export const es: LocaleContent = {
   },
 
   blogRecent: {
+    "bl-rec-7": { title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú" },
     "bl-rec-6": { title: "Aipim Gastronomia: el restaurante para sumar a tu ruta" },
     "bl-rec-5": { title: "Maratón Internacional de Foz de Iguazú 2026: guía completa" },
     "bl-rec-1": { title: "Qué hacer en Foz de Iguazú en 3 días" },
@@ -602,6 +609,7 @@ export const es: LocaleContent = {
           { horario: ["Central de reservas: horario a consultar."] },
         ] as unknown as NonNullable<ProdutoDetail["lugares"]>["itens"],
         nota: "Horarios regulares de atención. Confirma horarios, programación de Año Nuevo y disponibilidad directamente con cada establecimiento. Eventos contratados por separado. Programación de Año Nuevo del Blue Park sujeta a confirmación.",
+        artigo: { texto: "Mira dónde celebrar el Año Nuevo en Foz", href: "/blog/reveillon-em-foz-do-iguacu-2027" },
       },
     },
   },
@@ -614,6 +622,31 @@ export const es: LocaleContent = {
 
   // ============================ Detalle Artigo (blog) ============================
   artigos: {
+    "reveillon-em-foz-do-iguacu-2027": {
+      category: "Rutas",
+      title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú",
+      seoDesc: "Dónde celebrar el Año Nuevo en Foz de Iguazú: contactos y horarios de restaurantes, parques y hoteles, y consejos para disfrutar el Año Nuevo 2027 con tranquilidad.",
+      date: "8 de diciembre de 2026",
+      author: "Equipo Pousada Cataratas",
+      readTime: "4 min de lectura",
+      body: body([
+        { text: "Pasar el Año Nuevo en Foz de Iguazú es una excelente elección para celebrar en familia, con amigos o en pareja. La ciudad ofrece restaurantes, parques y hoteles con opciones para la noche de fin de año, y puedes armar tu celebración a tu manera. Reunimos algunos lugares para que los consultes y planifiques tu festejo con anticipación." },
+        { text: "Dónde celebrar el Año Nuevo en Foz de Iguazú" },
+        { text: "Una opción para disfrutar el día en un parque acuático antes de la medianoche.", horario: ["Horario: de 10h a 17h, según el calendario.", "La programación de Año Nuevo está sujeta a confirmación."] },
+        { text: "Un clásico de Foz de Iguazú para cenar con espectáculo.", horario: ["Almuerzo: de 11h30 a 16h. Cena: de lun. a sáb., de 18h30 a 23h."] },
+        { text: "Para quien busca un ambiente más tranquilo para celebrar.", horario: ["Atención a consultar."] },
+        { text: "Una opción para una cena especial de fin de año.", horario: ["Lun. a sáb.: de 11h30 a 14h30 y de 18h a 23h.", "Dom.: de 11h30 a 15h y de 18h30 a 23h."] },
+        { text: "Para quien quiere conocer la programación de un hotel de la ciudad.", horario: ["Central de reservas: horario a consultar."] },
+        { text: "Horarios regulares de atención. Confirma horarios, programación de Año Nuevo y disponibilidad directamente con cada establecimiento. Eventos contratados por separado." },
+        { text: "Consejos para disfrutar el Año Nuevo" },
+        { items: ["Reserva con anticipación: a fin de año, los restaurantes y eventos suelen llenarse.", "Confirma la programación de cada lugar antes de salir, porque los horarios pueden cambiar en las fechas festivas.", "Coordina el transporte de ida y vuelta con anticipación, sobre todo para la madrugada.", "Asegura tu hospedaje temprano para elegir la habitación ideal para tu grupo."] },
+        { text: "Dónde alojarse en Año Nuevo en Foz de Iguazú" },
+        { text: "Después de la fiesta, nada mejor que descansar en un lugar tranquilo y acogedor. En la Pousada Cataratas encuentras:" },
+        { items: ["Habitaciones para hasta 5 personas, ideales para familias y grupos", "1 niño de hasta 10 años gratis*", "Desayuno incluido", "Piscina", "Wi-Fi y estacionamiento gratis"] },
+        { text: "*1 niño de hasta 10 años por habitación, acompañado de 2 adultos que pagan. Válido para reservas directas." },
+        { title: "Recibe el Año Nuevo con encanto y tranquilidad", text: "Asegura ya tu hospedaje para el Año Nuevo 2027 en la Pousada Cataratas.", btn: "Reserva ahora", btn2: "Contáctanos" },
+      ]),
+    },
     "restaurante-em-foz-do-iguacu-aipim-gastronomia": {
       category: "Gastronomía",
       title: "Aipim Gastronomia en Foz de Iguazú: el restaurante que vale la pena sumar a tu ruta",
@@ -874,6 +907,7 @@ export const es: LocaleContent = {
   },
 
   artigoRecent: {
+    "reveillon-em-foz-do-iguacu-2027": { title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú" },
     "restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: el restaurante para sumar a tu ruta" },
     "maratona-internacional-de-foz-do-iguacu-2026": { title: "Maratón Internacional de Foz de Iguazú 2026: guía completa" },
     "o-que-fazer-em-foz-do-iguacu-em-3-dias": { title: "Qué hacer en Foz de Iguazú en 3 días" },
@@ -883,6 +917,7 @@ export const es: LocaleContent = {
   },
 
   artigoRelated: {
+    "/blog/reveillon-em-foz-do-iguacu-2027": { title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú" },
     "/blog/restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: el restaurante para sumar a tu ruta" },
     "/blog/maratona-internacional-de-foz-do-iguacu-2026": { title: "Maratón Internacional de Foz de Iguazú 2026: guía completa" },
     "/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias": { title: "Qué hacer en Foz de Iguazú en 3 días" },
