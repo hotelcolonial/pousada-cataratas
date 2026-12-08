@@ -129,6 +129,33 @@ export default function PromoDetalhe({
         </div>
       </section>
 
+      {/* ---------- LUGARES (só se a promo tiver, ex.: onde celebrar a virada) ---------- */}
+      {p.lugares && (
+        <section className="pp-lugares">
+          <div style={{ textAlign: "center" }}>
+            <h2 className="pp-benef-h" style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontWeight: 500, fontSize: "38px", lineHeight: 1.06, color: "#143C7A", margin: 0 }}>{p.lugares.titulo}</h2>
+            <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#7A8694", margin: "14px 0 0" }}>{p.lugares.sub}</p>
+          </div>
+
+          <div className="pp-lugares-grid">
+            {p.lugares.itens.map((l) => (
+              <div className="pp-lugares-card" key={l.nome}>
+                <span style={{ color: "#C79A6A", display: "flex" }}>
+                  <BeneficioIcone nome={l.icone} />
+                </span>
+                <h3 style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontWeight: 500, fontSize: "22px", lineHeight: 1.15, color: "#143C7A", margin: "16px 0 0" }}>{l.nome}</h3>
+                <a href={`tel:+55${l.tel.replace(/\D/g, "")}`} className="pp-lugares-tel">{l.tel}</a>
+                {l.horario.map((h) => (
+                  <span key={h} style={{ fontSize: "14px", lineHeight: 1.55, color: "#5C6B7A" }}>{h}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <p className="pp-lugares-nota">{p.lugares.nota}</p>
+        </section>
+      )}
+
       {/* ---------- DESCRIÇÃO + BOTÕES + LETRA MIÚDA ---------- */}
       <section className="pp-cta">
         <p className="pp-cta-desc">

@@ -123,6 +123,33 @@ const DESENHOS: Record<Chave, React.ReactNode> = {
       <path d="M9 12l2.2 2.2L15.5 10" />
     </>
   ),
+  // Escorregador de parque aquático sobre a água
+  parque: (
+    <>
+      <path d="M5 16V5" />
+      <path d="M5 6h2.5c3.5 0 5 2.5 6.5 5.5S16.5 16 20 16" />
+      <path d="M2 20c1.6 0 1.6 1 3.2 1s1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.2-1" />
+    </>
+  ),
+  // Duas taças a brindar
+  brinde: (
+    <>
+      <path d="M5.5 3h5l-.4 4.6a2.1 2.1 0 0 1-4.2 0z" />
+      <path d="M8 9.7V19M5.5 19h5" />
+      <path d="M13.5 3h5l-.4 4.6a2.1 2.1 0 0 1-4.2 0z" />
+      <path d="M16 9.7V19M13.5 19h5" />
+      <path d="M12 2v-.5M9.8 2.6l-.5-.6M14.2 2.6l.5-.6" />
+    </>
+  ),
+  // Edifício com janelas
+  edificio: (
+    <>
+      <path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21" />
+      <path d="M3 21h18" />
+      <path d="M9 7h.01M12 7h.01M15 7h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 14h.01M12 14h.01M15 14h.01" />
+      <path d="M10.5 21v-3.5h3V21" />
+    </>
+  ),
 };
 
 export default function BeneficioIcone({ nome, size = 28 }: { nome: Chave; size?: number }) {

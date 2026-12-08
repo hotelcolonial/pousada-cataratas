@@ -41,6 +41,17 @@
   .pp-benef-card{display:flex;align-items:center;gap:16px;background:#FFFFFF;border:1px solid rgba(20,60,122,.09);padding:22px 22px;transition:border-color .18s,box-shadow .18s,transform .18s}
   .pp-benef-card:hover{border-color:rgba(199,154,106,.55);box-shadow:0 16px 34px -26px rgba(20,33,51,.5);transform:translateY(-2px)}
 
+  /* ---------- LUGARES (opcional: ex. onde celebrar a virada) ----------
+     Cards como os dos benefícios, em coluna: ícone linear dourado sem fundo,
+     nome em Gilda, telefone (link tel:) e horário. Nota em letra miúda. */
+  .pp-lugares{max-width:1240px;margin:0 auto;padding:62px 22px 0}
+  .pp-lugares-grid{margin:40px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .pp-lugares-card{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#FFFFFF;border:1px solid rgba(20,60,122,.09);padding:26px 24px;transition:border-color .18s,box-shadow .18s,transform .18s}
+  .pp-lugares-card:hover{border-color:rgba(199,154,106,.55);box-shadow:0 16px 34px -26px rgba(20,33,51,.5);transform:translateY(-2px)}
+  .pp-lugares-tel{font-size:15px;letter-spacing:.02em;color:#143C7A;text-decoration:underline;text-decoration-color:#C79A6A;text-underline-offset:3px;margin:2px 0 4px}
+  .pp-lugares-tel:hover{color:#C79A6A}
+  .pp-lugares-nota{max-width:720px;margin:28px auto 0;text-align:center;font-size:12px;line-height:1.6;color:#9AA3AD}
+
   /* ---------- DESCRIÇÃO + BOTÕES + LETRA MIÚDA ---------- */
   .pp-cta{max-width:720px;margin:0 auto;padding:62px 22px 8px;text-align:center}
   .pp-cta-desc{font-family:var(--font-gilda),Georgia,serif;font-size:22px;line-height:1.6;color:#3A4654;margin:0}
@@ -56,6 +67,7 @@
 
   @media(min-width:640px){
     .pp-benef-card{flex:0 1 calc(50% - 8px)!important}
+    .pp-lugares-card{flex:0 1 calc(50% - 8px)!important}
     .pp-cta-botoes{grid-template-columns:1fr 1fr!important}
     .pp-galeria{grid-template-columns:1fr 1fr!important}
     .pp-rel-grid{grid-template-columns:1fr 1fr!important}
@@ -77,6 +89,10 @@
     .pp-benef-grid{gap:20px!important;margin-top:54px!important}
     .pp-benef-card{flex:0 1 calc(33.333% - 14px)!important}
     .pp-benef-card{padding:26px 24px!important}
+
+    .pp-lugares{padding:96px 40px 0!important}
+    .pp-lugares-grid{gap:20px!important;margin-top:54px!important}
+    .pp-lugares-card{flex:0 1 calc(33.333% - 14px)!important}
 
     .pp-cta{padding:96px 40px 8px!important}
     .pp-cta-desc{font-size:26px!important}

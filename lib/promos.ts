@@ -51,13 +51,15 @@ export function vigente(p: { fim?: string }, agora: Date = new Date()): boolean 
 
 // ---------------------------- SLOT SAZONAL ----------------------------
 // Um lugar da lista roda a cada temporada: foi "Agosto Encantador", depois
-// "Setembro Encantador", agora é "Outubro Kids".
+// "Setembro Encantador", "Outubro Kids", agora é "Réveillon 2027".
 //
-// 👉 QUANDO OUTUBRO ACABAR não é preciso fazer nada: depois de `fim` o lugar
+// 👉 QUANDO A VIGÊNCIA ACABAR não é preciso fazer nada: depois de `fim` o lugar
 //    passa sozinho a mostrar a promo perene (Reserva antecipada). Para tirá-la
 //    antes do prazo: `ativa: false`.
 // 👉 TROCAR POR UMA PROMO NOVA: mudar o `slug`, as imagens e o `fim` em
-//    `atual`, e os textos em `promos.sazonal` nos três dicionários.
+//    `atual`, e os textos em `promos.sazonal` nos três dicionários. Passar a
+//    promo que sai para `anteriores` (slug + fim), para a página dela continuar
+//    a mostrar o aviso de encerrada e o noindex.
 export const PROMO_SAZONAL = {
   /** Interruptor único da promo de temporada. */
   ativa: true,
@@ -65,15 +67,26 @@ export const PROMO_SAZONAL = {
   /** O que se mostra enquanto `ativa` for true e a vigência não tiver acabado. */
   atual: {
     key: "sazonal",
-    slug: "outubro-kids",
-    // Estadias de 01/10 a 31/10/2026.
-    fim: "2026-10-31",
-    // Provisórias: fotos reais do ZooPark (tiradas para a promo de agosto,
-    // daí o nome do ficheiro) até haver arte própria do Outubro Kids.
-    imgHome: "/images/real/home/zoopark-criancas-animais-agosto-encantador-pousada-cataratas-foz-do-iguacu.webp",
-    imgCard: "/images/real/home/zoopark-menino-cabra-agosto-encantador-pousada-cataratas-foz-do-iguacu.webp",
+    slug: "reveillon-2027",
+    // Sem datas de estadia fixas (não é pacote): anunciada até à noite da
+    // virada, 31/12/2026. No dia 01/01 sai sozinha da home e de /promocoes.
+    fim: "2026-12-31",
+    // Só fotos reais da pousada (a arte da promo fica para o og:image). O card
+    // recorta em 3/4 pelo centro, onde está a piscina.
+    imgHome: "/images/real/home/piscina-espreguicadeiras-arvores-pousada-cataratas-foz-do-iguacu.webp",
+    imgCard: "/images/real/home/piscina-guarda-sois-sombra-pousada-cataratas-foz-do-iguacu.webp",
     cor: "accent",
+    // Arte larga (1920x396) que substitui o banner do topo de /promocoes
+    // enquanto a promo estiver vigente, com link para a página da promo. O
+    // texto alternativo é `promos.sazonal.altHeader` nos dicionários. Sem
+    // `header`, /promocoes mostra o banner de sempre.
+    header: "/images/promos/reveillon-2027-header-pousada-cataratas-foz-do-iguacu.webp",
   },
+
+  /** Promos de temporada que já ocuparam o lugar, com a data em que acabaram. */
+  anteriores: [
+    { slug: "outubro-kids", fim: "2026-10-31" },
+  ],
 
   /** O que ocupa o lugar quando `ativa` for false ou a vigência acabar. */
   perene: {
@@ -88,6 +101,12 @@ export const PROMO_SAZONAL = {
 /** O slot sazonal resolvido no momento do pedido (interruptor + vigência). */
 const slotSazonal = () =>
   PROMO_SAZONAL.ativa && vigente(PROMO_SAZONAL.atual) ? PROMO_SAZONAL.atual : PROMO_SAZONAL.perene;
+
+/** A arte do topo de /promocoes, se a promo de temporada vigente tiver uma. */
+export function headerPromocoes(): { src: string; slug: string } | null {
+  const s = slotSazonal();
+  return "header" in s ? { src: s.header, slug: s.slug } : null;
+}
 
 // ------------------------------ A LISTA ------------------------------
 // A ordem daqui é a ordem em que aparecem na home e na grelha.
@@ -137,7 +156,7 @@ export const promosDestaque = (): Promo[] => promos().filter((p) => p.ativa && p
 
 /** Data de fim (AAAA-MM-DD) da promo com este slug, se tiver prazo. */
 export function fimDaPromo(slug: string): string | undefined {
-  const comPrazo: { slug: string; fim?: string }[] = [PROMO_SAZONAL.atual, ...promos()];
+  const comPrazo: { slug: string; fim?: string }[] = [PROMO_SAZONAL.atual, ...PROMO_SAZONAL.anteriores, ...promos()];
   return comPrazo.find((p) => p.slug === slug && p.fim)?.fim;
 }
 

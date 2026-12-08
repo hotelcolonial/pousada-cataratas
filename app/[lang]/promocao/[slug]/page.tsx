@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const dict = await getDictionary(lang);
   const produtos = getProdutos(loc);
   const p = produtos[slug] ?? produtos["longa-estadia"];
-  const meta = pageMeta({ lang: loc, path: `/promocao/${slug}`, title: p.name + dict.meta.titleSuffix, description: p.desc, image: p.foto });
+  const meta = pageMeta({ lang: loc, path: `/promocao/${slug}`, title: p.seoTitle ?? p.name + dict.meta.titleSuffix, description: p.seoDesc ?? p.desc, image: p.ogImage ?? p.foto });
   // Promo encerrada: fica no ar (com o aviso) mas sai do índice.
   return promoEncerrada(slug) ? { ...meta, robots: { index: false, follow: true } } : meta;
 }

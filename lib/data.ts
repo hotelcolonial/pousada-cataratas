@@ -699,6 +699,13 @@ export type ProdutoDetail = {
   // Alt/título SEO específico de la foto (opcional). Si no se define, se usa el
   // texto genérico dict.alt.produtoFoto.
   fotoAlt?: string;
+  // Imagem para redes sociais (og:image), opcional: a arte da promo, que não
+  // entra nas páginas do site. Sem ela, o og:image é a `foto`.
+  ogImage?: string;
+  // <title> e meta description próprios (opcionais). Sem eles a página usa
+  // `name` + " | Pousada Cataratas" e a `desc`.
+  seoTitle?: string;
+  seoDesc?: string;
   /** Gancho de uma linha, por baixo do nome no banner. */
   hook: string;
   // O DADO QUE VENDE A PROMOÇÃO, em corpo grande: o número (ou preço, ou
@@ -728,6 +735,16 @@ export type ProdutoDetail = {
   // fechas sugeridas de la oferta (ISO) y cupón ya aplicado. Sin esto el botón
   // abre el motor sin parámetros.
   booking?: { checkin?: string; checkout?: string; promoCode?: string };
+  // Secção extra depois dos benefícios (opcional): uma grelha de lugares de
+  // terceiros com ícone, nome, telefone (link tel:) e horário, e uma nota em
+  // letra miúda. Nomes e telefones não se traduzem: es/en só repetem `titulo`,
+  // `sub`, `nota` e o `horario` de cada lugar (merge elemento a elemento).
+  lugares?: {
+    titulo: string;
+    sub: string;
+    itens: { icone: BeneficioIcone; nome: string; tel: string; horario: string[] }[];
+    nota: string;
+  };
 };
 
 export type Destaque = { valor: string; label?: string; nota?: string };
@@ -749,7 +766,10 @@ export type BeneficioIcone =
   | "crianca"
   | "quarto"
   | "local"
-  | "cancelamento";
+  | "cancelamento"
+  | "parque"
+  | "brinde"
+  | "edificio";
 
 export const produtoDetails: Record<string, ProdutoDetail> = {
   "longa-estadia": {
@@ -857,6 +877,44 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     desc: "Um passeio no ZooPark e, na volta, o Espaço Kids da pousada: brinquedoteca e atividades para a criançada se divertir durante toda a estadia.",
     descLink: { texto: "Espaço Kids", href: "/#espaco-kids" },
     waMessage: "Olá, vim do site e tenho interesse na promoção Outubro Kids",
+  },
+  "reveillon-2027": {
+    name: "Réveillon 2027",
+    banner: "/images/real/home/piscina-jardim-espreguicadeiras-pousada-cataratas-foz-do-iguacu.webp",
+    // Dentro do site, só fotos reais da pousada. A arte da promo vai apenas
+    // para as redes sociais (og:image).
+    foto: "/images/real/home/piscina-guarda-sois-sombra-pousada-cataratas-foz-do-iguacu.webp",
+    fotoAlt: "Piscina com guarda-sol e espreguiçadeiras da Pousada Cataratas em Foz do Iguaçu — promoção Réveillon 2027",
+    ogImage: "/images/promos/reveillon-2027-capa-pousada-cataratas-foz-do-iguacu.webp",
+    seoTitle: "Réveillon 2027 em Foz do Iguaçu | Pousada Cataratas",
+    seoDesc: "Passe a virada na Pousada Cataratas: quartos para até 5 pessoas, criança de até 10 anos grátis e as melhores opções para celebrar o Réveillon em Foz do Iguaçu.",
+    hook: "Charme e tranquilidade para a sua virada",
+    destaque: { valor: "5", nota: "Quartos para até 5 pessoas" },
+    beneficios: [
+      { icone: "quarto", texto: "Quartos para até 5 pessoas" },
+      { icone: "crianca", texto: "1 criança de até 10 anos grátis" },
+      { icone: "cafe", texto: "Café da manhã incluso" },
+      { icone: "piscina", texto: "Piscina e áreas de lazer à vontade" },
+      { icone: "wifi", texto: "Wi-Fi grátis em toda a pousada" },
+      { icone: "estacionamento", texto: "Estacionamento gratuito" },
+    ],
+    desc: "Receba 2027 com calma: a família toda no mesmo quarto, café da manhã no primeiro dia do ano e a virada do jeito que você preferir em Foz do Iguaçu.",
+    obs: "1 criança de até 10 anos por apartamento, acompanhada de 2 adultos pagantes. Válido para reservas diretas.",
+    waMessage: "Olá, vim do site e tenho interesse na promoção Réveillon 2027",
+    // Sem pacote nem datas fixas: o motor abre na noite da virada.
+    booking: { checkin: "2026-12-31", checkout: "2027-01-01" },
+    lugares: {
+      titulo: "Onde celebrar a virada",
+      sub: "Consulte diretamente os estabelecimentos",
+      itens: [
+        { icone: "parque", nome: "Blue Park", tel: "(45) 3521-2060", horario: ["10h às 17h, conforme calendário."] },
+        { icone: "refeicao", nome: "Rafain Churrascaria Show", tel: "(45) 3523-1177", horario: ["Almoço: 11h30 às 16h.", "Jantar: seg. a sáb., 18h30 às 23h."] },
+        { icone: "brinde", nome: "Quinta das Marias", tel: "(45) 99991-0153", horario: ["Atendimento sob consulta."] },
+        { icone: "refeicao", nome: "Restaurante 4 Sorelle", tel: "(45) 99984-7886", horario: ["Seg. a sáb.: 11h30 às 14h30 e 18h às 23h.", "Dom.: 11h30 às 15h e 18h30 às 23h."] },
+        { icone: "edificio", nome: "Rafain Palace Hotel", tel: "(45) 98842-6370", horario: ["Central de reservas: horário sob consulta."] },
+      ],
+      nota: "Horários regulares de funcionamento. Confirme horários de atendimento, programação de Réveillon e disponibilidade diretamente com cada estabelecimento. Eventos contratados separadamente. Programação de Réveillon do Blue Park sujeita à confirmação.",
+    },
   },
 };
 
