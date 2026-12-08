@@ -189,8 +189,8 @@ export const PROMO_POPUP_TEMPORADA = {
   slug: "reveillon-2027",
   fim: "2026-12-31",
   src: "/images/promos/reveillon-2027-popup-pousada-cataratas-foz-do-iguacu.webp",
-  width: 800,
-  height: 800,
+  width: 1200,
+  height: 1200,
   alt: {
     pt: "Réveillon 2027 na Pousada Cataratas em Foz do Iguaçu: quartos para até 5 pessoas e 1 criança de até 10 anos grátis — saiba mais",
     es: "Año Nuevo 2027 en la Pousada Cataratas en Foz de Iguazú: habitaciones para hasta 5 personas y 1 niño de hasta 10 años gratis — más información",
