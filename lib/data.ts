@@ -907,7 +907,7 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     seoTitle: "Réveillon 2027 em Foz do Iguaçu | Pousada Cataratas",
     seoDesc: "Passe a virada na Pousada Cataratas: quartos para até 5 pessoas, criança de até 10 anos grátis e as melhores opções para celebrar o Réveillon em Foz do Iguaçu.",
     hook: "Charme e tranquilidade para a sua virada",
-    destaque: { valor: "5", nota: "Quartos para até 5 pessoas" },
+    destaque: { valor: "05", label: "Até", nota: "pessoas por quarto" },
     beneficios: [
       { icone: "quarto", texto: "Quartos para até 5 pessoas" },
       { icone: "crianca", texto: "1 criança de até 10 anos grátis" },

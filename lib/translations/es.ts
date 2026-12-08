@@ -580,7 +580,7 @@ export const es: LocaleContent = {
       seoTitle: "Año Nuevo 2027 en Foz de Iguazú | Pousada Cataratas",
       seoDesc: "Recibe el Año Nuevo en la Pousada Cataratas: habitaciones para hasta 5 personas, un niño de hasta 10 años gratis y las mejores opciones para festejar en Foz de Iguazú.",
       hook: "Encanto y tranquilidad para empezar el año",
-      destaque: { valor: "5", nota: "Habitaciones para hasta 5 personas" },
+      destaque: { valor: "05", label: "Hasta", nota: "personas por habitación" },
       beneficios: textos([
         "Habitaciones para hasta 5 personas",
         "1 niño de hasta 10 años gratis",
