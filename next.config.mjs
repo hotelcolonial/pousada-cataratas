@@ -34,6 +34,13 @@ const nextConfig = {
         destination: "/:lang/promocoes",
         statusCode: 301,
       },
+      // Artigo do blog renomeado (12/2026): a Pousada fica no centro de Foz, não
+      // "perto das Cataratas". 301 do slug antigo para o novo, no mesmo idioma.
+      {
+        source: "/:lang(pt|es|en)/blog/onde-se-hospedar-perto-das-cataratas-com-bom-custo-beneficio",
+        destination: "/:lang/blog/onde-se-hospedar-em-foz-do-iguacu-para-visitar-as-cataratas",
+        statusCode: 301,
+      },
     ];
   },
 };

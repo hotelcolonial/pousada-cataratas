@@ -300,7 +300,7 @@ export const blogPosts: BlogPost[] = [
   { id: "bl-5", cat: "Eventos", read: "6 min", date: "18 Ago 2026", href: "Artigo.dc.html?post=maratona-internacional-de-foz-do-iguacu-2026", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo da prova e onde ficar", excerpt: "A 16ª Maratona Internacional de Foz do Iguaçu acontece em 27 de setembro de 2026, da Itaipu às Cataratas. Veja percursos, horários, inscrições e onde se hospedar a 100 m da Avenida das Cataratas.", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", ph: "Foto — Largada da Maratona Internacional de Foz do Iguaçu" },
   { id: "bl-1", cat: "Roteiros", read: "4 min", date: "7 Jul 2026", href: "Artigo.dc.html?post=o-que-fazer-em-foz-do-iguacu-em-3-dias", title: "O que fazer em Foz do Iguaçu em 3 dias: roteiro completo para aproveitar cada hora", excerpt: "Roteiro de 3 dias em Foz do Iguaçu com as melhores atrações, dicas locais e tudo que você precisa saber para aproveitar cada hora.", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp", ph: "Foto — Roteiro 3 dias em Foz" },
   { id: "bl-2", cat: "Dicas de viagem", read: "4 min", date: "7 Jul 2026", href: "Artigo.dc.html?post=como-chegar-as-cataratas-do-iguacu-saindo-da-pousada", title: "Como chegar às Cataratas do Iguaçu saindo da pousada: guia prático para não perder tempo", excerpt: "Saindo da pousada, chegar às Cataratas do Iguaçu é mais fácil do que parece. Veja as melhores opções de transporte e economize tempo.", img: "/images/blog/como-chegar-cataratas-iguacu-saindo-pousada.webp", ph: "Foto — Como chegar às Cataratas" },
-  { id: "bl-3", cat: "Hospedagem", read: "4 min", date: "7 Jul 2026", href: "Artigo.dc.html?post=onde-se-hospedar-perto-das-cataratas-com-bom-custo-beneficio", title: "Onde se hospedar perto das Cataratas com bom custo-benefício em Foz do Iguaçu", excerpt: "Saiba onde se hospedar perto das Cataratas com bom custo-benefício em Foz do Iguaçu e aproveite cada momento da sua viagem com conforto e economia.", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp", ph: "Foto — Onde se hospedar em Foz" },
+  { id: "bl-3", cat: "Hospedagem", read: "4 min", date: "7 Jul 2026", href: "Artigo.dc.html?post=onde-se-hospedar-em-foz-do-iguacu-para-visitar-as-cataratas", title: "Onde se hospedar em Foz do Iguaçu para visitar as Cataratas", excerpt: "Saiba onde se hospedar em Foz do Iguaçu para visitar as Cataratas com bom custo-benefício e aproveite cada momento da sua viagem com conforto e economia.", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp", ph: "Foto — Onde se hospedar em Foz" },
   { id: "bl-4", cat: "Atrações", read: "3 min", date: "7 Jul 2026", href: "Artigo.dc.html?post=o-que-fazer-em-foz-do-iguacu-alem-das-cataratas", title: "O que fazer em Foz do Iguaçu além das Cataratas: 7 atrações que valem cada dia a mais", excerpt: "Foz do Iguaçu tem muito além das Cataratas. Descubra 7 atrações que valem cada dia a mais na cidade e planeje sua visita com dicas locais.", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-alem-das-cataratas.webp", ph: "Foto — Atrações além das Cataratas" },
 ];
 
@@ -323,7 +323,7 @@ export const blogRecent: BlogRecent[] = [
   { id: "bl-rec-5", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", slug: "maratona-internacional-de-foz-do-iguacu-2026" },
   { id: "bl-rec-1", title: "O que fazer em Foz do Iguaçu em 3 dias", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp", slug: "o-que-fazer-em-foz-do-iguacu-em-3-dias" },
   { id: "bl-rec-2", title: "Como chegar às Cataratas do Iguaçu saindo da pousada", date: "7 Jul 2026", img: "/images/blog/como-chegar-cataratas-iguacu-saindo-pousada.webp", slug: "como-chegar-as-cataratas-do-iguacu-saindo-da-pousada" },
-  { id: "bl-rec-3", title: "Onde se hospedar perto das Cataratas com bom custo-benefício", date: "7 Jul 2026", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp", slug: "onde-se-hospedar-perto-das-cataratas-com-bom-custo-beneficio" },
+  { id: "bl-rec-3", title: "Onde se hospedar em Foz do Iguaçu para visitar as Cataratas", date: "7 Jul 2026", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp", slug: "onde-se-hospedar-em-foz-do-iguacu-para-visitar-as-cataratas" },
   { id: "bl-rec-4", title: "O que fazer em Foz do Iguaçu além das Cataratas", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-alem-das-cataratas.webp", slug: "o-que-fazer-em-foz-do-iguacu-alem-das-cataratas" },
 ];
 
@@ -1045,7 +1045,7 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
       ] },
       { type: "figure", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", caption: "Buffet do Aipim Gastronomia by Chef Lopes, na Avenida das Cataratas, em Foz do Iguaçu." },
       { type: "h2", text: "Vale a pena parar no Aipim mesmo sem ter planejado?" },
-      { type: "p", text: "Sim, e quem foi uma vez costuma voltar no dia seguinte. O ambiente é descontraído, o atendimento tem aquele jeito brasileiro de receber bem, e você sai satisfeito sem gastar uma fortuna. Para quem está hospedado perto das Cataratas, como na Pousada Cataratas, o Aipim fica a poucos minutos e é uma opção natural para o almoço depois de uma manhã intensa no Parque Nacional." },
+      { type: "p", text: "Sim, e quem foi uma vez costuma voltar no dia seguinte. O ambiente é descontraído, o atendimento tem aquele jeito brasileiro de receber bem, e você sai satisfeito sem gastar uma fortuna. Para quem está hospedado no centro de Foz, como na Pousada Cataratas, o Aipim fica a poucos minutos e é uma opção natural para o almoço depois de uma manhã intensa no Parque Nacional." },
       { type: "h2", text: "E se o almoço no Aipim viesse de cortesia na sua reserva?" },
       { type: "p", text: "Imagine terminar a manhã nas Cataratas, voltar para a pousada, tomar um banho e ir almoçar no Aipim Gastronomia sem tirar dinheiro do bolso. É exatamente isso que o Pacote Longa Estadia da Pousada Cataratas oferece. Quem reserva 5 noites ou mais ganha 1 almoço de cortesia no Aipim Gastronomia para todos os hóspedes da reserva." },
       { type: "p", text: "E tem mais: o pacote também inclui transfer de ida e volta ao Paraguai, o que já resolve dois itens clássicos do roteiro de quem visita Foz do Iguaçu. Menos logística, mais aproveitamento." },
@@ -1156,7 +1156,7 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
         "Evite o sábado se puder: é o dia de maior movimento na ponte e nas lojas.",
       ] },
       { type: "h2", text: "Onde ficar para aproveitar tudo isso sem perder tempo" },
-      { type: "p", text: "Saber o que fazer em Foz do Iguaçu em 3 dias é meio caminho andado. A outra metade é ter uma base bem localizada, onde você chega descansado, come bem de manhã e ainda sai sem engarrafar. A nossa pousada fica a poucos minutos das Cataratas, com acesso fácil tanto para o lado brasileiro quanto para a Tríplice Fronteira e Itaipu. Sem carro, sem complicação: muitos dos nossos hóspedes fazem tudo de táxi ou aplicativo e gastam muito menos do que imaginavam." },
+      { type: "p", text: "Saber o que fazer em Foz do Iguaçu em 3 dias é meio caminho andado. A outra metade é ter uma base bem localizada, onde você chega descansado, come bem de manhã e ainda sai sem engarrafar. A nossa pousada fica no centro de Foz, a 100 metros da Avenida das Cataratas, o caminho direto para o Parque Nacional (cerca de 35 minutos de carro), e com acesso fácil também à Tríplice Fronteira e a Itaipu. Sem carro, sem complicação: muitos dos nossos hóspedes fazem tudo de táxi ou aplicativo e gastam muito menos do que imaginavam." },
       { type: "p", text: "Se você está planejando essa viagem, reserva direto com a gente. Aqui você encontra um atendimento de quem conhece cada canto da cidade e quer te ajudar a aproveitar cada hora dos seus três dias em Foz. Manda uma mensagem, conta seu roteiro e a gente te dá uma mãozinha para ajustar o que precisar." },
     ],
   },
@@ -1168,26 +1168,17 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
     author: "Equipe Pousada Cataratas",
     readTime: "4 min de leitura",
     body: [
-      { type: "p", text: "Você acorda, toma um café quentinho e já sente o cheiro da mata. Sabe que as Cataratas do Iguaçu estão ali, a poucos minutos. Mas como chegar às Cataratas do Iguaçu saindo da nossa pousada da forma mais rápida e tranquila possível? Essa é a dúvida mais comum de quem está prestes a reservar, e a gente responde com tudo que você precisa saber antes mesmo de arrumar a mochila." },
+      { type: "p", text: "Você acorda, toma um café quentinho e já sente o cheiro da mata. Sabe que o caminho até as Cataratas do Iguaçu começa a 100 metros da porta, na Avenida das Cataratas. Mas como chegar às Cataratas do Iguaçu saindo da nossa pousada da forma mais rápida e tranquila possível? Essa é a dúvida mais comum de quem está prestes a reservar, e a gente responde com tudo que você precisa saber antes mesmo de arrumar a mochila." },
       { type: "h2", text: "A distância que faz toda a diferença" },
-      { type: "p", text: "A pousada fica a aproximadamente 100 metros da Avenida das Cataratas, a via principal que conecta Foz do Iguaçu à entrada do Parque Nacional. Isso significa que, enquanto outros hóspedes ainda estão no carro saindo do centro da cidade, você já está no caminho. Não é pouca coisa quando se considera que o parque abre cedo e a fila para entrar cresce rápido nos fins de semana e feriados." },
+      { type: "p", text: "A pousada fica a aproximadamente 100 metros da Avenida das Cataratas, a via principal que conecta Foz do Iguaçu à entrada do Parque Nacional. Isso significa que, em vez de cruzar a cidade, você sai da pousada e já pega o caminho direto para o parque. Não é pouca coisa quando se considera que o parque abre cedo e a fila para entrar cresce rápido nos fins de semana e feriados." },
       { type: "p", text: "Essa localização coloca você no corredor natural de acesso ao parque, com fácil saída para qualquer modal de transporte que você prefira. A seguir, a gente detalha cada opção para você escolher a que faz mais sentido para o seu roteiro." },
-      { type: "h2", text: "Ir a pé: sim, é possível e bem simples" },
-      { type: "p", text: "Para quem curte uma caminhada matinal, a entrada principal do Parque Nacional do Iguaçu fica a cerca de 3 km da pousada, sempre seguindo pela Avenida das Cataratas. O percurso tem calçada boa parte do trecho e passa por verde dos dois lados da via. Em dias de sol, é um começo de manhã bem agradável. Leva em torno de 35 a 40 minutos em ritmo tranquilo." },
-      { type: "h3", text: "O que levar se for a pé" },
-      { type: "list", items: [
-        "Protetor solar aplicado antes de sair, porque o trecho tem trechos sem sombra",
-        "Garrafa de água, já que dentro do parque as opções de compra ficam concentradas em pontos específicos",
-        "Calçado fechado e confortável, o chão das trilhas dentro do parque é irregular em alguns trechos",
-        "O ingresso comprado com antecedência pelo site oficial do ICMBio, para não perder tempo na bilheteria",
-      ] },
       { type: "h2", text: "De carro próprio ou alugado: rápido e sem complicação" },
-      { type: "p", text: "Se você veio de carro ou alugou um em Foz, a saída da pousada já cai direto na Avenida das Cataratas. São menos de 5 minutos de viagem até o estacionamento do parque, que cobra uma taxa separada do ingresso. Chegar cedo compensa, porque as vagas perto da entrada esgotam nas temporadas de alta." },
+      { type: "p", text: "Se você veio de carro ou alugou um em Foz, a saída da pousada já cai direto na Avenida das Cataratas. A entrada do Parque Nacional do Iguaçu fica a cerca de 35 minutos de carro da pousada, pela Av. das Cataratas, e o estacionamento do parque cobra uma taxa separada do ingresso. Chegar cedo compensa, porque as vagas perto da entrada esgotam nas temporadas de alta." },
       { type: "h2", text: "Transporte público: a linha que leva direto ao parque" },
-      { type: "p", text: "Quem prefere não dirigir tem uma opção prática e barata: o ônibus da linha 120, conhecido como 'Cataratas', passa pela Avenida das Cataratas e leva até a entrada do parque. O trajeto dura entre 15 e 25 minutos dependendo do tráfego, e a parada mais próxima da pousada fica a menos de dois minutos a pé. O bilhete sai por um valor bem acessível, e você encontra o horário atualizado diretamente no aplicativo da TCFOZ ou perguntando na recepção." },
+      { type: "p", text: "Quem prefere não dirigir tem uma opção prática e barata: o ônibus da linha 120, conhecido como 'Cataratas', passa pela Avenida das Cataratas e leva até a entrada do parque. O trajeto leva mais tempo que de carro, por causa das paradas, então vale sair cedo; a parada mais próxima da pousada fica a menos de dois minutos a pé. O bilhete sai por um valor bem acessível, e você encontra o horário atualizado diretamente no aplicativo da TCFOZ ou perguntando na recepção." },
       { type: "p", text: "Uma dica real: evite pegar o ônibus entre 9h e 10h nos fins de semana de temporada alta. O veículo costuma lotar, e esperar o próximo pode custar 20 minutos preciosos. Saindo às 8h, você chega antes da fila engrossar e ainda aproveita a luz da manhã nas trilhas." },
       { type: "h2", text: "Táxi e aplicativos: quando vale a pena pagar um pouco mais" },
-      { type: "p", text: "Aplicativos como 99 e Uber funcionam bem em Foz do Iguaçu. A corrida da pousada até a portaria do parque fica em torno de 10 a 15 reais, dependendo do horário. Não é nada absurdo se você está com criança pequena, muita bagagem de dia, ou simplesmente quer porta a porta sem pensar em estacionamento. Táxi convencional também circula pela avenida e pode ser chamado na recepção." },
+      { type: "p", text: "Aplicativos como 99 e Uber funcionam bem em Foz do Iguaçu. O valor da corrida da pousada até a portaria do parque varia conforme o horário e a demanda, então confira a estimativa no app antes de sair. Vale a pena se você está com criança pequena, muita bagagem de dia, ou simplesmente quer porta a porta sem pensar em estacionamento. Táxi convencional também circula pela avenida e pode ser chamado na recepção." },
       { type: "h3", text: "Horários do parque: não chegue sem checar" },
       { type: "list", items: [
         "O Parque Nacional do Iguaçu abre às 9h e fecha às 17h na maior parte do ano, com variações sazonais.",
@@ -1196,13 +1187,13 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
         "Domingos e feriados têm fluxo bem maior, vale sair da pousada mais cedo.",
       ] },
       { type: "h2", text: "Resumo para quem já está quase decidindo" },
-      { type: "p", text: "Saber como chegar às Cataratas do Iguaçu a partir da pousada é mais simples do que parece, justamente porque a localização resolve boa parte do problema. A pé, de carro, de ônibus ou de aplicativo, o caminho é curto e sem rodeios. O que muda é o seu ritmo no dia: quem vai a pé escolhe a calma, quem vai de carro escolhe a flexibilidade, quem vai de ônibus escolhe o bolso mais leve." },
+      { type: "p", text: "Saber como chegar às Cataratas do Iguaçu a partir da pousada é mais simples do que parece, justamente porque a localização resolve boa parte do problema. De carro, de ônibus ou de aplicativo, o caminho é um só e sem rodeios: a Avenida das Cataratas, a 100 metros da pousada. O que muda é o seu ritmo no dia: quem vai de carro escolhe a flexibilidade, quem vai de ônibus escolhe o bolso mais leve, quem vai de aplicativo escolhe o porta a porta." },
       { type: "p", text: "Se tiver qualquer dúvida sobre horário de saída, como comprar o ingresso ou o que levar na mochila, pode perguntar na recepção antes de dormir. Aqui a gente conhece cada detalhe do caminho, e adoramos ajudar você a aproveitar cada minuto nas Cataratas." },
     ],
   },
-  "onde-se-hospedar-perto-das-cataratas-com-bom-custo-beneficio": {
+  "onde-se-hospedar-em-foz-do-iguacu-para-visitar-as-cataratas": {
     category: "Hospedagem",
-    title: "Onde se hospedar perto das Cataratas com bom custo-benefício em Foz do Iguaçu",
+    title: "Onde se hospedar em Foz do Iguaçu para visitar as Cataratas",
     cover: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp",
     date: "7 de Julho, 2026",
     author: "Equipe Pousada Cataratas",
@@ -1210,9 +1201,9 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
     body: [
       { type: "p", text: "Você pesquisou, comparou, abriu dezenas de abas e ainda não sabe onde se hospedar perto das Cataratas com bom custo-benefício. Foz do Iguaçu tem opções pra todo gosto, mas a diferença entre chegar descansado e pronto pra aproveitar ou perder horas no trânsito começa na escolha da hospedagem. E essa escolha importa mais do que parece." },
       { type: "h2", text: "O que faz uma hospedagem valer cada real que você paga" },
-      { type: "p", text: "Preço baixo não é sinônimo de custo-benefício. Quem já ficou num hotel distante sabe: o que você economiza no diário, você gasta em táxi, em tempo perdido e no cansaço de chegar nas atrações depois de uma hora de estrada. A equação muda quando a pousada fica a poucos minutos das Cataratas do Iguaçu e ainda entrega limpeza impecável, atendimento de gente que conhece a cidade de verdade e estacionamento seguro pra você largar o carro sem preocupação." },
+      { type: "p", text: "Preço baixo não é sinônimo de custo-benefício. Quem já ficou num hotel distante sabe: o que você economiza no diário, você gasta em táxi, em tempo perdido e no cansaço de chegar nas atrações depois de uma hora de estrada. A equação muda quando a pousada fica no centro de Foz, a 100 metros da Avenida das Cataratas, o caminho direto para o Parque Nacional (cerca de 35 minutos de carro), e ainda entrega limpeza impecável, atendimento de gente que conhece a cidade de verdade e estacionamento seguro pra você largar o carro sem preocupação." },
       { type: "p", text: "As avaliações de quem já se hospedou em Foz apontam sempre os mesmos pontos: a cama boa, o café da manhã farto, a piscina que salva no calor do Paraná e o cuidado de quem recebe. São esses detalhes que fazem a viagem valer." },
-      { type: "figure", img: "/images/real/home/fachada-frontal-pousada-cataratas-foz-do-iguacu.webp", caption: "A Pousada Cataratas fica a poucos minutos das Cataratas do Iguaçu, com piscina, café da manhã incluso e estacionamento seguro." },
+      { type: "figure", img: "/images/real/home/fachada-frontal-pousada-cataratas-foz-do-iguacu.webp", caption: "A Pousada Cataratas fica no centro de Foz do Iguaçu, a 100 metros da Avenida das Cataratas, com piscina, café da manhã incluso e estacionamento seguro." },
       { type: "h3", text: "O que os hóspedes mais elogiam nas pousadas de Foz" },
       { type: "list", items: [
         "Limpeza e organização dos quartos e áreas comuns",
@@ -1221,7 +1212,7 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
         "Piscina disponível pra descomprimir depois de um dia nas Cataratas",
         "Localização que coloca você a minutos dos principais atrativos",
       ] },
-      { type: "p", text: "Na prática, uma pousada bem localizada em Foz do Iguaçu resolve de uma vez o problema de deslocamento, segurança e conforto. Você acorda, toma café e já está perto de tudo, seja das Cataratas, seja da tríplice fronteira com Argentina e Paraguai. É exatamente esse conjunto que transforma uma hospedagem comum num ponto de partida que faz sentido pra sua viagem." },
+      { type: "p", text: "Na prática, uma pousada bem localizada em Foz do Iguaçu resolve de uma vez o problema de deslocamento, segurança e conforto. Você acorda, toma café e já está no caminho de tudo, seja das Cataratas, seja da tríplice fronteira com Argentina e Paraguai. É exatamente esse conjunto que transforma uma hospedagem comum num ponto de partida que faz sentido pra sua viagem." },
       { type: "h2", text: "Pousada ou hotel: onde seu dinheiro rende mais em Foz do Iguaçu" },
       { type: "p", text: "Quem pesquisa onde se hospedar perto das Cataratas com bom custo-benefício esbarra rápido numa dúvida real: vale a pena pagar mais por um hotel grande ou uma pousada entrega o mesmo conforto com mais vantagem? A resposta, na maioria das vezes, pende pra pousada. Não porque seja 'mais barata' no sentido genérico, mas porque o que você recebe em troca é mais denso: atendimento que reconhece o seu nome, estacionamento sem taxa extra escondida no checkout e aquela piscina que aparece como bônus no meio do calor de Foz." },
       { type: "p", text: "Hotéis maiores cobram pela estrutura que você talvez nunca use, salão de convenções, spa completo, restaurante gourmet. Já numa pousada bem gerida, cada real vai direto pro que importa: cama boa, banheiro limpo, café da manhã farto e uma recepção que te indica o melhor horário pra entrar nas Cataratas sem encarar fila." },
@@ -1261,7 +1252,7 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
         "Crianças pagam meia ou entram de graça dependendo da idade, confirme na hora.",
       ] },
       { type: "p", text: "E isso é só o começo. Foz ainda reserva velocidade no kartódromo, sabores da fronteira e shows que animam a noite inteira. Nos próximos tópicos, a gente te conta tudo para você chegar preparado e não perder nada." },
-      { type: "h2", text: "Adrena Kart: adrenalina de verdade a poucos minutos das Cataratas" },
+      { type: "h2", text: "Adrena Kart: adrenalina de verdade em Foz do Iguaçu" },
       { type: "p", text: "Se você pensa que Foz é só natureza, o kartódromo Adrena Kart vai te surpreender. Com pistas profissionais e karts velozes, é parada certa para quem quer quebrar o ritmo entre um passeio e outro. Perfeito para casais, amigos ou para aquele familiar competitivo que aparece em toda viagem." },
       { type: "h2", text: "Sabores da tríplice fronteira: comer bem também é programa" },
       { type: "p", text: "A gastronomia de Foz mistura sotaques brasileiros, argentinos e paraguaios no mesmo prato. Churrascarias robustas, comidinhas típicas no mercado e restaurantes que combinam temperos dos três países formam um roteiro à parte para quem curte comer bem sem gastar muito." },
@@ -1297,7 +1288,7 @@ export const artigoRecent: { title: string; date: string; img: string; slug: str
   { title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", slug: "maratona-internacional-de-foz-do-iguacu-2026" },
   { title: "O que fazer em Foz do Iguaçu em 3 dias", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp", slug: "o-que-fazer-em-foz-do-iguacu-em-3-dias" },
   { title: "Como chegar às Cataratas do Iguaçu saindo da pousada", date: "7 Jul 2026", img: "/images/blog/como-chegar-cataratas-iguacu-saindo-pousada.webp", slug: "como-chegar-as-cataratas-do-iguacu-saindo-da-pousada" },
-  { title: "Onde se hospedar perto das Cataratas com bom custo-benefício", date: "7 Jul 2026", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp", slug: "onde-se-hospedar-perto-das-cataratas-com-bom-custo-beneficio" },
+  { title: "Onde se hospedar em Foz do Iguaçu para visitar as Cataratas", date: "7 Jul 2026", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp", slug: "onde-se-hospedar-em-foz-do-iguacu-para-visitar-as-cataratas" },
   { title: "O que fazer em Foz do Iguaçu além das Cataratas", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-alem-das-cataratas.webp", slug: "o-que-fazer-em-foz-do-iguacu-alem-das-cataratas" },
 ];
 
@@ -1308,7 +1299,7 @@ export const artigoRelated: { href: string; title: string; date: string; img: st
   { href: "/blog/maratona-internacional-de-foz-do-iguacu-2026", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp" },
   { href: "/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias", title: "O que fazer em Foz do Iguaçu em 3 dias", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-em-3-dias-roteiro-completo.webp" },
   { href: "/blog/como-chegar-as-cataratas-do-iguacu-saindo-da-pousada", title: "Como chegar às Cataratas do Iguaçu saindo da pousada", date: "7 Jul 2026", img: "/images/blog/como-chegar-cataratas-iguacu-saindo-pousada.webp" },
-  { href: "/blog/onde-se-hospedar-perto-das-cataratas-com-bom-custo-beneficio", title: "Onde se hospedar perto das Cataratas com bom custo-benefício", date: "7 Jul 2026", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp" },
+  { href: "/blog/onde-se-hospedar-em-foz-do-iguacu-para-visitar-as-cataratas", title: "Onde se hospedar em Foz do Iguaçu para visitar as Cataratas", date: "7 Jul 2026", img: "/images/real/home/piscina-jardim-pousada-cataratas-foz-do-iguacu.webp" },
   { href: "/blog/o-que-fazer-em-foz-do-iguacu-alem-das-cataratas", title: "O que fazer em Foz do Iguaçu além das Cataratas", date: "7 Jul 2026", img: "/images/blog/o-que-fazer-em-foz-do-iguacu-alem-das-cataratas.webp" },
 ];
 
