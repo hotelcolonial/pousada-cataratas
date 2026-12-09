@@ -29,6 +29,14 @@ const nextConfig = {
         destination: "/:lang/promocao/outubro-kids",
         statusCode: 301,
       },
+      // Promoções duplicadas: a URL antiga /promocoes/<slug> mostrava a mesma
+      // página que /promocao/<slug>. Fica só /promocao/<slug>; a antiga faz 301
+      // no mesmo idioma. A listagem /promocoes (sem slug) não é afetada.
+      {
+        source: "/:lang(pt|es|en)/promocoes/:slug",
+        destination: "/:lang/promocao/:slug",
+        statusCode: 301,
+      },
       {
         source: "/:lang(pt|es|en)/promocao/maratona-2026",
         destination: "/:lang/promocoes",

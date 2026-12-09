@@ -342,6 +342,10 @@ export type QuartoDetail = {
   img: string;
   longDesc: string;
   longDesc2: string;
+  /** Para quem o quarto é ideal (texto informativo da página do quarto). */
+  ideal: string;
+  /** Camas, só quando o tipo está confirmado no site (fotos/descrição). */
+  beds?: { type: "casal" | "solteiro"; count: number }[];
   gallery: string[];
   photos?: { src: string; alt: string }[];
 };
@@ -353,6 +357,8 @@ export const quartoRooms: Record<string, QuartoDetail> = {
     img: "/images/real/quartos/quarto-duplo-pousada-cataratas-foz-do-iguacu.webp",
     longDesc: "Aconchegante e ideal para casais ou viagens a dois, o Quarto Duplo reúne tudo o que você precisa para um descanso tranquilo entre um passeio e outro pelas Cataratas.",
     longDesc2: "Cama de casal confortável, ar-condicionado, Wi-Fi grátis e um banheiro privativo bem equipado, num ambiente silencioso e bem cuidado.",
+    ideal: "casais ou viagens a dois",
+    beds: [{ type: "casal", count: 1 }],
     gallery: [
       "/images/pexels/pexels-271618-w700.jpg",
       "/images/pexels/pexels-271643-w700.jpg",
@@ -370,6 +376,8 @@ export const quartoRooms: Record<string, QuartoDetail> = {
     img: "/images/real/quartos/quarto-triplo-pousada-cataratas-foz-do-iguacu.webp",
     longDesc: "Mais espaço para quem viaja em trio ou em pequenas famílias, o Quarto Triplo oferece conforto extra sem abrir mão da tranquilidade.",
     longDesc2: "Camas confortáveis, ar-condicionado, Wi-Fi grátis e banheiro privativo, num ambiente pensado para todos descansarem bem.",
+    ideal: "trios ou pequenas famílias",
+    beds: [{ type: "casal", count: 1 }, { type: "solteiro", count: 1 }],
     gallery: [
       "/images/pexels/pexels-271639-w700.jpg",
       "/images/pexels/pexels-237371-w700.jpg",
@@ -387,6 +395,7 @@ export const quartoRooms: Record<string, QuartoDetail> = {
     img: "/images/real/quartos/quarto-quadruplo-pousada-cataratas-foz-do-iguacu.webp",
     longDesc: "Conforto para a família toda aproveitar Foz do Iguaçu junta. O Quarto Quádruplo tem bastante espaço para que todos descansem bem entre os passeios.",
     longDesc2: "Camas confortáveis, ar-condicionado, Wi-Fi grátis e banheiro privativo, num ambiente amplo e bem iluminado.",
+    ideal: "famílias",
     gallery: [
       "/images/pexels/pexels-271643-w700.jpg",
       "/images/pexels/pexels-271618-w700.jpg",
@@ -404,6 +413,7 @@ export const quartoRooms: Record<string, QuartoDetail> = {
     img: "/images/real/quartos/quarto-quintuplo-pousada-cataratas-foz-do-iguacu.webp",
     longDesc: "O espaço mais amplo da pousada, perfeito para famílias maiores que buscam privacidade e conforto durante a estadia em Foz do Iguaçu.",
     longDesc2: "Várias camas, ar-condicionado, Wi-Fi grátis e banheiro privativo, num ambiente espaçoso pensado para grupos.",
+    ideal: "famílias maiores e grupos",
     gallery: [
       "/images/pexels/pexels-261102-w700.jpg",
       "/images/pexels/pexels-271639-w700.jpg",
@@ -683,11 +693,6 @@ export const atracaoSteps: Record<string, string[]> = {
     "Estacione e comece o circuito pelo Rio Iguaçu, rumo ao Oceano",
   ],
 };
-
-// As URLs antigas /promocoes/<slug>. Mostram a mesma página que /promocao/<slug>
-// (mesma plantilla, mesmos dados de `produtoDetails`); esta lista existe só para
-// continuarem a ser geradas exatamente as que já estavam publicadas.
-export const PROMOCOES_SLUG_LEGADO = ["longa-estadia", "morador", "antecipada"];
 
 // ============ DETALLE: PRODUTO (Produto.dc.html) — indexado por slug ============
 // Enlazado desde el listado Promoções ("Reservar"). Usa el mismo ?promo= que a
@@ -1175,7 +1180,7 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
       { type: "h2", text: "De carro próprio ou alugado: rápido e sem complicação" },
       { type: "p", text: "Se você veio de carro ou alugou um em Foz, a saída da pousada já cai direto na Avenida das Cataratas. A entrada do Parque Nacional do Iguaçu fica a cerca de 35 minutos de carro da pousada, pela Av. das Cataratas, e o estacionamento do parque cobra uma taxa separada do ingresso. Chegar cedo compensa, porque as vagas perto da entrada esgotam nas temporadas de alta." },
       { type: "h2", text: "Transporte público: a linha que leva direto ao parque" },
-      { type: "p", text: "Quem prefere não dirigir tem uma opção prática e barata: o ônibus da linha 120, conhecido como 'Cataratas', passa pela Avenida das Cataratas e leva até a entrada do parque. O trajeto leva mais tempo que de carro, por causa das paradas, então vale sair cedo; a parada mais próxima da pousada fica a menos de dois minutos a pé. O bilhete sai por um valor bem acessível, e você encontra o horário atualizado diretamente no aplicativo da TCFOZ ou perguntando na recepção." },
+      { type: "p", text: "Quem prefere não dirigir tem uma opção prática e barata: o ônibus da linha 120, conhecido como 'Cataratas', passa pela Avenida das Cataratas e leva até a entrada do parque. O trajeto leva mais tempo que de carro, por causa das paradas, então vale sair cedo. Há uma parada de ônibus perto da pousada. O bilhete sai por um valor bem acessível, e você encontra o horário atualizado diretamente no aplicativo da TCFOZ ou perguntando na recepção." },
       { type: "p", text: "Uma dica real: evite pegar o ônibus entre 9h e 10h nos fins de semana de temporada alta. O veículo costuma lotar, e esperar o próximo pode custar 20 minutos preciosos. Saindo às 8h, você chega antes da fila engrossar e ainda aproveita a luz da manhã nas trilhas." },
       { type: "h2", text: "Táxi e aplicativos: quando vale a pena pagar um pouco mais" },
       { type: "p", text: "Aplicativos como 99 e Uber funcionam bem em Foz do Iguaçu. O valor da corrida da pousada até a portaria do parque varia conforme o horário e a demanda, então confira a estimativa no app antes de sair. Vale a pena se você está com criança pequena, muita bagagem de dia, ou simplesmente quer porta a porta sem pensar em estacionamento. Táxi convencional também circula pela avenida e pode ser chamado na recepção." },
@@ -1265,7 +1270,7 @@ export const artigoDetails: Record<string, ArtigoDetail> = {
       { type: "p", text: "Quando o sol vai embora, Foz acende outra chama. O Show Rafain reúne danças folclóricas de vários países sul-americanos em um espetáculo colorido e animado. Já o IPORÃ aposta em uma leitura mais contemporânea da cultura local, com música ao vivo e apresentações que prendem a atenção do começo ao fim. Planejar ao menos uma noite para esses shows é a decisão certa." },
       { type: "h3", text: "Dica de quem conhece: reserve o show com antecedência" },
       { type: "p", text: "Nos fins de semana e feriados, as sessões lotam rápido. Garantir o ingresso antes evita frustração e ainda deixa o restante do dia mais tranquilo, sem aquela correria de última hora." },
-      { type: "p", text: "Agora você já sabe o que fazer em Foz do Iguaçu além das Cataratas, e percebeu que a cidade pede mais dias do que a maioria das pessoas reserva. Nossa pousada fica pertinho de todos esses atrativos, com o aconchego de quem recebe você como visita de casa. Escolha as datas, faça sua reserva e deixa que a gente cuida do resto." },
+      { type: "p", text: "Agora você já sabe o que fazer em Foz do Iguaçu além das Cataratas, e percebeu que a cidade pede mais dias do que a maioria das pessoas reserva. Nossa pousada fica no centro de Foz, com fácil acesso a todos esses atrativos, com o aconchego de quem recebe você como visita de casa. Escolha as datas, faça sua reserva e deixa que a gente cuida do resto." },
     ],
   },
 };

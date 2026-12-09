@@ -205,7 +205,10 @@
     "servicosTitle": "Serviços do quarto",
     "actReservar": "Reservar agora",
     "actWhatsapp": "Falar no WhatsApp",
-    "aoredorTitle": "Ao redor da pousada"
+    "aoredorTitle": "Ao redor da pousada",
+    "infoText": "O {name} tem {size} e acomoda até {guests} hóspedes — ideal para {ideal}. A diária inclui café da manhã, o quarto tem ar-condicionado e Wi-Fi grátis, e o estacionamento é gratuito. A Pousada Cataratas fica no centro de Foz do Iguaçu, a 100 m da Av. das Cataratas, a cerca de 35 minutos de carro do Parque Nacional do Iguaçu.",
+    "camaCasal": "Cama de casal",
+    "camaSolteiro": "Cama de solteiro"
   },
   "galeria": {
     "bannerTitle": "Galeria",
@@ -363,13 +366,14 @@
   },
   "meta": {
     "titleSuffix": " | Pousada Cataratas",
-    "titleQuartos": "Acomodações | Pousada Cataratas",
-    "titleGaleria": "Galeria | Pousada Cataratas",
-    "titleAtracoes": "Atrações | Pousada Cataratas",
-    "titlePromocoes": "Promoções | Pousada Cataratas",
-    "titleBlog": "Blog | Pousada Cataratas",
+    "titleQuarto": "{name} em Foz do Iguaçu | Pousada Cataratas",
+    "titleQuartos": "Quartos em Foz do Iguaçu com café da manhã | Pousada Cataratas",
+    "titleGaleria": "Galeria | Pousada Cataratas em Foz do Iguaçu",
+    "titleAtracoes": "Atrações em Foz do Iguaçu | Pousada Cataratas",
+    "titlePromocoes": "Promoções em Foz do Iguaçu | Pousada Cataratas",
+    "titleBlog": "Blog de Foz do Iguaçu | Pousada Cataratas",
     "homeTitle": "Pousada Cataratas — Hospedagem em Foz do Iguaçu",
-    "description": "No coração de Foz do Iguaçu, a Pousada Cataratas é um refúgio aconchegante e encantador, perto dos principais pontos turísticos e da Tríplice Fronteira, com café da manhã e as melhores tarifas reservando direto.",
+    "description": "Refúgio aconchegante no coração de Foz do Iguaçu, perto da Tríplice Fronteira: a Pousada Cataratas tem café da manhã e melhor tarifa reservando direto.",
     "descQuartos": "Conheça os quartos da Pousada Cataratas em Foz do Iguaçu: duplo, triplo, quádruplo e quíntuplo, com ar-condicionado, Wi-Fi grátis e café da manhã.",
     "descGaleria": "Galeria de fotos da Pousada Cataratas em Foz do Iguaçu: quartos, piscina, área de lazer e a fachada da pousada, no coração da cidade e perto dos principais pontos turísticos.",
     "descAtracoes": "As melhores atrações de Foz do Iguaçu a partir da Pousada Cataratas: Cataratas do Iguaçu, Parque das Aves, Itaipu, Marco das Três Fronteiras e muito mais.",

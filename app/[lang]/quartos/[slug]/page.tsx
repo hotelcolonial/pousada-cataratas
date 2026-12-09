@@ -10,7 +10,7 @@ import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import { WHATSAPP_HREF } from "@/lib/whatsapp";
 import { bookingUrl } from "@/lib/booking";
-import { productLd, breadcrumbLd } from "@/lib/jsonld";
+import { hotelRoomLd, breadcrumbLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const dict = await getDictionary(lang);
   const rooms = getRooms(loc);
   const r = rooms[slug] ?? rooms["quarto-duplo"];
-  return pageMeta({ lang: loc, path: `/quartos/${slug}`, title: r.name + dict.meta.titleSuffix, description: r.longDesc, image: r.img });
+  return pageMeta({ lang: loc, path: `/quartos/${slug}`, title: format(dict.meta.titleQuarto, { name: r.name }), description: r.longDesc, image: r.img });
 }
 
 export function generateStaticParams() {
@@ -47,6 +47,8 @@ export default async function Quarto({ params }: { params: Promise<{ lang: strin
   const rooms = getRooms(loc);
   const quartoAmenities = getQuartoAmenities(loc);
   const r = rooms[slug] ?? rooms["quarto-duplo"];
+  const maxGuests = parseInt(r.guests, 10);
+  const camaLabel = { casal: dict.quartoDetail.camaCasal, solteiro: dict.quartoDetail.camaSolteiro };
 
   // "Ao redor da pousada": fotos reais das atrações (mesmas usadas em "Fique por dentro").
   const around = getQuartoAround(loc);
@@ -60,7 +62,19 @@ export default async function Quarto({ params }: { params: Promise<{ lang: strin
 
   return (
     <>
-      <JsonLd data={productLd({ lang: loc, slug, name: r.name, description: r.longDesc, image: r.img, price: r.price })} />
+      <JsonLd
+        data={hotelRoomLd({
+          lang: loc,
+          slug,
+          name: r.name,
+          description: r.longDesc,
+          image: r.img,
+          maxGuests,
+          sizeM2: parseFloat(r.size),
+          beds: r.beds?.map((b) => ({ type: camaLabel[b.type], count: b.count })),
+          amenities: quartoAmenities.map((a) => a.label),
+        })}
+      />
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.quartos, path: "/quartos" }, { name: r.name, path: `/quartos/${slug}` }])} />
       {/* HERO BANNER */}
       <section style={{ position: "relative", height: "23vh", minHeight: "180px", display: "flex", alignItems: "flex-end", background: "#143C7A", overflow: "hidden" }}>
@@ -124,6 +138,9 @@ export default async function Quarto({ params }: { params: Promise<{ lang: strin
               <h2 id="sobre" style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontWeight: 500, fontSize: "38px", lineHeight: 1.05, color: "#143C7A", margin: "48px 0 0", scrollMarginTop: "80px" }}>{dict.quartoDetail.sobreTitle}</h2>
               <p style={{ fontSize: "16px", lineHeight: 1.8, color: "#3A4654", margin: "22px 0 0" }}>{r.longDesc}</p>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "#7A8694", margin: "18px 0 0" }}>{r.longDesc2}</p>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "#7A8694", margin: "18px 0 0" }}>
+                {format(dict.quartoDetail.infoText, { name: r.name, size: r.size, guests: maxGuests, ideal: r.ideal })}
+              </p>
 
               <div style={{ height: "1px", background: "rgba(31,30,27,.12)", margin: "48px 0" }} />
 

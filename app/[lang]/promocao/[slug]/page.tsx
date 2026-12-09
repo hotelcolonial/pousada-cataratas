@@ -44,7 +44,6 @@ export default async function Produto({ params }: { params: Promise<{ lang: stri
       loc={loc}
       slug={slug}
       encerrada={promoEncerrada(slug)}
-      basePath="/promocao"
     />
   );
 }

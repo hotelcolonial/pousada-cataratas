@@ -205,7 +205,10 @@
     "servicosTitle": "Servicios de la habitación",
     "actReservar": "Reservar ahora",
     "actWhatsapp": "Hablar por WhatsApp",
-    "aoredorTitle": "Alrededor de la posada"
+    "aoredorTitle": "Alrededor de la posada",
+    "infoText": "La {name} tiene {size} y aloja hasta {guests} personas: ideal para {ideal}. La tarifa incluye desayuno, la habitación tiene aire acondicionado y Wi-Fi gratis, y el estacionamiento es gratis. La Pousada Cataratas está en el centro de Foz de Iguazú, a 100 m de la Av. das Cataratas, a unos 35 minutos en auto del Parque Nacional do Iguaçu.",
+    "camaCasal": "Cama matrimonial",
+    "camaSolteiro": "Cama individual"
   },
   "galeria": {
     "bannerTitle": "Galería de la posada",
@@ -363,13 +366,14 @@
   },
   "meta": {
     "titleSuffix": " | Pousada Cataratas",
+    "titleQuarto": "{name} en Foz de Iguazú | Pousada Cataratas",
     "titleQuartos": "Habitaciones en Foz de Iguazú | Pousada Cataratas",
     "titleGaleria": "Fotos del alojamiento en Foz de Iguazú | Pousada Cataratas",
     "titleAtracoes": "Qué visitar en Foz de Iguazú | Pousada Cataratas",
     "titlePromocoes": "Promociones en Foz de Iguazú | Pousada Cataratas",
     "titleBlog": "Blog de viajes en Foz de Iguazú | Pousada Cataratas",
     "homeTitle": "Alojamiento en el centro de Foz de Iguazú — Pousada Cataratas",
-    "description": "Hospedaje en el centro de Foz de Iguazú, del lado brasileño de la Triple Frontera. Posada con desayuno incluido, estacionamiento gratis, piscina y recepción las 24 horas. Reserva directo y paga menos.",
+    "description": "Hospedaje en el centro de Foz de Iguazú, lado brasileño. Desayuno incluido, estacionamiento gratis, piscina y recepción 24 h. Reserva directo y paga menos.",
     "descQuartos": "Habitaciones para 2, 3, 4 y hasta 5 personas en el centro de Foz de Iguazú, con aire acondicionado, Wi-Fi gratis, desayuno incluido y estacionamiento gratis.",
     "descGaleria": "Fotos del alojamiento: habitaciones para hasta 5 personas, piscina, espacio kids y el desayuno de la Pousada Cataratas, en el centro de Foz de Iguazú.",
     "descAtracoes": "Qué visitar desde Foz de Iguazú, del lado brasileño: Cataratas del Iguazú, Parque das Aves, Itaipú, el Hito de las Tres Fronteras y Ciudad del Este cruzando el Puente de la Amistad.",

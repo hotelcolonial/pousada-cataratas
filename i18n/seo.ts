@@ -28,9 +28,10 @@ export const robotsMeta: Metadata["robots"] = noindex
   : undefined;
 
 // Imagen social por defecto (fachada de la pousada) para Open Graph / Twitter
-// cuando la página no aporta una propia.
-export const defaultOgImage =
-  "/images/real/home/pousada-cataratas-foz-do-iguacu-fachada.webp";
+// cuando la página no aporta una propia. JPG 1200×630 (el formato que todas las
+// redes aceptan), generado desde la foto de la fachada con
+// scripts/generate-og-image.mjs.
+export const defaultOgImage = "/images/og/pousada-cataratas-foz-do-iguacu-og.jpg";
 
 // Formato de og:locale (idioma_TERRITORIO) por cada locale.
 const OG_LOCALE: Record<string, string> = {

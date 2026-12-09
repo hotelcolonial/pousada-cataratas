@@ -256,6 +256,7 @@ export const es: LocaleContent = {
       guests: "2 huéspedes",
       longDesc: "Acogedora e ideal para parejas o viajes de a dos, la Habitación Doble reúne todo lo que necesitas para un descanso tranquilo entre un paseo y otro por las Cataratas.",
       longDesc2: "Cama de matrimonio cómoda, aire acondicionado, Wi-Fi gratis y un baño privado bien equipado, en un ambiente silencioso y bien cuidado.",
+      ideal: "parejas o viajes de a dos",
       photos: photos([
         "Habitación Doble de la Pousada Cataratas en Foz de Iguazú con cama de matrimonio",
         "Cama de matrimonio, armario y frigobar de la Habitación Doble de la Pousada Cataratas en Foz de Iguazú",
@@ -268,6 +269,7 @@ export const es: LocaleContent = {
       guests: "3 huéspedes",
       longDesc: "Más espacio para quienes viajan en trío o en pequeñas familias, la Habitación Triple ofrece comodidad extra sin renunciar a la tranquilidad.",
       longDesc2: "Camas cómodas, aire acondicionado, Wi-Fi gratis y baño privado, en un ambiente pensado para que todos descansen bien.",
+      ideal: "tríos o familias pequeñas",
       photos: photos([
         "Habitación Triple de la Pousada Cataratas en Foz de Iguazú con cama de matrimonio y cama individual",
         "Cama de matrimonio y cama individual de la Habitación Triple de la Pousada Cataratas en Foz de Iguazú",
@@ -280,6 +282,7 @@ export const es: LocaleContent = {
       guests: "4 huéspedes",
       longDesc: "Comodidad para que toda la familia disfrute de Foz de Iguazú junta. La Habitación Cuádruple tiene bastante espacio para que todos descansen bien entre los paseos.",
       longDesc2: "Camas cómodas, aire acondicionado, Wi-Fi gratis y baño privado, en un ambiente amplio y bien iluminado.",
+      ideal: "familias",
       photos: photos([
         "Habitación Cuádruple de la Pousada Cataratas en Foz de Iguazú con cama de matrimonio y camas individuales",
         "Camas de la Habitación Cuádruple de la Pousada Cataratas en Foz de Iguazú, ideal para familias",
@@ -292,6 +295,7 @@ export const es: LocaleContent = {
       guests: "5 huéspedes",
       longDesc: "El espacio más amplio de la posada, perfecto para familias más grandes que buscan privacidad y comodidad durante la estancia en Foz de Iguazú.",
       longDesc2: "Varias camas, aire acondicionado, Wi-Fi gratis y baño privado, en un ambiente espacioso pensado para grupos.",
+      ideal: "familias más grandes y grupos",
       photos: photos([
         "Habitación Quíntuple de la Pousada Cataratas en Foz de Iguazú, amplia y para familias",
         "Camas de la Habitación Quíntuple de la Pousada Cataratas en Foz de Iguazú, ideal para grupos",
@@ -803,7 +807,7 @@ export const es: LocaleContent = {
         { text: "En auto propio o alquilado: rápido y sin complicaciones" },
         { text: "Si viniste en auto o alquilaste uno en Foz, la salida de la posada ya cae directo en la Avenida das Cataratas. La entrada del Parque Nacional do Iguaçu queda a unos 35 minutos en auto de la posada, por la Av. das Cataratas, y el estacionamiento del parque cobra una tasa aparte de la entrada. Llegar temprano compensa, porque las plazas cerca de la entrada se agotan en temporada alta." },
         { text: "Transporte público: la línea que lleva directo al parque" },
-        { text: "Quien prefiere no manejar tiene una opción práctica y barata: el bus de la línea 120, conocido como 'Cataratas', pasa por la Avenida das Cataratas y lleva hasta la entrada del parque. El trayecto lleva más tiempo que en auto, por las paradas, así que conviene salir temprano; la parada más cercana a la posada queda a menos de dos minutos a pie. El pasaje cuesta un valor muy accesible, y encuentras el horario actualizado directamente en la aplicación de TCFOZ o preguntando en recepción." },
+        { text: "Quien prefiere no manejar tiene una opción práctica y barata: el bus de la línea 120, conocido como 'Cataratas', pasa por la Avenida das Cataratas y lleva hasta la entrada del parque. El trayecto lleva más tiempo que en auto, por las paradas, así que conviene salir temprano. Hay una parada de bus cerca de la posada. El pasaje cuesta un valor muy accesible, y encuentras el horario actualizado directamente en la aplicación de TCFOZ o preguntando en recepción." },
         { text: "Un consejo real: evita tomar el bus entre las 9h y las 10h los fines de semana de temporada alta. El vehículo suele llenarse, y esperar el siguiente puede costar 20 minutos preciosos. Saliendo a las 8h, llegas antes de que la fila se engrose y además aprovechas la luz de la mañana en los senderos." },
         { text: "Taxi y aplicaciones: cuándo vale la pena pagar un poco más" },
         { text: "Aplicaciones como 99 y Uber funcionan bien en Foz de Iguazú. El precio del viaje de la posada hasta la entrada del parque varía según el horario y la demanda, así que revisa la estimación en la aplicación antes de salir. Vale la pena si vas con un niño pequeño, mucho equipaje de día, o simplemente quieres puerta a puerta sin pensar en estacionamiento. El taxi convencional también circula por la avenida y se puede llamar en recepción." },
@@ -891,7 +895,7 @@ export const es: LocaleContent = {
         { text: "Cuando el sol se va, Foz enciende otra llama. El Show Rafain reúne danzas folclóricas de varios países sudamericanos en un espectáculo colorido y animado. El IPORÃ, por su parte, apuesta por una lectura más contemporánea de la cultura local, con música en vivo y presentaciones que atrapan la atención de principio a fin. Planear al menos una noche para estos shows es la decisión correcta." },
         { text: "Consejo de quien conoce: reserva el show con antelación" },
         { text: "Los fines de semana y feriados, las sesiones se llenan rápido. Garantizar la entrada antes evita frustraciones y además deja el resto del día más tranquilo, sin esa carrera de última hora." },
-        { text: "Ahora ya sabes qué hacer en Foz de Iguazú además de las Cataratas, y te diste cuenta de que la ciudad pide más días de los que la mayoría de la gente reserva. Nuestra posada queda muy cerca de todos esos atractivos, con la calidez de quien te recibe como visita de casa. Elige las fechas, haz tu reserva y deja que nosotros nos ocupemos del resto." },
+        { text: "Ahora ya sabes qué hacer en Foz de Iguazú además de las Cataratas, y te diste cuenta de que la ciudad pide más días de los que la mayoría de la gente reserva. Nuestra posada queda en el centro de Foz de Iguazú, con fácil acceso a todos esos atractivos, con la calidez de quien te recibe como visita de casa. Elige las fechas, haz tu reserva y deja que nosotros nos ocupemos del resto." },
       ]),
     },
   },

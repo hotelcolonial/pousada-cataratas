@@ -22,9 +22,8 @@ import type { ProdutoDetail, ProdutoRelated } from "@/lib/data";
 //   → galeria (se a promo tiver) e quartos relacionados
 //
 // Acrescentar uma promo nova não obriga a tocar aqui: basta a entrada em
-// `produtoDetails` com destaque + benefícios. As duas rotas que a mostram
-// (/promocao/<slug> e a antiga /promocoes/<slug>) usam este mesmo componente,
-// para não haver dois desenhos da mesma coisa.
+// `produtoDetails` com destaque + benefícios. A rota /promocao/<slug> usa este
+// componente; a antiga /promocoes/<slug> faz 301 para ela (next.config.mjs).
 
 // Reemplazo del <image-slot fit="cover"> del export.
 function SlotImg({ src, alt = "", priority = false }: { src: string; alt?: string; priority?: boolean }) {
@@ -54,7 +53,6 @@ export default function PromoDetalhe({
   lang,
   loc,
   slug,
-  basePath,
   encerrada = false,
 }: {
   p: ProdutoDetail;
@@ -63,14 +61,12 @@ export default function PromoDetalhe({
   lang: string;
   loc: Locale;
   slug: string;
-  /** "/promocao" ou "/promocoes" — só para o breadcrumb da rota que a mostra. */
-  basePath: string;
   /** Passou do `fim` (lib/promos.ts): mostra o aviso e esconde os botões de reserva. */
   encerrada?: boolean;
 }) {
   return (
     <>
-      <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.promocoes, path: "/promocoes" }, { name: p.name, path: `${basePath}/${slug}` }])} />
+      <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.promocoes, path: "/promocoes" }, { name: p.name, path: `/promocao/${slug}` }])} />
 
       {/* ---------- BANNER: nome + gancho (ou a arte larga da promo, inteira) ---------- */}
       {p.bannerArte ? (

@@ -3,8 +3,17 @@
 import { localePath } from "@/i18n/config";
 import { siteUrl, siteName, defaultOgImage } from "@/i18n/seo";
 import { TRIPADVISOR } from "@/lib/tripadvisor";
+import { COMERCIAL } from "@/lib/comercial";
 
 const abs = (path: string) => `${siteUrl}${path}`;
+
+// @id del LodgingBusiness: los demás nodos (BlogPosting.publisher, HotelRoom.
+// containedInPlace) lo referencian en vez de repetir otra Organization.
+export const LODGING_ID = `${siteUrl}/#lodging`;
+const lodgingRef = { "@id": LODGING_ID };
+
+// Ficha de Google Maps de la pousada (mismo cid que el mapa del ContatoStrip).
+const MAPS_URL = "https://www.google.com/maps?cid=9336784945676779755";
 
 // Dirección real (igual en los tres idiomas).
 const ADDRESS = {
@@ -66,12 +75,18 @@ export function lodgingBusinessLd(lang: string, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
+    "@id": LODGING_ID,
     name: siteName,
-    alternateName: ["Hotel e Pousada Cataratas", "Pousada Bella Foz"],
+    alternateName: "Hotel e Pousada Cataratas",
+    legalName: "Pousada Bella Foz",
     description,
     url: abs(localePath(lang, "/")),
     image: abs(defaultOgImage),
-    telephone: "+55 0800 002 9215",
+    logo: abs("/images/pousada-logo.webp"),
+    telephone: COMERCIAL.telefone,
+    email: COMERCIAL.email,
+    hasMap: MAPS_URL,
+    openingHours: "Mo-Su 00:00-23:59", // recepção 24h
     priceRange: "R$320–R$620",
     address: ADDRESS,
     geo: {
@@ -110,11 +125,7 @@ export function articleLd(opts: {
     description: opts.description,
     image: abs(opts.image),
     author: { "@type": "Organization", name: opts.author },
-    publisher: {
-      "@type": "Organization",
-      name: siteName,
-      logo: { "@type": "ImageObject", url: abs("/images/pousada-logo.webp") },
-    },
+    publisher: lodgingRef,
     ...(opts.datePublished
       ? { datePublished: opts.datePublished, dateModified: opts.datePublished }
       : {}),
@@ -123,29 +134,64 @@ export function articleLd(opts: {
   };
 }
 
-// Product + Offer por cuarto, con precio en BRL.
-export function productLd(opts: {
+// HotelRoom por cuarto. Sin precio: la tarifa cambia por fecha y la da el motor
+// de reservas. `bed` solo se emite cuando se conoce el tipo de cama.
+export function hotelRoomLd(opts: {
   lang: string;
   slug: string;
   name: string;
   description: string;
   image: string;
-  price: string;
+  maxGuests: number;
+  sizeM2: number;
+  beds?: { type: string; count: number }[];
+  amenities: string[];
 }) {
+  const url = abs(localePath(opts.lang, `/quartos/${opts.slug}`));
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "HotelRoom",
+    "@id": `${url}#room`,
     name: opts.name,
     description: opts.description,
     image: abs(opts.image),
-    brand: { "@type": "Brand", name: siteName },
-    offers: {
-      "@type": "Offer",
-      price: opts.price,
-      priceCurrency: "BRL",
-      availability: "https://schema.org/InStock",
-      url: abs(localePath(opts.lang, `/quartos/${opts.slug}`)),
-    },
+    url,
+    occupancy: { "@type": "QuantitativeValue", maxValue: opts.maxGuests },
+    floorSize: { "@type": "QuantitativeValue", value: opts.sizeM2, unitCode: "MTK" },
+    ...(opts.beds?.length
+      ? {
+          bed: opts.beds.map((b) => ({
+            "@type": "BedDetails",
+            typeOfBed: b.type,
+            numberOfBeds: b.count,
+          })),
+        }
+      : {}),
+    amenityFeature: opts.amenities.map((name) => ({
+      "@type": "LocationFeatureSpecification",
+      name,
+      value: true,
+    })),
+    containedInPlace: lodgingRef,
+  };
+}
+
+// TouristAttraction para las páginas de atracciones. Sin distancias desde la
+// pousada ni coordenadas: no hay datos confirmados en el site.
+export function touristAttractionLd(opts: {
+  lang: string;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: opts.name,
+    description: opts.description,
+    image: abs(opts.image),
+    url: abs(localePath(opts.lang, `/atracoes/${opts.slug}`)),
   };
 }
 

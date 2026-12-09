@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { format } from "@/i18n/format";
 import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbLd } from "@/lib/jsonld";
+import { breadcrumbLd, touristAttractionLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { bookingUrl } from "@/lib/booking";
 
@@ -72,6 +72,7 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
 
   return (
     <>
+      <JsonLd data={touristAttractionLd({ lang: loc, slug: a.slug, name: a.name, description: a.desc1, image: a.banner })} />
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.atracoes, path: "/atracoes" }, { name: a.name, path: `/atracoes/${slug}` }])} />
       {/* HERO BANNER */}
       <section style={{ position: "relative", width: "100%", height: "46vh", minHeight: "360px", display: "flex", alignItems: "flex-end", overflow: "hidden", background: "#143C7A" }}>

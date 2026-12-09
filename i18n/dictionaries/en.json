@@ -205,7 +205,10 @@
     "servicosTitle": "Room services",
     "actReservar": "Book now",
     "actWhatsapp": "Chat on WhatsApp",
-    "aoredorTitle": "Around the guesthouse"
+    "aoredorTitle": "Around the guesthouse",
+    "infoText": "The {name} is {size} and sleeps up to {guests} guests — ideal for {ideal}. The rate includes breakfast, the room has air conditioning and free Wi-Fi, and parking is free. Pousada Cataratas is in downtown Foz do Iguaçu, 100 m from Av. das Cataratas, about a 35-minute drive from Iguaçu National Park.",
+    "camaCasal": "Double bed",
+    "camaSolteiro": "Single bed"
   },
   "galeria": {
     "bannerTitle": "Gallery",
@@ -368,13 +371,14 @@
   },
   "meta": {
     "titleSuffix": " | Pousada Cataratas",
-    "titleQuartos": "Rooms | Pousada Cataratas",
-    "titleGaleria": "Gallery | Pousada Cataratas",
-    "titleAtracoes": "Attractions | Pousada Cataratas",
-    "titlePromocoes": "Special Offers | Pousada Cataratas",
-    "titleBlog": "Blog | Pousada Cataratas",
+    "titleQuarto": "{name} in Foz do Iguaçu | Pousada Cataratas",
+    "titleQuartos": "Rooms in Foz do Iguaçu with Breakfast | Pousada Cataratas",
+    "titleGaleria": "Gallery | Pousada Cataratas in Foz do Iguaçu",
+    "titleAtracoes": "Attractions in Foz do Iguaçu | Pousada Cataratas",
+    "titlePromocoes": "Special Offers in Foz do Iguaçu | Pousada Cataratas",
+    "titleBlog": "Foz do Iguaçu Travel Blog | Pousada Cataratas",
     "homeTitle": "Pousada Cataratas — Stay in Foz do Iguaçu",
-    "description": "In the heart of Foz do Iguaçu, Pousada Cataratas is a cozy and charming retreat, close to the main tourist spots and the Triple Frontier, with breakfast and the best rates when you book direct.",
+    "description": "In the heart of Foz do Iguaçu, Pousada Cataratas is a cozy retreat near the Triple Frontier, with breakfast and the best rates when you book direct.",
     "descQuartos": "Explore the rooms at Pousada Cataratas in Foz do Iguaçu: double, triple, quadruple and quintuple, with air conditioning, free Wi-Fi and breakfast.",
     "descGaleria": "Photo gallery of Pousada Cataratas in Foz do Iguaçu: rooms, pool, leisure area and the guesthouse facade, in the heart of the city and close to the main tourist spots.",
     "descAtracoes": "The best attractions in Foz do Iguaçu from Pousada Cataratas: Iguaçu Falls, Bird Park, Itaipu, the Triple Frontier Landmark and much more.",

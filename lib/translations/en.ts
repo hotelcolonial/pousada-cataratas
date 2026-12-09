@@ -236,6 +236,7 @@ export const en: LocaleContent = {
       guests: "2 guests",
       longDesc: "Cozy and ideal for couples or trips for two, the Double Room brings together everything you need for a peaceful rest between one outing and another around the Falls.",
       longDesc2: "A comfortable double bed, air conditioning, free Wi-Fi and a well-equipped private bathroom, in a quiet and well-kept setting.",
+      ideal: "couples or trips for two",
       photos: [
         { src: "/images/real/quartos/quarto-duplo-pousada-cataratas-foz-do-iguacu.webp", alt: "Double Room at Pousada Cataratas in Foz do Iguaçu with a double bed" },
         { src: "/images/real/quartos/quarto-duplo-cama-armario-pousada-cataratas-foz-do-iguacu.webp", alt: "Double bed, wardrobe and minibar of the Double Room at Pousada Cataratas in Foz do Iguaçu" },
@@ -248,6 +249,7 @@ export const en: LocaleContent = {
       guests: "3 guests",
       longDesc: "More space for those traveling in a trio or in small families, the Triple Room offers extra comfort without giving up peace and quiet.",
       longDesc2: "Comfortable beds, air conditioning, free Wi-Fi and a private bathroom, in a setting designed for everyone to rest well.",
+      ideal: "groups of three or small families",
       photos: [
         { src: "/images/real/quartos/quarto-triplo-pousada-cataratas-foz-do-iguacu.webp", alt: "Triple Room at Pousada Cataratas in Foz do Iguaçu with a double bed and a single bed" },
         { src: "/images/real/quartos/quarto-triplo-camas-pousada-cataratas-foz-do-iguacu.webp", alt: "Double bed and single bed of the Triple Room at Pousada Cataratas in Foz do Iguaçu" },
@@ -260,6 +262,7 @@ export const en: LocaleContent = {
       guests: "4 guests",
       longDesc: "Comfort for the whole family to enjoy Foz do Iguaçu together. The Quadruple Room has plenty of space so everyone can rest well between outings.",
       longDesc2: "Comfortable beds, air conditioning, free Wi-Fi and a private bathroom, in a spacious, well-lit setting.",
+      ideal: "families",
       photos: [
         { src: "/images/real/quartos/quarto-quadruplo-pousada-cataratas-foz-do-iguacu.webp", alt: "Quadruple Room at Pousada Cataratas in Foz do Iguaçu with a double bed and single beds" },
         { src: "/images/real/quartos/quarto-quadruplo-camas-pousada-cataratas-foz-do-iguacu.webp", alt: "Beds of the Quadruple Room at Pousada Cataratas in Foz do Iguaçu, ideal for families" },
@@ -272,6 +275,7 @@ export const en: LocaleContent = {
       guests: "5 guests",
       longDesc: "The most spacious room in the guesthouse, perfect for larger families seeking privacy and comfort during their stay in Foz do Iguaçu.",
       longDesc2: "Several beds, air conditioning, free Wi-Fi and a private bathroom, in a spacious setting designed for groups.",
+      ideal: "larger families and groups",
       photos: [
         { src: "/images/real/quartos/quarto-quintuplo-pousada-cataratas-foz-do-iguacu.webp", alt: "Quintuple Room at Pousada Cataratas in Foz do Iguaçu, spacious and for families" },
         { src: "/images/real/quartos/quarto-quintuplo-camas-pousada-cataratas-foz-do-iguacu.webp", alt: "Beds of the Quintuple Room at Pousada Cataratas in Foz do Iguaçu, ideal for groups" },
@@ -783,7 +787,7 @@ export const en: LocaleContent = {
         { type: "h2", text: "By your own or rented car: fast and hassle-free" },
         { type: "p", text: "If you came by car or rented one in Foz, leaving the guesthouse takes you straight onto Avenida das Cataratas. The entrance to Iguaçu National Park is about a 35-minute drive from the guesthouse, along Av. das Cataratas, and the park's parking lot charges a fee separate from the ticket. Arriving early pays off, because the spots near the entrance fill up during high season." },
         { type: "h2", text: "Public transport: the line that goes straight to the park" },
-        { type: "p", text: "Those who prefer not to drive have a practical and cheap option: the line 120 bus, known as 'Cataratas', runs along Avenida das Cataratas and goes to the park entrance. The trip takes longer than by car because of the stops, so it's worth leaving early; the stop closest to the guesthouse is less than two minutes' walk away. The fare is very affordable, and you can find the updated schedule directly in the TCFOZ app or by asking at the front desk." },
+        { type: "p", text: "Those who prefer not to drive have a practical and cheap option: the line 120 bus, known as 'Cataratas', runs along Avenida das Cataratas and goes to the park entrance. The trip takes longer than by car because of the stops, so it's worth leaving early. There's a bus stop near the guesthouse. The fare is very affordable, and you can find the updated schedule directly in the TCFOZ app or by asking at the front desk." },
         { type: "p", text: "A real tip: avoid taking the bus between 9 and 10 am on high-season weekends. The vehicle tends to get crowded, and waiting for the next one can cost 20 precious minutes. Leaving at 8 am, you arrive before the line gets long and still enjoy the morning light on the trails." },
         { type: "h2", text: "Taxi and apps: when it's worth paying a little more" },
         { type: "p", text: "Apps like 99 and Uber work well in Foz do Iguaçu. The fare from the guesthouse to the park gate varies with the time of day and demand, so check the estimate in the app before you leave. It's worth it if you have a small child, a lot of luggage for the day, or simply want door-to-door service without thinking about parking. Conventional taxis also circulate along the avenue and can be called at the front desk." },
@@ -871,7 +875,7 @@ export const en: LocaleContent = {
         { type: "p", text: "When the sun goes down, Foz lights another flame. The Rafain Show brings together folk dances from various South American countries in a colorful and lively spectacle. IPORÃ, on the other hand, takes a more contemporary reading of local culture, with live music and performances that hold your attention from start to finish. Planning at least one night for these shows is the right decision." },
         { type: "h3", text: "A tip from those in the know: book the show in advance" },
         { type: "p", text: "On weekends and holidays, the sessions sell out quickly. Securing your ticket beforehand avoids frustration and also makes the rest of the day more relaxed, without that last-minute rush." },
-        { type: "p", text: "Now you already know what to do in Foz do Iguaçu beyond the Falls, and you've realized that the city calls for more days than most people book. Our guesthouse is right near all these attractions, with the warmth of hosts who welcome you like a guest at home. Choose your dates, make your booking and let us take care of the rest." },
+        { type: "p", text: "Now you already know what to do in Foz do Iguaçu beyond the Falls, and you've realized that the city calls for more days than most people book. Our guesthouse is in downtown Foz, with easy access to all these attractions, with the warmth of hosts who welcome you like a guest at home. Choose your dates, make your booking and let us take care of the rest." },
       ],
     },
   },
