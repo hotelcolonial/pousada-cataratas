@@ -2,6 +2,7 @@
 // Todo el texto visible se recibe ya localizado según el idioma de la página.
 import { localePath } from "@/i18n/config";
 import { siteUrl, siteName, defaultOgImage } from "@/i18n/seo";
+import { TRIPADVISOR } from "@/lib/tripadvisor";
 
 const abs = (path: string) => `${siteUrl}${path}`;
 
@@ -66,10 +67,11 @@ export function lodgingBusinessLd(lang: string, description: string) {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     name: siteName,
+    alternateName: ["Hotel e Pousada Cataratas", "Pousada Bella Foz"],
     description,
     url: abs(localePath(lang, "/")),
     image: abs(defaultOgImage),
-    telephone: "+55 0800 002 9215",
+    telephone: ["+55 0800 002 9215", "+55 45 3523-7841"],
     priceRange: "R$320–R$620",
     address: ADDRESS,
     geo: {
@@ -77,8 +79,17 @@ export function lodgingBusinessLd(lang: string, description: string) {
       latitude: -25.5555564,
       longitude: -54.5682326,
     },
+    starRating: { "@type": "Rating", ratingValue: 3 },
+    numberOfRooms: 27,
+    checkinTime: "13:00",
+    checkoutTime: "11:00",
     amenityFeature: amenities,
     availableLanguage: ["pt-BR", "es", "en"],
+    sameAs: [
+      "https://www.instagram.com/pousadacataratas/",
+      "https://www.facebook.com/pousadacataratasfoz",
+      TRIPADVISOR.reviewUrl,
+    ],
   };
 }
 

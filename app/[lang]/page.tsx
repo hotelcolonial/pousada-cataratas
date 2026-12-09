@@ -13,6 +13,7 @@ import { pageMeta } from "@/i18n/seo";
 import { bookingUrl } from "@/lib/booking";
 import { promosAtivas, promosDestaque, promoTexto, PROMO_BTN_BG } from "@/lib/promos";
 import PromoCard from "@/components/promo/PromoCard";
+import { formatRating } from "@/lib/tripadvisor";
 import type { Metadata } from "next";
 
 // As promoções com prazo (`fim` em lib/promos.ts) saem sozinhas: a página
@@ -370,7 +371,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <div className="pc-str-lab">{dict.home.strStatRecepcao}</div>
               </div>
               <div>
-                <div className="pc-str-num">4.8</div>
+                <div className="pc-str-num">{formatRating(loc)}</div>
                 <div className="pc-str-lab">{dict.home.strStatAvaliacao}</div>
               </div>
               <div>

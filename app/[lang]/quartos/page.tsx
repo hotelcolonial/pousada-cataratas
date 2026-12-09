@@ -8,6 +8,7 @@ import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { bookingUrl } from "@/lib/booking";
+import { COMERCIAL } from "@/lib/comercial";
 import type { Metadata } from "next";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -82,7 +83,7 @@ export default async function Quartos({ params }: { params: Promise<{ lang: stri
                   </span>
                   <div>
                     <div style={{ fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "rgba(199,154,106,.85)" }}>{dict.quartosList.telefoneLabel}</div>
-                    <div style={{ fontSize: "15px", lineHeight: 1.5, color: "#F4F1EB", marginTop: "7px" }}>+55 45 0000-0000</div>
+                    <div style={{ fontSize: "15px", lineHeight: 1.5, color: "#F4F1EB", marginTop: "7px" }}>+55 {COMERCIAL.telefone}</div>
                   </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "flex-start", gap: "18px" }}>
@@ -105,7 +106,6 @@ export default async function Quartos({ params }: { params: Promise<{ lang: stri
         {/* NOSSOS QUARTOS (cards) */}
         <section className="in-wrap q-intro q-sec" style={{ paddingBottom: "120px" }}>
           <div style={{ textAlign: "center" }}>
-            <div style={{ color: "#C79A6A", letterSpacing: ".42em", fontSize: "13px" }}>★★★★★</div>
             <h2 style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontWeight: 500, fontSize: "58px", lineHeight: 1, color: "#143C7A", margin: "16px 0 0", letterSpacing: "-.01em" }}>
               {dict.quartosList.quartosTitle}
             </h2>
@@ -118,7 +118,6 @@ export default async function Quartos({ params }: { params: Promise<{ lang: stri
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.52))" }} />
                   <div style={{ position: "absolute", left: "20px", bottom: "16px", display: "flex", alignItems: "center", gap: "12px", color: "#FFFFFF" }}>
                     <span style={{ fontSize: "10.5px", letterSpacing: ".24em", textTransform: "uppercase" }}>{c.tag}</span>
-                    <span style={{ color: "#E7CBA6", letterSpacing: ".16em", fontSize: "10px" }}>★★★★★</span>
                   </div>
                 </div>
                 <div style={{ padding: "30px 30px 0", display: "flex", flexDirection: "column", flex: 1 }}>
