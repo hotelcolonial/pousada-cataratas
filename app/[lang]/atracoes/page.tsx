@@ -76,10 +76,12 @@ export default async function Atracoes({ params }: { params: Promise<{ lang: str
                     <div className="at-imgbox">
                       <SlotImg src={f.img} alt={format(dict.alt.atracao, { name: f.name })} />
                     </div>
-                    <div className={f.badgeSide ? `at-badge ${f.badgeSide}` : "at-badge"}>
-                      <div className="at-fnum">{f.dist}</div>
-                      <div className="at-flab">{f.distLabel}</div>
-                    </div>
+                    {f.dist && (
+                      <div className={f.badgeSide ? `at-badge ${f.badgeSide}` : "at-badge"}>
+                        <div className="at-fnum">{f.dist}</div>
+                        <div className="at-flab">{f.distLabel}</div>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <div className="at-eyebrow">{f.eyebrow}</div>
@@ -137,7 +139,7 @@ export default async function Atracoes({ params }: { params: Promise<{ lang: str
                     </svg>
                   </span>
                   <span style={{ flex: 1, fontSize: "15px", color: "rgba(255,255,255,.95)" }}>{n.name}</span>
-                  <span style={{ flex: "none", fontSize: "12px", letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.6)" }}>{n.dist}</span>
+                  {n.dist && <span style={{ flex: "none", fontSize: "12px", letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.6)" }}>{n.dist}</span>}
                 </div>
               ))}
             </div>

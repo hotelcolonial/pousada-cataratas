@@ -49,6 +49,14 @@ export default async function Quarto({ params }: { params: Promise<{ lang: strin
   const r = rooms[slug] ?? rooms["quarto-duplo"];
   const maxGuests = parseInt(r.guests, 10);
   const camaLabel = { casal: dict.quartoDetail.camaCasal, solteiro: dict.quartoDetail.camaSolteiro };
+  // "1 cama de casal e 2 camas de solteiro" (texto informativo).
+  const camaTxt = {
+    casal: [dict.quartoDetail.camaCasalTxt, dict.quartoDetail.camaCasalTxtPl],
+    solteiro: [dict.quartoDetail.camaSolteiroTxt, dict.quartoDetail.camaSolteiroTxtPl],
+  };
+  const camas = (r.beds ?? [])
+    .map((b) => format(camaTxt[b.type][b.count === 1 ? 0 : 1], { n: b.count }))
+    .join(dict.quartoDetail.camasJoin);
 
   // "Ao redor da pousada": fotos reais das atrações (mesmas usadas em "Fique por dentro").
   const around = getQuartoAround(loc);
@@ -139,7 +147,7 @@ export default async function Quarto({ params }: { params: Promise<{ lang: strin
               <p style={{ fontSize: "16px", lineHeight: 1.8, color: "#3A4654", margin: "22px 0 0" }}>{r.longDesc}</p>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "#7A8694", margin: "18px 0 0" }}>{r.longDesc2}</p>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "#7A8694", margin: "18px 0 0" }}>
-                {format(dict.quartoDetail.infoText, { name: r.name, size: r.size, guests: maxGuests, ideal: r.ideal })}
+                {format(dict.quartoDetail.infoText, { name: r.name, size: r.size, camas, guests: maxGuests, ideal: r.ideal })}
               </p>
 
               <div style={{ height: "1px", background: "rgba(31,30,27,.12)", margin: "48px 0" }} />

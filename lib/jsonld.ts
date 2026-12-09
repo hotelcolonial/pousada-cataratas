@@ -177,13 +177,14 @@ export function hotelRoomLd(opts: {
 }
 
 // TouristAttraction para las páginas de atracciones. Sin distancias desde la
-// pousada ni coordenadas: no hay datos confirmados en el site.
+// pousada (no confirmadas). geo = ficha del lugar en Google Maps.
 export function touristAttractionLd(opts: {
   lang: string;
   slug: string;
   name: string;
   description: string;
   image: string;
+  geo: { lat: number; lng: number };
 }) {
   return {
     "@context": "https://schema.org",
@@ -191,6 +192,7 @@ export function touristAttractionLd(opts: {
     name: opts.name,
     description: opts.description,
     image: abs(opts.image),
+    geo: { "@type": "GeoCoordinates", latitude: opts.geo.lat, longitude: opts.geo.lng },
     url: abs(localePath(opts.lang, `/atracoes/${opts.slug}`)),
   };
 }

@@ -255,30 +255,30 @@ export type AtracaoFeatured = {
 
 // featured — destaques da página Atrações. Valores sin cambios.
 export const atracoesFeatured: AtracaoFeatured[] = [
-  { id: "at-feat-1", revClass: "", badgeSide: "", href: "Atracao.dc.html?atracao=cataratas", eyebrow: "Patrimônio natural", name: "Cataratas do Iguaçu", dist: "20", distLabel: "min de carro", img: "/images/real/atracoes/cataratas-do-iguacu-mirante-foz-do-iguacu.webp", desc: "Uma das Sete Maravilhas da Natureza, com mais de 270 quedas d'água cercadas por mata atlântica. Trilhas, passarelas e o famoso mirante da Garganta do Diabo, com fácil acesso a partir da pousada." },
-  { id: "at-feat-2", revClass: "rev", badgeSide: "left", href: "Atracao.dc.html?atracao=parque-das-aves", eyebrow: "Vida selvagem", name: "Parque das Aves", dist: "15", distLabel: "min de carro", img: "/images/real/atracoes/parque-das-aves-jandaia-foz-do-iguacu.webp", desc: "O maior parque de aves da América Latina, com viveiros imersivos onde tucanos, araras e flamingos vivem pertinho de você. Um passeio perfeito para todas as idades, ao lado das Cataratas." },
-  { id: "at-feat-3", revClass: "", badgeSide: "", href: "Atracao.dc.html?atracao=marco-tres-fronteiras", eyebrow: "Tríplice fronteira", name: "Marco das Três Fronteiras", dist: "25", distLabel: "min de carro", img: "/images/real/atracoes/marco-das-tres-fronteiras-obelisco-foz-do-iguacu.webp", desc: "O ponto onde Brasil, Argentina e Paraguai se encontram, às margens dos rios Iguaçu e Paraná. Mirante, gastronomia e um espetáculo de luzes ao entardecer." },
-  { id: "at-feat-4", revClass: "rev", badgeSide: "left", href: "Atracao.dc.html?atracao=itaipu", eyebrow: "Engenharia & natureza", name: "Usina de Itaipu", dist: "35", distLabel: "min de carro", img: "/images/real/atracoes/usina-de-itaipu-barragem-foz-do-iguacu.webp", desc: "Uma das maiores hidrelétricas do mundo, com visitas guiadas, iluminação noturna e o Refúgio Biológico. Uma experiência que une tecnologia e preservação ambiental." },
-  { id: "at-feat-5", revClass: "", badgeSide: "", href: "Atracao.dc.html?atracao=aquafoz", eyebrow: "Vida aquática", name: "AquaFoz", dist: "15", distLabel: "min de carro", img: "/images/real/atracoes/aqua-foz-grande-aquario-especies-marinhas.webp", desc: "Um dos maiores aquários da América do Sul: um circuito de 750 metros por três pavimentos que recria o caminho das águas dos rios Iguaçu e Paraná, com mais de 300 espécies de água doce e salgada, do Alto Iguaçu ao Oceano." },
+  { id: "at-feat-1", revClass: "", badgeSide: "", href: "Atracao.dc.html?atracao=cataratas", eyebrow: "Patrimônio natural", name: "Cataratas do Iguaçu", dist: "35", distLabel: "min de carro", img: "/images/real/atracoes/cataratas-do-iguacu-mirante-foz-do-iguacu.webp", desc: "Uma das Sete Maravilhas da Natureza, com mais de 270 quedas d'água cercadas por mata atlântica. Trilhas, passarelas e o famoso mirante da Garganta do Diabo, com fácil acesso a partir da pousada." },
+  { id: "at-feat-2", revClass: "rev", badgeSide: "left", href: "Atracao.dc.html?atracao=parque-das-aves", eyebrow: "Vida selvagem", name: "Parque das Aves", dist: "", distLabel: "min de carro", img: "/images/real/atracoes/parque-das-aves-jandaia-foz-do-iguacu.webp", desc: "O maior parque de aves da América Latina, com viveiros imersivos onde tucanos, araras e flamingos vivem pertinho de você. Um passeio perfeito para todas as idades, ao lado das Cataratas." },
+  { id: "at-feat-3", revClass: "", badgeSide: "", href: "Atracao.dc.html?atracao=marco-tres-fronteiras", eyebrow: "Tríplice fronteira", name: "Marco das Três Fronteiras", dist: "", distLabel: "min de carro", img: "/images/real/atracoes/marco-das-tres-fronteiras-obelisco-foz-do-iguacu.webp", desc: "O ponto onde Brasil, Argentina e Paraguai se encontram, às margens dos rios Iguaçu e Paraná. Mirante, gastronomia e um espetáculo de luzes ao entardecer." },
+  { id: "at-feat-4", revClass: "rev", badgeSide: "left", href: "Atracao.dc.html?atracao=itaipu", eyebrow: "Engenharia & natureza", name: "Usina de Itaipu", dist: "", distLabel: "min de carro", img: "/images/real/atracoes/usina-de-itaipu-barragem-foz-do-iguacu.webp", desc: "Uma das maiores hidrelétricas do mundo, com visitas guiadas, iluminação noturna e o Refúgio Biológico. Uma experiência que une tecnologia e preservação ambiental." },
+  { id: "at-feat-5", revClass: "", badgeSide: "", href: "Atracao.dc.html?atracao=aquafoz", eyebrow: "Vida aquática", name: "AquaFoz", dist: "", distLabel: "min de carro", img: "/images/real/atracoes/aqua-foz-grande-aquario-especies-marinhas.webp", desc: "Um dos maiores aquários da América do Sul: um circuito de 750 metros por três pavimentos que recria o caminho das águas dos rios Iguaçu e Paraná, com mais de 300 espécies de água doce e salgada, do Alto Iguaçu ao Oceano." },
 ];
 
 export type AtracaoCard = { id: string; name: string; meta: string; badge: string; img: string; url: string };
 
 // cards — grid "Mais para explorar em Foz".
 export const atracoesCards: AtracaoCard[] = [
-  { id: "at-card-1", name: "Adrena Kart", meta: "5 min · Aventura", badge: "Diversão", img: "/images/real/atracoes/adrena-kart-foz-do-iguacu.webp", url: "https://adrenakart.com.br/" },
-  { id: "at-card-2", name: "Rafain Show", meta: "12 min · Gastronomia", badge: "Noite", img: "/images/real/atracoes/rafain-churrascaria-show-foz-do-iguacu.webp", url: "https://www.rafainchurrascaria.com.br/" },
-  { id: "at-card-3", name: "Shopping Catuaí", meta: "14 min · Compras", badge: "Compras", img: "/images/real/atracoes/shopping-catuai-palladium-foz-do-iguacu.webp", url: "https://catuaipalladium.com.br/" },
+  { id: "at-card-1", name: "Adrena Kart", meta: "Aventura", badge: "Diversão", img: "/images/real/atracoes/adrena-kart-foz-do-iguacu.webp", url: "https://adrenakart.com.br/" },
+  { id: "at-card-2", name: "Rafain Show", meta: "Gastronomia", badge: "Noite", img: "/images/real/atracoes/rafain-churrascaria-show-foz-do-iguacu.webp", url: "https://www.rafainchurrascaria.com.br/" },
+  { id: "at-card-3", name: "Shopping Catuaí", meta: "Compras", badge: "Compras", img: "/images/real/atracoes/shopping-catuai-palladium-foz-do-iguacu.webp", url: "https://catuaipalladium.com.br/" },
 ];
 
 export type AtracaoNearby = { name: string; dist: string };
 
 // nearby — lista "No coração de Foz do Iguaçu".
 export const atracoesNearby: AtracaoNearby[] = [
-  { name: "Cataratas do Iguaçu", dist: "10 min" },
-  { name: "Parque das Aves", dist: "6 min" },
-  { name: "Marco das Três Fronteiras", dist: "15 min" },
-  { name: "Usina de Itaipu", dist: "20 min" },
+  { name: "Cataratas do Iguaçu", dist: "35 min" },
+  { name: "Parque das Aves", dist: "" },
+  { name: "Marco das Três Fronteiras", dist: "" },
+  { name: "Usina de Itaipu", dist: "" },
 ];
 
 export type BlogPost = {
@@ -344,7 +344,7 @@ export type QuartoDetail = {
   longDesc2: string;
   /** Para quem o quarto é ideal (texto informativo da página do quarto). */
   ideal: string;
-  /** Camas, só quando o tipo está confirmado no site (fotos/descrição). */
+  /** Camas do quarto (confirmadas pela Pousada). */
   beds?: { type: "casal" | "solteiro"; count: number }[];
   gallery: string[];
   photos?: { src: string; alt: string }[];
@@ -396,6 +396,7 @@ export const quartoRooms: Record<string, QuartoDetail> = {
     longDesc: "Conforto para a família toda aproveitar Foz do Iguaçu junta. O Quarto Quádruplo tem bastante espaço para que todos descansem bem entre os passeios.",
     longDesc2: "Camas confortáveis, ar-condicionado, Wi-Fi grátis e banheiro privativo, num ambiente amplo e bem iluminado.",
     ideal: "famílias",
+    beds: [{ type: "casal", count: 1 }, { type: "solteiro", count: 2 }],
     gallery: [
       "/images/pexels/pexels-271643-w700.jpg",
       "/images/pexels/pexels-271618-w700.jpg",
@@ -414,6 +415,7 @@ export const quartoRooms: Record<string, QuartoDetail> = {
     longDesc: "O espaço mais amplo da pousada, perfeito para famílias maiores que buscam privacidade e conforto durante a estadia em Foz do Iguaçu.",
     longDesc2: "Várias camas, ar-condicionado, Wi-Fi grátis e banheiro privativo, num ambiente espaçoso pensado para grupos.",
     ideal: "famílias maiores e grupos",
+    beds: [{ type: "casal", count: 1 }, { type: "solteiro", count: 3 }],
     gallery: [
       "/images/pexels/pexels-261102-w700.jpg",
       "/images/pexels/pexels-271639-w700.jpg",
@@ -467,6 +469,8 @@ export type AtracaoDetail = {
   desc2: string;
   specs: AtracaoSpec[];
   gallery: string[];
+  /** Coordenadas da ficha do lugar no Google Maps (consultadas em 09/12/2026). */
+  geo: { lat: number; lng: number };
 };
 
 // Orden de las atracciones (para "Outras atrações"). Sin cambios.
@@ -476,6 +480,7 @@ export const atracaoOrder = ["cataratas", "parque-das-aves", "marco-tres-frontei
 export const atracaoDetails: Record<string, AtracaoDetail> = {
   "cataratas": {
     slug: "cataratas",
+    geo: { lat: -25.695259, lng: -54.4366662 },
     eyebrow: "Patrimônio natural",
     kicker: "Foz do Iguaçu",
     name: "Cataratas do Iguaçu",
@@ -484,7 +489,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
     desc1: "Uma das Sete Maravilhas da Natureza, formada por mais de 270 quedas dágua cercadas pela mata atlântica do Parque Nacional do Iguaçu. As passarelas levam até a imponente Garganta do Diabo, onde a força da água impressiona de perto.",
     desc2: "O passeio combina trilhas leves, mirantes e muita natureza. Reserve algumas horas para aproveitar com calma — e prepare-se para se molhar perto das quedas.",
     specs: [
-      { label: "Distância", value: "20 min" },
+      { label: "Distância", value: "35 min" },
       { label: "Duração", value: "3–4 h" },
       { label: "Melhor horário", value: "Manhã" },
       { label: "Ingresso", value: "Pago" },
@@ -497,6 +502,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
   },
   "parque-das-aves": {
     slug: "parque-das-aves",
+    geo: { lat: -25.6139228, lng: -54.4825657 },
     eyebrow: "Vida selvagem",
     kicker: "Foz do Iguaçu",
     name: "Parque das Aves",
@@ -505,7 +511,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
     desc1: "O maior parque de aves da América Latina, com viveiros imersivos onde você caminha lado a lado com tucanos, araras e flamingos. Um mergulho na biodiversidade da mata atlântica, ao lado das Cataratas.",
     desc2: "O percurso é tranquilo e acessível, perfeito para todas as idades. Reserve cerca de duas horas para apreciar cada viveiro com calma.",
     specs: [
-      { label: "Distância", value: "15 min" },
+      { label: "Distância", value: "" },
       { label: "Duração", value: "2 h" },
       { label: "Melhor horário", value: "Manhã" },
       { label: "Ingresso", value: "Pago" },
@@ -517,6 +523,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
   },
   "marco-tres-fronteiras": {
     slug: "marco-tres-fronteiras",
+    geo: { lat: -25.5901977, lng: -54.5902289 },
     eyebrow: "Tríplice fronteira",
     kicker: "Foz do Iguaçu",
     name: "Marco das Três Fronteiras",
@@ -525,7 +532,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
     desc1: "O ponto onde Brasil, Argentina e Paraguai se encontram, às margens dos rios Iguaçu e Paraná. Um marco histórico com mirante, gastronomia e um espetáculo de luzes ao entardecer.",
     desc2: "Vá no fim da tarde para ver o pôr do sol sobre os três países e ficar para o show de luz e som. Um programa leve e cheio de paisagem.",
     specs: [
-      { label: "Distância", value: "25 min" },
+      { label: "Distância", value: "" },
       { label: "Duração", value: "2 h" },
       { label: "Melhor horário", value: "Entardecer" },
       { label: "Ingresso", value: "Pago" },
@@ -538,6 +545,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
   },
   "itaipu": {
     slug: "itaipu",
+    geo: { lat: -25.4468517, lng: -54.5845723 },
     eyebrow: "Engenharia & natureza",
     kicker: "Foz do Iguaçu",
     name: "Usina de Itaipu",
@@ -546,7 +554,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
     desc1: "Uma das maiores hidrelétricas do mundo, com visitas guiadas que revelam a escala impressionante da barragem. À noite, a iluminação especial transforma a estrutura num espetáculo à parte.",
     desc2: "Há também o Refúgio Biológico e o ecomuseu, que unem tecnologia e preservação ambiental. Escolha entre os roteiros panorâmico e especial conforme o tempo disponível.",
     specs: [
-      { label: "Distância", value: "35 min" },
+      { label: "Distância", value: "" },
       { label: "Duração", value: "2–3 h" },
       { label: "Melhor horário", value: "Tarde" },
       { label: "Ingresso", value: "Pago" },
@@ -559,6 +567,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
   },
   "compras-paraguai": {
     slug: "compras-paraguai",
+    geo: { lat: -25.4987076, lng: -54.6636526 },
     eyebrow: "Compras & fronteira",
     kicker: "Ciudad del Este",
     name: "Compras no Paraguai",
@@ -567,7 +576,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
     desc1: "Do outro lado da fronteira, em Ciudad del Este, fica um dos maiores polos de compras da América do Sul. Eletrônicos, perfumes, brinquedos e novidades a preços que valem a travessia da Ponte da Amizade.",
     desc2: "Vá pela manhã para aproveitar melhor e leve um documento com foto. A nossa equipe ajuda a organizar o transporte e a orientar sobre a cota de compras na volta ao Brasil.",
     specs: [
-      { label: "Distância", value: "25 min" },
+      { label: "Distância", value: "" },
       { label: "Duração", value: "3–4 h" },
       { label: "Melhor horário", value: "Manhã" },
       { label: "Ingresso", value: "Grátis" },
@@ -580,6 +589,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
   },
   "aquafoz": {
     slug: "aquafoz",
+    geo: { lat: -25.6165001, lng: -54.4809839 },
     eyebrow: "Vida aquática",
     kicker: "Foz do Iguaçu",
     name: "AquaFoz",
@@ -588,7 +598,7 @@ export const atracaoDetails: Record<string, AtracaoDetail> = {
     desc1: "Um dos maiores aquários da América do Sul. Com 23 mil m² e cerca de 3,3 milhões de litros d'água, o AquaFoz recria o caminho das águas dos rios Iguaçu e Paraná num circuito de 750 metros distribuído em três pavimentos.",
     desc2: "São mais de 300 espécies de água doce e salgada — do Alto Iguaçu à Floresta Alagada, da Amazônia ao Oceano. Uma jornada imersiva que une encantamento e educação ambiental, perfeita para todas as idades, na Av. das Cataratas.",
     specs: [
-      { label: "Distância", value: "15 min" },
+      { label: "Distância", value: "" },
       { label: "Duração", value: "2–3 h" },
       { label: "Melhor horário", value: "Manhã" },
       { label: "Ingresso", value: "Pago" },

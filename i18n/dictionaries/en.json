@@ -206,9 +206,14 @@
     "actReservar": "Book now",
     "actWhatsapp": "Chat on WhatsApp",
     "aoredorTitle": "Around the guesthouse",
-    "infoText": "The {name} is {size} and sleeps up to {guests} guests — ideal for {ideal}. The rate includes breakfast, the room has air conditioning and free Wi-Fi, and parking is free. Pousada Cataratas is in downtown Foz do Iguaçu, 100 m from Av. das Cataratas, about a 35-minute drive from Iguaçu National Park.",
+    "infoText": "The {name} is {size} and sleeps up to {guests} guests, ideal for {ideal}. It has {camas}. The rate includes breakfast, the room has air conditioning and free Wi-Fi, and parking is free. Pousada Cataratas is in downtown Foz do Iguaçu, 100 m from Av. das Cataratas, about a 35-minute drive from Iguaçu National Park.",
     "camaCasal": "Double bed",
-    "camaSolteiro": "Single bed"
+    "camaSolteiro": "Single bed",
+    "camaCasalTxt": "{n} double bed",
+    "camaCasalTxtPl": "{n} double beds",
+    "camaSolteiroTxt": "{n} single bed",
+    "camaSolteiroTxtPl": "{n} single beds",
+    "camasJoin": " and "
   },
   "galeria": {
     "bannerTitle": "Gallery",

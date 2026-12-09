@@ -151,9 +151,9 @@ export const en: LocaleContent = {
   },
 
   atracoesCards: {
-    "at-card-1": { meta: "5 min · Adventure", badge: "Fun" },
-    "at-card-2": { meta: "12 min · Dining", badge: "Night" },
-    "at-card-3": { meta: "14 min · Shopping", badge: "Shopping" },
+    "at-card-1": { meta: "Adventure", badge: "Fun" },
+    "at-card-2": { meta: "Dining", badge: "Night" },
+    "at-card-3": { meta: "Shopping", badge: "Shopping" },
   },
 
   atracoesNearby: {
@@ -312,7 +312,7 @@ export const en: LocaleContent = {
       desc1: "One of the Seven Natural Wonders of the World, formed by more than 270 waterfalls surrounded by the Atlantic Forest of Iguaçu National Park. The walkways lead to the imposing Devil's Throat, where the force of the water impresses up close.",
       desc2: "The visit combines light trails, lookouts and plenty of nature. Set aside a few hours to enjoy it at your leisure — and be ready to get wet near the falls.",
       specs: [
-        { label: "Distance", value: "20 min" },
+        { label: "Distance", value: "35 min" },
         { label: "Duration", value: "3–4 h" },
         { label: "Best time", value: "Morning" },
         { label: "Ticket", value: "Paid" },
@@ -325,7 +325,7 @@ export const en: LocaleContent = {
       desc1: "The largest bird park in Latin America, with immersive aviaries where you walk side by side with toucans, macaws and flamingos. A dive into the biodiversity of the Atlantic Forest, right beside the Falls.",
       desc2: "The route is calm and accessible, perfect for all ages. Set aside about two hours to enjoy each aviary at your leisure.",
       specs: [
-        { label: "Distance", value: "15 min" },
+        { label: "Distance", value: "" },
         { label: "Duration", value: "2 h" },
         { label: "Best time", value: "Morning" },
         { label: "Ticket", value: "Paid" },
@@ -338,7 +338,7 @@ export const en: LocaleContent = {
       desc1: "The point where Brazil, Argentina and Paraguay meet, on the banks of the Iguaçu and Paraná Rivers. A historic landmark with a lookout, dining and a light show at dusk.",
       desc2: "Go in the late afternoon to see the sunset over the three countries and stay for the light and sound show. A relaxed outing full of scenery.",
       specs: [
-        { label: "Distance", value: "25 min" },
+        { label: "Distance", value: "" },
         { label: "Duration", value: "2 h" },
         { label: "Best time", value: "Dusk" },
         { label: "Ticket", value: "Paid" },
@@ -351,7 +351,7 @@ export const en: LocaleContent = {
       desc1: "One of the largest hydroelectric plants in the world, with guided tours that reveal the impressive scale of the dam. At night, special lighting turns the structure into a spectacle of its own.",
       desc2: "There is also the Biological Refuge and the eco-museum, which combine technology and environmental preservation. Choose between the panoramic and special tours depending on the time you have available.",
       specs: [
-        { label: "Distance", value: "35 min" },
+        { label: "Distance", value: "" },
         { label: "Duration", value: "2–3 h" },
         { label: "Best time", value: "Afternoon" },
         { label: "Ticket", value: "Paid" },
@@ -364,7 +364,7 @@ export const en: LocaleContent = {
       desc1: "On the other side of the border, in Ciudad del Este, lies one of the largest shopping hubs in South America. Electronics, perfumes, toys and new arrivals at prices that make crossing the Friendship Bridge worthwhile.",
       desc2: "Go in the morning to make the most of it and bring a photo ID. Our team helps arrange transport and advise on the purchase allowance when returning to Brazil.",
       specs: [
-        { label: "Distance", value: "25 min" },
+        { label: "Distance", value: "" },
         { label: "Duration", value: "3–4 h" },
         { label: "Best time", value: "Morning" },
         { label: "Ticket", value: "Free" },
@@ -377,7 +377,7 @@ export const en: LocaleContent = {
       desc1: "One of the largest aquariums in South America. With 23,000 m² and around 3.3 million liters of water, AquaFoz recreates the path of the waters of the Iguaçu and Paraná Rivers in a 750-meter circuit spread across three floors.",
       desc2: "There are more than 300 freshwater and saltwater species — from the Upper Iguaçu to the Flooded Forest, from the Amazon to the Ocean. An immersive journey that combines wonder and environmental education, perfect for all ages, on Av. das Cataratas.",
       specs: [
-        { label: "Distance", value: "15 min" },
+        { label: "Distance", value: "" },
         { label: "Duration", value: "2–3 h" },
         { label: "Best time", value: "Morning" },
         { label: "Ticket", value: "Paid" },

@@ -206,9 +206,14 @@
     "actReservar": "Reservar agora",
     "actWhatsapp": "Falar no WhatsApp",
     "aoredorTitle": "Ao redor da pousada",
-    "infoText": "O {name} tem {size} e acomoda até {guests} hóspedes — ideal para {ideal}. A diária inclui café da manhã, o quarto tem ar-condicionado e Wi-Fi grátis, e o estacionamento é gratuito. A Pousada Cataratas fica no centro de Foz do Iguaçu, a 100 m da Av. das Cataratas, a cerca de 35 minutos de carro do Parque Nacional do Iguaçu.",
+    "infoText": "O {name} tem {size} e acomoda até {guests} hóspedes, ideal para {ideal}. Conta com {camas}. A diária inclui café da manhã, o quarto tem ar-condicionado e Wi-Fi grátis, e o estacionamento é gratuito. A Pousada Cataratas fica no centro de Foz do Iguaçu, a 100 m da Av. das Cataratas, a cerca de 35 minutos de carro do Parque Nacional do Iguaçu.",
     "camaCasal": "Cama de casal",
-    "camaSolteiro": "Cama de solteiro"
+    "camaSolteiro": "Cama de solteiro",
+    "camaCasalTxt": "{n} cama de casal",
+    "camaCasalTxtPl": "{n} camas de casal",
+    "camaSolteiroTxt": "{n} cama de solteiro",
+    "camaSolteiroTxtPl": "{n} camas de solteiro",
+    "camasJoin": " e "
   },
   "galeria": {
     "bannerTitle": "Galeria",

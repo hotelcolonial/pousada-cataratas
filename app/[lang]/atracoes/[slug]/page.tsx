@@ -49,6 +49,8 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
   const distParts = String(a.specs[0].value).split(" ");
   const heroVal = distParts[0];
   const heroUnit = distParts[1] || "min";
+  // Distância desde a pousada: vazia até ser confirmada → os blocos que a
+  // mostram somem (sem deixar espaço vazio).
   const fCarro = a.specs[0].value;
   const fDuracao = a.specs[1].value;
   const fHorario = a.specs[2].value;
@@ -65,14 +67,14 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
     .slice(0, 3)
     .map((k) => ({
       name: atracoes[k].name,
-      dist: atracoes[k].specs[0].value + " " + dict.atracaoDetail.daPousada,
+      dist: atracoes[k].specs[0].value ? atracoes[k].specs[0].value + " " + dict.atracaoDetail.daPousada : "",
       img: atracoes[k].banner,
       href: "/atracoes/" + k,
     }));
 
   return (
     <>
-      <JsonLd data={touristAttractionLd({ lang: loc, slug: a.slug, name: a.name, description: a.desc1, image: a.banner })} />
+      <JsonLd data={touristAttractionLd({ lang: loc, slug: a.slug, name: a.name, description: a.desc1, image: a.banner, geo: a.geo })} />
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.atracoes, path: "/atracoes" }, { name: a.name, path: `/atracoes/${slug}` }])} />
       {/* HERO BANNER */}
       <section style={{ position: "relative", width: "100%", height: "46vh", minHeight: "360px", display: "flex", alignItems: "flex-end", overflow: "hidden", background: "#143C7A" }}>
@@ -88,13 +90,15 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
                 <a className="ad-tab" href="#localizacao">{dict.atracaoDetail.tabComoChegar}</a>
               </nav>
             </div>
-            <div style={{ textAlign: "right", flex: "none" }}>
-              <div style={{ display: "flex", alignItems: "flex-end", gap: "6px", justifyContent: "flex-end", color: "#FFFFFF", lineHeight: 0.9 }}>
-                <span style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontSize: "78px" }}>{heroVal}</span>
-                <span style={{ fontSize: "20px", color: "rgba(255,255,255,.82)", paddingBottom: "11px" }}>{heroUnit}</span>
+            {fCarro && (
+              <div style={{ textAlign: "right", flex: "none" }}>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: "6px", justifyContent: "flex-end", color: "#FFFFFF", lineHeight: 0.9 }}>
+                  <span style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontSize: "78px" }}>{heroVal}</span>
+                  <span style={{ fontSize: "20px", color: "rgba(255,255,255,.82)", paddingBottom: "11px" }}>{heroUnit}</span>
+                </div>
+                <div style={{ fontSize: "11px", letterSpacing: ".2em", textTransform: "uppercase", color: "rgba(255,255,255,.66)", marginTop: "8px" }}>{dict.atracaoDetail.daPousada}</div>
               </div>
-              <div style={{ fontSize: "11px", letterSpacing: ".2em", textTransform: "uppercase", color: "rgba(255,255,255,.66)", marginTop: "8px" }}>{dict.atracaoDetail.daPousada}</div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -126,7 +130,7 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
                 { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5" /><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>, label: dict.atracaoDetail.rowHorario, val: fHorario },
                 { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6 12h.01M18 12h.01" /></svg>, label: dict.atracaoDetail.rowEntrada, val: fEntrada },
                 { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>, label: dict.atracaoDetail.rowEpoca, val: fEpoca, last: true },
-              ].map((row) => (
+              ].filter((row) => row.val).map((row) => (
                 <div key={row.label} style={{ display: "flex", alignItems: "flex-start", gap: "16px", padding: "18px 0", ...(row.last ? {} : { borderBottom: "1px solid rgba(255,255,255,.12)" }) }}>
                   <span style={{ flex: "none", color: "#C79A6A", display: "flex", marginTop: "2px" }}>{row.icon}</span>
                   <div>
@@ -213,7 +217,7 @@ export default async function Atracao({ params }: { params: Promise<{ lang: stri
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(9,22,46,.84))" }} />
               <div style={{ position: "absolute", left: "24px", bottom: "24px", right: "24px", color: "#FFFFFF" }}>
                 <div style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontSize: "28px", lineHeight: 1.08 }}>{r.name}</div>
-                <div style={{ fontSize: "11px", letterSpacing: ".2em", textTransform: "uppercase", color: "rgba(255,255,255,.82)", marginTop: "10px" }}>{r.dist}</div>
+                {r.dist && <div style={{ fontSize: "11px", letterSpacing: ".2em", textTransform: "uppercase", color: "rgba(255,255,255,.82)", marginTop: "10px" }}>{r.dist}</div>}
               </div>
             </a>
           ))}

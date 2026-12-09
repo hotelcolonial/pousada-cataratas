@@ -171,9 +171,9 @@ export const es: LocaleContent = {
   },
 
   atracoesCards: {
-    "at-card-1": { meta: "5 min · Aventura", badge: "Diversión" },
-    "at-card-2": { meta: "12 min · Gastronomía", badge: "Noche" },
-    "at-card-3": { meta: "14 min · Compras", badge: "Compras" },
+    "at-card-1": { meta: "Aventura", badge: "Diversión" },
+    "at-card-2": { meta: "Gastronomía", badge: "Noche" },
+    "at-card-3": { meta: "Compras", badge: "Compras" },
   },
 
   atracoesNearby: {
@@ -332,7 +332,7 @@ export const es: LocaleContent = {
       desc1: "Una de las Siete Maravillas de la Naturaleza, formada por más de 270 saltos de agua rodeados por la selva atlántica del Parque Nacional do Iguaçu. Las pasarelas llevan hasta la imponente Garganta del Diablo, donde la fuerza del agua impresiona de cerca.",
       desc2: "El paseo combina senderos ligeros, miradores y mucha naturaleza. Reserva algunas horas para disfrutarlo con calma — y prepárate para mojarte cerca de los saltos.",
       specs: [
-        { label: "Distancia", value: "20 min" },
+        { label: "Distancia", value: "35 min" },
         { label: "Duración", value: "3–4 h" },
         { label: "Mejor horario", value: "Mañana" },
         { label: "Entrada", value: "De pago" },
@@ -345,7 +345,7 @@ export const es: LocaleContent = {
       desc1: "El mayor parque de aves de América Latina, con aviarios inmersivos donde caminas codo a codo con tucanes, guacamayos y flamencos. Una inmersión en la biodiversidad de la selva atlántica, junto a las Cataratas.",
       desc2: "El recorrido es tranquilo y accesible, perfecto para todas las edades. Reserva cerca de dos horas para apreciar cada aviario con calma.",
       specs: [
-        { label: "Distancia", value: "15 min" },
+        { label: "Distancia", value: "" },
         { label: "Duración", value: "2 h" },
         { label: "Mejor horario", value: "Mañana" },
         { label: "Entrada", value: "De pago" },
@@ -358,7 +358,7 @@ export const es: LocaleContent = {
       desc1: "El punto donde Brasil, Argentina y Paraguay se encuentran, a orillas de los ríos Iguazú y Paraná. Un hito histórico con mirador, gastronomía y un espectáculo de luces al atardecer.",
       desc2: "Ve al final de la tarde para ver la puesta de sol sobre los tres países y quedarte para el show de luz y sonido. Un plan ligero y lleno de paisaje.",
       specs: [
-        { label: "Distancia", value: "25 min" },
+        { label: "Distancia", value: "" },
         { label: "Duración", value: "2 h" },
         { label: "Mejor horario", value: "Atardecer" },
         { label: "Entrada", value: "De pago" },
@@ -371,7 +371,7 @@ export const es: LocaleContent = {
       desc1: "Una de las mayores hidroeléctricas del mundo, con visitas guiadas que revelan la escala impresionante de la represa. Por la noche, la iluminación especial transforma la estructura en un espectáculo aparte.",
       desc2: "También están el Refugio Biológico y el ecomuseo, que unen tecnología y preservación ambiental. Elige entre las rutas panorámica y especial según el tiempo disponible.",
       specs: [
-        { label: "Distancia", value: "35 min" },
+        { label: "Distancia", value: "" },
         { label: "Duración", value: "2–3 h" },
         { label: "Mejor horario", value: "Tarde" },
         { label: "Entrada", value: "De pago" },
@@ -384,7 +384,7 @@ export const es: LocaleContent = {
       desc1: "Al otro lado de la frontera, en Ciudad del Este, se encuentra uno de los mayores polos de compras de América del Sur. Electrónicos, perfumes, juguetes y novedades a precios que valen la travesía del Puente de la Amistad.",
       desc2: "Ve por la mañana para aprovechar mejor y lleva un documento con foto. Nuestro equipo ayuda a organizar el transporte y a orientar sobre el cupo de compras al volver a Brasil.",
       specs: [
-        { label: "Distancia", value: "25 min" },
+        { label: "Distancia", value: "" },
         { label: "Duración", value: "3–4 h" },
         { label: "Mejor horario", value: "Mañana" },
         { label: "Entrada", value: "Gratis" },
@@ -397,7 +397,7 @@ export const es: LocaleContent = {
       desc1: "Uno de los mayores acuarios de América del Sur. Con 23 mil m² y cerca de 3,3 millones de litros de agua, AquaFoz recrea el camino de las aguas de los ríos Iguazú y Paraná en un circuito de 750 metros distribuido en tres plantas.",
       desc2: "Son más de 300 especies de agua dulce y salada — del Alto Iguazú a la Selva Inundada, de la Amazonía al Océano. Un viaje inmersivo que une encanto y educación ambiental, perfecto para todas las edades, en la Av. das Cataratas.",
       specs: [
-        { label: "Distancia", value: "15 min" },
+        { label: "Distancia", value: "" },
         { label: "Duración", value: "2–3 h" },
         { label: "Mejor horario", value: "Mañana" },
         { label: "Entrada", value: "De pago" },
