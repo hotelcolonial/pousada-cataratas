@@ -47,13 +47,13 @@ export function generateStaticParams() {
 }
 
 // Reemplazo del <image-slot fit="cover"> del export.
-function SlotImg({ src, alt = "" }: { src: string; alt?: string }) {
+function SlotImg({ src, alt = "", pos }: { src: string; alt?: string; pos?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt={alt}
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos }}
     />
   );
 }
@@ -90,7 +90,7 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.blog, path: "/blog" }, { name: a.title, path: `/blog/${slug}` }])} />
       {/* CABEÇALHO DO ARTIGO */}
       <section style={{ position: "relative", width: "100%", minHeight: "62vh", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", background: "#143C7A" }}>
-        <SlotImg src={a.cover} alt={a.coverAlt ?? a.title} />
+        <SlotImg src={a.coverHero ?? a.cover} alt={a.coverAlt ?? a.title} pos={a.coverHero ? "50% 0" : undefined} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(9,22,46,.12) 25%,rgba(9,22,46,.55) 62%,rgba(9,22,46,.92))" }} />
         <div className="in-wrap" style={{ position: "relative", textAlign: "center", paddingBottom: "64px", maxWidth: "920px" }}>
           <div style={{ fontSize: "12px", letterSpacing: ".26em", textTransform: "uppercase", color: "rgba(255,255,255,.82)" }}>{a.category}</div>
