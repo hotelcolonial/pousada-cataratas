@@ -610,7 +610,7 @@ export const es: LocaleContent = {
       descLink: { texto: "Espacio Kids", href: "/#espaco-kids" },
       obs: "1 entrada al Aquamania por reserva y 1 niño de hasta 10 años por habitación, con 2 adultos que pagan · Válido para estadías en enero de 2027 y reservas directas · Aquamania a 5,6 km de la posada; tiempo en auto estimado por Google Maps, sujeto al tránsito",
       galeria: [
-        { alt: "Vista aérea de los toboganes del parque acuático Aquamania en Foz de Iguazú" },
+        { alt: "Niña en un flotador de cisne en la piscina del parque acuático Aquamania en Foz de Iguazú" },
         { alt: "Espacio Kids de la Pousada Cataratas en Foz de Iguazú, con juguetes y mesa de actividades" },
       ] as ProdutoDetail["galeria"],
     },

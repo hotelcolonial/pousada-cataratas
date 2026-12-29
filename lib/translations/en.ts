@@ -590,7 +590,7 @@ export const en: LocaleContent = {
       descLink: { texto: "Kids Space", href: "/#espaco-kids" },
       obs: "1 Aquamania ticket per booking and 1 child up to 10 years old per room, with 2 paying adults · Valid for stays in January 2027 and direct bookings · Aquamania is 5.6 km from the guesthouse; driving time estimated by Google Maps, subject to traffic",
       galeria: [
-        { alt: "Aerial view of the water slides at the Aquamania water park in Foz do Iguaçu" },
+        { alt: "Girl on a swan float in the pool at the Aquamania water park in Foz do Iguaçu" },
         { alt: "Kids Space at Pousada Cataratas in Foz do Iguaçu, with toys and an activity table" },
       ] as ProdutoDetail["galeria"],
     },

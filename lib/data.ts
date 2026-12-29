@@ -944,7 +944,7 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     obs: "1 entrada no Aquamania por reserva e 1 criança de até 10 anos por apartamento, com 2 adultos pagantes · Válido para hospedagens em janeiro de 2027 e reservas diretas · Aquamania a 5,6 km da pousada; tempo de carro estimado pelo Google Maps, sujeito ao trânsito",
     waMessage: "Olá, vim do site e tenho interesse na promoção Verão em Família",
     galeria: [
-      { src: "/images/promos/aquamania-parque-aquatico-foz-do-iguacu.webp", alt: "Vista aérea dos toboáguas do parque aquático Aquamania em Foz do Iguaçu" },
+      { src: "/images/promos/aquamania-crianca-boia-cisne-piscina-foz-do-iguacu.webp", alt: "Menina em uma boia de cisne na piscina do parque aquático Aquamania em Foz do Iguaçu" },
       { src: "/images/real/home/espaco-kids-mesa-atividades-pousada-cataratas-foz-do-iguacu.webp", alt: "Espaço Kids da Pousada Cataratas em Foz do Iguaçu, com brinquedos e mesa de atividades" },
     ],
   },
