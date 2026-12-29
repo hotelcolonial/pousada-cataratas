@@ -311,15 +311,13 @@
     "eyebrow": "Guesthouse perks",
     "title": "Book direct and save",
     "p1": "Booking directly with the guesthouse guarantees the best rate, with no middlemen and breakfast included.",
-    "p2": "Special conditions for long stays, local residents and early bookings. Talk to our team.",
-    "bannerH": "See all our offers",
-    "bannerSub": "Rates with breakfast and the best conditions of the year.",
     "bannerCta": "Contact us",
     "reservasTitle": "Reservations",
-    "link1": "Terms and conditions",
-    "link2": "Rates and cancellation",
-    "link3": "All offers",
-    "cardCta": "Book"
+    "cardCta": "Book",
+    "limitadoTitle": "Limited time",
+    "validoAte": "Valid until {data}",
+    "pousadaTitle": "Guesthouse offers",
+    "verDetalhes": "See details"
   },
   "alts": {
     "gruposBanner": "Street view of the Pousada Cataratas facade in Foz do Iguaçu",

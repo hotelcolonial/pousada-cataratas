@@ -4,7 +4,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 // Este ficheiro é a ÚNICA lista de promoções. Lê-a quem precisar delas:
 //   • a secção "Ofertas especiais" no topo da home (carrossel, todas as ativas)
 //   • a lista "Confira as Promoções" mais abaixo na home (todas as ativas)
-//   • a grelha de /promocoes (todas as ativas)
+//   • /promocoes: cards grandes para as que têm `fim`, grelha para as demais
 // Aqui ficam só o slug, as imagens e os interruptores; os TEXTOS de cada promo
 // (sobretítulo, nome, gancho e alt das imagens) vivem em `promos` nos três
 // dicionários — i18n/dictionaries/pt|es|en.json, indexados pela mesma `key`.
@@ -32,6 +32,9 @@ export type Promo = {
   imgHome: string;
   /** Imagem do card (recortada em 3/4). */
   imgCard: string;
+  /** Arte 3/4 (1200x1600) só para "Por tempo limitado" em /promocoes, onde se vê
+   *  a 240x320: pouco texto e grande. Sem ela, usa-se a `imgCard`. */
+  imgOferta?: string;
   /** Cor do botão: dourado destaca, azul é o padrão. */
   cor: "accent" | "dark";
   /** Anunciada na home e na grelha? */
@@ -72,6 +75,7 @@ export const PROMO_SAZONAL = {
     // lista da home é paisagem: foto da piscina.
     imgHome: "/images/real/home/piscina-vista-espreguicadeiras-guarda-sois-pousada-cataratas-foz-do-iguacu.webp",
     imgCard: "/images/promos/verao-em-familia-capa-pousada-cataratas-foz-do-iguacu.webp",
+    imgOferta: "/images/promos/verao-em-familia-oferta-pousada-cataratas-foz-do-iguacu.webp",
     cor: "accent",
   },
 
@@ -157,6 +161,23 @@ export const promosCarrossel = (): Promo[] => {
     ...ativas.filter((p) => !PRIMEIRO_NO_CARROSSEL.includes(p.slug)),
   ];
 };
+
+/** Vigentes com prazo, a que acaba primeiro à frente ("Por tempo limitado" em /promocoes). */
+export const promosLimitadas = (): (Promo & { fim: string })[] =>
+  promosAtivas()
+    .filter((p): p is Promo & { fim: string } => !!p.fim)
+    .sort((a, b) => a.fim.localeCompare(b.fim));
+
+/** Vigentes sem prazo, na ordem da lista ("Ofertas da pousada" em /promocoes). */
+export const promosPermanentes = (): Promo[] => promosAtivas().filter((p) => !p.fim);
+
+/** Dia e mês de `fim` para mostrar: 31/12 (pt/es) ou Dec 31 (en). */
+export function dataFim(fim: string, lang: string): string {
+  const d = new Date(`${fim}T12:00:00Z`);
+  return lang === "en"
+    ? new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", timeZone: "UTC" }).format(d)
+    : new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(d);
+}
 
 /** Data de fim (AAAA-MM-DD) da promo com este slug, se tiver prazo. */
 export function fimDaPromo(slug: string): string | undefined {

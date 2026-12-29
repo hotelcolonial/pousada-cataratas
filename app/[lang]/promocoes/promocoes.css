@@ -5,21 +5,79 @@
    ============================================================================ */
   ::selection{background:#F0871F;color:#FFFFFF}
   a{color:inherit}
-  .pr-sec{max-width:1280px;margin:0 auto;padding:80px 22px;display:grid;grid-template-columns:1fr;gap:48px;align-items:stretch}
-  .pr-paras{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
-  .pr-resv-links a{display:block;font-size:16px;color:#FFFFFF;text-decoration:none;padding:2px 0;transition:opacity .2s}
-  .pr-resv-links a:hover{opacity:.7}
-  /* A grelha era um grid de 4 colunas fixas. Com uma promoção a mais (5) a
-     última linha ficava incompleta e encostada à esquerda; em flex-wrap com
-     justify-content:center a linha órfã fica centrada. Os cards mantêm a
-     mesma largura de sempre (1/4 da fila, menos as goteiras). */
-  .pr-cards{max-width:1280px;margin:0 auto;padding:0 22px 100px;display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
-  .pr-card{flex:1 1 100%;min-width:0}
+  /* ---------- OFERTAS: "Por tempo limitado" + "Ofertas da pousada" ---------- */
+  .pr-ofertas{max-width:1280px;margin:0 auto;padding:64px 22px 80px;display:flex;flex-direction:column;gap:72px;scroll-margin-top:90px}
+  .pr-h2{font-family:var(--font-gilda),Georgia,serif;font-weight:500;font-size:36px;line-height:1.08;color:#143C7A;margin:0 0 32px}
+  .pr-h2::after{content:"";display:block;width:54px;height:1px;background:#C79A6A;margin-top:20px}
+
+  /* Botões: azul cheio; "linha" é o contornado */
+  .pr-botoes{display:flex;flex-wrap:wrap;gap:12px}
+  .pr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:#143C7A;border:1px solid #143C7A;color:#FFFFFF;text-align:center;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .18s,color .18s}
+  .pr-btn:hover{background:#0f2e5e}
+  .pr-btn-linha{background:transparent;color:#143C7A}
+  .pr-btn-linha:hover{background:#143C7A;color:#FFFFFF}
+  .pr-btn-ouro{background:#C79A6A;border-color:#C79A6A}
+  .pr-btn-ouro:hover{background:#b48757}
+  .pr-btn-claro{background:transparent;border-color:rgba(255,255,255,.6)}
+  .pr-btn-claro:hover{background:#FFFFFF;color:#143C7A}
+
+  /* Card compacto das promos com prazo (components/promo/PromoLimitada.tsx).
+     A arte (3/4) ocupa o seu lado de ponta a ponta, sem fundo nem recorte:
+     telemóvel em cima; desde 600px à esquerda, 240x320, que é a altura do card
+     (o texto tem de caber nela). Desde 1240px vão dois por linha; o que ficar
+     sozinho ocupa a linha inteira, com o texto em duas colunas. */
+  .pr-lims{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  .pr-lim{width:100%;max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);background:#FFFFFF;box-shadow:0 18px 44px -28px rgba(20,33,51,.4)}
+  .pr-lim-arte{aspect-ratio:3/4;overflow:hidden}
+  .pr-lim-arte img{display:block;width:100%;height:100%;object-fit:contain}
+  .pr-lim-txt{min-width:0;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .pr-lim-val{display:block;font-size:12px;letter-spacing:.06em;line-height:1.3;color:#8A6236}
+  .pr-lim-nome{font-family:var(--font-gilda),Georgia,serif;font-weight:500;font-size:29px;line-height:1.1;color:#143C7A;margin:8px 0 0}
+  .pr-lim-sub{font-size:14px;line-height:1.5;color:#5C6B7A;margin:6px 0 0}
+  .pr-lim-dest{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid rgba(20,60,122,.12)}
+  .pr-lim-num{flex:none;min-width:50px;font-family:var(--font-hnc),'Helvetica Neue',sans-serif;font-weight:300;font-size:44px;line-height:1;color:#C79A6A;white-space:nowrap}
+  .pr-lim-nota{font-size:14px;line-height:1.35;color:#143C7A}
+  .pr-lim-botoes{display:flex;gap:10px;margin-top:10px}
+  .pr-lim-botoes .pr-btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;padding:8px 6px;font-size:11px;letter-spacing:.08em}
+
+  /* Grelha das permanentes: 1 / 2 / 3 colunas, linha incompleta à esquerda */
+  .pr-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+  /* Foto 4/3 só aqui (o PromoCard da home é 3/4): cards mais baixos, para
+     se perceber que há mais conteúdo por baixo. */
+  .pr-cards>div>div:first-child{aspect-ratio:4/3!important}
+
+  /* Faixa compacta "Reserve direto" */
+  .pr-faixa{background:#143C7A;color:#FFFFFF}
+  .pr-faixa-in{max-width:1280px;margin:0 auto;padding:48px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+  .pr-faixa-eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#D9B48A}
+  .pr-faixa-h{font-family:var(--font-gilda),Georgia,serif;font-weight:500;font-size:34px;line-height:1.08;margin:12px 0 0}
+  .pr-faixa-p{font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);margin:14px 0 0;max-width:560px}
+  .pr-faixa-h3{font-family:var(--font-gilda),Georgia,serif;font-weight:500;font-size:24px;line-height:1.1;margin:0 0 18px}
+
+  @media(max-width:479px){.pr-btn{width:100%}}
+  @media(min-width:600px){
+    .pr-lim{grid-template-columns:240px minmax(0,1fr);max-width:none}
+    .pr-lim-txt{padding:14px 24px}
+  }
   @media(min-width:960px){
-    .pr-sec{grid-template-columns:2.1fr 1fr!important;gap:60px!important;padding:120px 40px!important}
-    .pr-paras{grid-template-columns:1fr 1fr!important;gap:42px!important}
-    .pr-cards{gap:24px!important;padding:0 40px 130px!important}
-    .pr-card{flex:0 1 calc(25% - 18px)!important}
+    .pr-lim-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center;gap:40px;padding:20px 48px}
+    .pr-lim-nome{font-size:36px}
+  }
+  @media(min-width:1240px){
+    .pr-lims{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pr-lim:last-child:nth-child(odd){grid-column:1/-1}
+    .pr-lim:not(:last-child:nth-child(odd)) .pr-lim-txt{display:flex;align-items:stretch;gap:14px;padding:14px 24px}
+    .pr-lim:not(:last-child:nth-child(odd)) .pr-lim-nome{font-size:30px}
+  }
+  @media(min-width:640px){
+    .pr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(min-width:960px){
+    .pr-ofertas{padding:60px 40px 96px;gap:80px}
+    .pr-h2{font-size:42px;margin-bottom:32px}
+    .pr-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+    .pr-faixa-in{grid-template-columns:minmax(0,1fr) auto;gap:60px;padding:56px 40px}
+    .pr-faixa-resv{border-left:1px solid rgba(255,255,255,.2);padding-left:60px}
     .pc-mapstrip{grid-template-columns:2.7fr 1fr 1fr!important;min-height:300px!important}
     .pc-footd-grid{grid-template-columns:1fr 1fr 1fr!important}
   }
