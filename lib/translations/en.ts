@@ -7,7 +7,7 @@ const photos = (alts: string[]) =>
   alts.map((alt) => ({ alt })) as unknown as ProdutoDetail["galeria"];
 const textos = (valores: string[]) =>
   valores.map((texto) => ({ texto })) as unknown as ProdutoDetail["beneficios"];
-type BodyDraft = { text?: string; items?: string[]; caption?: string; title?: string; btn?: string; btn2?: string; horario?: string[] };
+type BodyDraft = { vigente?: BodyDraft[]; encerrada?: BodyDraft[]; text?: string; items?: string[]; caption?: string; title?: string; btn?: string; btn2?: string; horario?: string[] };
 const body = (blocks: BodyDraft[]) => blocks as unknown as ArtigoBlock[];
 
 // English (first draft) translation overrides. Keys match the pt base in
@@ -165,6 +165,12 @@ export const en: LocaleContent = {
 
   // ============================ Blog (listado) ============================
   blogPosts: {
+    "bl-8": {
+      cat: "Itineraries",
+      title: "How to make the most of the heat in Foz do Iguaçu: a summer guide to the city",
+      excerpt: "Water park, pool, the Falls and refreshing outings: see how to make the most of the summer heat in Foz do Iguaçu, with tips for the whole family.",
+      ph: "Aquamania water park in Foz do Iguaçu in summer",
+    },
     "bl-7": {
       cat: "Itineraries",
       title: "What to do on New Year's Eve 2027 in Foz do Iguaçu",
@@ -218,6 +224,7 @@ export const en: LocaleContent = {
   },
 
   blogRecent: {
+    "bl-rec-8": { title: "How to make the most of the heat in Foz do Iguaçu" },
     "bl-rec-7": { title: "What to do on New Year's Eve 2027 in Foz do Iguaçu" },
     "bl-rec-6": { title: "Aipim Gastronomia: the restaurant to add to your itinerary" },
     "bl-rec-5": { title: "Foz do Iguaçu International Marathon 2026: full guide" },
@@ -647,6 +654,43 @@ export const en: LocaleContent = {
 
   // ============================ Detalle Artigo ============================
   artigos: {
+    "como-aproveitar-o-calor-de-foz-do-iguacu": {
+      category: "Itineraries",
+      title: "How to make the most of the heat in Foz do Iguaçu: a summer guide to the city",
+      coverAlt: "Aquamania water park in Foz do Iguaçu in summer",
+      date: "December 29, 2026",
+      author: "Pousada Cataratas Team",
+      readTime: "4 min read",
+      body: body([
+        { text: "Summer in Foz do Iguaçu is intense. The days are long, the sun is up early and the heat calls for water, shade and plenty of energy. The good news is that the city has everything you need to turn the heat into fun: a water park, the Falls bursting with life, air-conditioned attractions and late afternoons made for strolling." },
+        { text: "In this guide, you’ll find the best ways to enjoy the heat in Foz, with tips for families." },
+        { text: "1. A full day at the water park" },
+        { text: "Nothing goes better with hot weather than a water park. Aquamania is about 5.6 km from Pousada Cataratas, less than 10 minutes by car, and it’s the kids’ favorite summer outing: pools, water slides and a whole day of playing in the water." },
+        { text: "Tip: check the park’s opening days and hours during your stay with our team." },
+        { text: "2. [Iguaçu Falls](/atracoes/cataratas), even more refreshing" },
+        { text: "In summer, the water volume is usually higher and the mist from the falls cools down anyone who gets close. On the walkways, be ready to get wet: bring a raincoat or light clothes that dry quickly. To avoid the strongest sun, arrive early, right when the park opens." },
+        { text: "3. Pool time and rest at the guesthouse" },
+        { text: "Between outings, coming back to the pool makes all the difference. At Pousada Cataratas, the pool is surrounded by a garden and sun loungers, ideal for the hottest hours of the day. For the little ones, the [Kids Space](/#espaco-kids) is air-conditioned." },
+        { text: "4. Air-conditioned outings for the hottest hours" },
+        { text: "When the sun is at its peak, swap the outdoors for somewhere indoors. [AquaFoz](/atracoes/aquafoz), the aquarium across from the National Park, is a great option for the whole family. A day of shopping in [Ciudad del Este](/atracoes/compras-paraguai), Paraguay, is another good way to escape the heat." },
+        { text: "5. Late afternoon at the Landmark of the Three Borders" },
+        { text: "When the heat eases off, the [Landmark of the Three Borders](/atracoes/marco-tres-fronteiras) is the place to be: sunset where Brazil, Argentina and Paraguay meet is one of the most beautiful moments in Foz." },
+        { text: "Tips for enjoying the heat without the hassle" },
+        { items: ["Plan outdoor activities for early morning and late afternoon", "Drink water all day long, especially with children", "Wear sunscreen, a hat and sunglasses, and reapply sunscreen after being in the water", "Pack light clothes and a spare change for outings with water", "Choose a place to stay with air conditioning and a pool so you can rest between outings"] },
+        {
+          vigente: [
+            { text: "Family Summer: free ticket to Aquamania" },
+            { text: "To help families enjoy the January heat, Pousada Cataratas has put together the Family Summer offer. Stay with us in January 2027 and you get:" },
+            { items: ["1 free ticket to the Aquamania water park per booking", "1 child up to 10 years old stays free per room, with 2 paying adults", "Rooms for up to 5 guests", "An extra 10% off with coupon CATARATAS10 when you book on our website"] },
+            { text: "All with breakfast included, a pool, the Kids Space, free Wi-Fi and free parking, in the heart of Foz do Iguaçu, 100 meters from Avenida das Cataratas." },
+            { btn: "Book now", btn2: "See the offer" },
+          ],
+          encerrada: [
+            { text: "[Check out the guesthouse’s current offers](/promocoes)" },
+          ],
+        },
+      ]),
+    },
     "reveillon-em-foz-do-iguacu-2027": {
       category: "Itineraries",
       title: "What to do on New Year's Eve 2027 in Foz do Iguaçu",
@@ -933,6 +977,7 @@ export const en: LocaleContent = {
   },
 
   artigoRecent: {
+    "como-aproveitar-o-calor-de-foz-do-iguacu": { title: "How to make the most of the heat in Foz do Iguaçu" },
     "reveillon-em-foz-do-iguacu-2027": { title: "What to do on New Year's Eve 2027 in Foz do Iguaçu" },
     "restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: the restaurant to add to your itinerary" },
     "maratona-internacional-de-foz-do-iguacu-2026": { title: "Foz do Iguaçu International Marathon 2026: full guide" },
@@ -943,6 +988,7 @@ export const en: LocaleContent = {
   },
 
   artigoRelated: {
+    "/blog/como-aproveitar-o-calor-de-foz-do-iguacu": { title: "How to make the most of the heat in Foz do Iguaçu" },
     "/blog/reveillon-em-foz-do-iguacu-2027": { title: "What to do on New Year's Eve 2027 in Foz do Iguaçu" },
     "/blog/restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: the restaurant to add to your itinerary" },
     "/blog/maratona-internacional-de-foz-do-iguacu-2026": { title: "Foz do Iguaçu International Marathon 2026: full guide" },

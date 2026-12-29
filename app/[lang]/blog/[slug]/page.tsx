@@ -8,7 +8,12 @@ import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import { bookingUrl } from "@/lib/booking";
 import { articleLd, breadcrumbLd, ptDateToISO } from "@/lib/jsonld";
+import { promosAtivas } from "@/lib/promos";
 import type { Metadata } from "next";
+
+// Regenera de hora a hora: os trechos ligados a uma promo trocam sozinhos
+// quando ela acaba, sem novo deploy.
+export const revalidate = 3600;
 
 const FALLBACK_ARTIGO = "o-que-fazer-em-foz-do-iguacu-em-3-dias";
 
@@ -53,6 +58,20 @@ function SlotImg({ src, alt = "" }: { src: string; alt?: string }) {
   );
 }
 
+// Texto com links internos: [texto](/caminho). O caminho leva o prefixo do idioma.
+function ricos(text: string, lang: string) {
+  return text.split(/(\[[^\]]+\]\(\/[^)]*\))/).map((parte, i) => {
+    const m = parte.match(/^\[([^\]]+)\]\((\/[^#)]*)(#[^)]*)?\)$/);
+    return m ? <a key={i} href={localePath(lang, m[2]) + (m[3] ?? "")} className="ar-link">{m[1]}</a> : parte;
+  });
+}
+
+// Troca cada bloco "promo" pelos blocos que correspondem à vigência de hoje.
+function resolverPromos(body: ArtigoBlock[]): ArtigoBlock[] {
+  const ativas = promosAtivas().map((p) => p.slug);
+  return body.flatMap((b) => (b.type === "promo" ? (ativas.includes(b.slug) ? b.vigente : b.encerrada) : [b]));
+}
+
 export default async function Artigo({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
   const loc = isLocale(lang) ? lang : "pt";
@@ -62,6 +81,7 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
   const artigoCategories = getArtigoCategories(loc);
   const artigoRecent = getArtigoRecent(loc);
   const a = artigos[slug] ?? artigos["o-que-fazer-em-foz-do-iguacu-em-3-dias"];
+  const corpo = resolverPromos(a.body);
   const related = getArtigoRelated(loc).filter((r) => r.href !== `/blog/${slug}`).slice(0, 3);
 
   return (
@@ -70,7 +90,7 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.blog, path: "/blog" }, { name: a.title, path: `/blog/${slug}` }])} />
       {/* CABEÇALHO DO ARTIGO */}
       <section style={{ position: "relative", width: "100%", minHeight: "62vh", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", background: "#143C7A" }}>
-        <SlotImg src={a.cover} alt={a.title} />
+        <SlotImg src={a.cover} alt={a.coverAlt ?? a.title} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(9,22,46,.12) 25%,rgba(9,22,46,.55) 62%,rgba(9,22,46,.92))" }} />
         <div className="in-wrap" style={{ position: "relative", textAlign: "center", paddingBottom: "64px", maxWidth: "920px" }}>
           <div style={{ fontSize: "12px", letterSpacing: ".26em", textTransform: "uppercase", color: "rgba(255,255,255,.82)" }}>{a.category}</div>
@@ -97,16 +117,16 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
         <div className="ar-body">
           {/* ESQUERDA: corpo */}
           <article>
-            {a.body.map((b, i) => {
-              if (b.type === "h2") return <h2 key={i} className="ar-h2">{b.text}</h2>;
+            {corpo.map((b, i) => {
+              if (b.type === "h2") return <h2 key={i} className="ar-h2">{ricos(b.text, lang)}</h2>;
               if (b.type === "h3") return <h3 key={i} className="ar-h3">{b.text}</h3>;
               if (b.type === "lugar") {
                 // Lugares seguidos formam uma só grelha de cards; o primeiro
                 // da sequência desenha todos e os seguintes não renderizam.
-                if (i > 0 && a.body[i - 1].type === "lugar") return null;
+                if (i > 0 && corpo[i - 1].type === "lugar") return null;
                 const seq: Extract<ArtigoBlock, { type: "lugar" }>[] = [];
-                for (let j = i; j < a.body.length; j++) {
-                  const x = a.body[j];
+                for (let j = i; j < corpo.length; j++) {
+                  const x = corpo[j];
                   if (x.type !== "lugar") break;
                   seq.push(x);
                 }
@@ -137,9 +157,16 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
                 return (
                   <ul key={i} className="ar-ul">
                     {b.items.map((it, j) => (
-                      <li key={j}>{it}</li>
+                      <li key={j}>{ricos(it, lang)}</li>
                     ))}
                   </ul>
+                );
+              if (b.type === "botoes")
+                return (
+                  <div key={i} className="ar-botoes">
+                    <a href={bookingUrl(lang)} target="_blank" rel="noopener noreferrer" className="ar-btn ar-btn-1">{b.btn}</a>
+                    <a href={localePath(lang, b.href2)} className="ar-btn ar-btn-2">{b.btn2}</a>
+                  </div>
                 );
               if (b.type === "quote")
                 return (
@@ -183,10 +210,11 @@ export default async function Artigo({ params }: { params: Promise<{ lang: strin
                     <figcaption style={{ fontSize: "13px", color: "#9AA3AD", marginTop: "12px" }}>{b.caption}</figcaption>
                   </figure>
                 );
-              const isFirstP = a.body.findIndex((x) => x.type === "p") === i;
+              if (b.type !== "p") return null;
+              const isFirstP = corpo.findIndex((x) => x.type === "p") === i;
               return (
                 <p key={i} className={isFirstP ? "ar-p ar-drop" : "ar-p"} style={isFirstP ? { marginTop: 0 } : undefined}>
-                  {b.text}
+                  {ricos(b.text, lang)}
                 </p>
               );
             })}

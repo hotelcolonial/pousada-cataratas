@@ -61,3 +61,14 @@
 .ar-lugar-desc{font-size:15px;line-height:1.65;color:#3F4D5A;margin:10px 0 0}
 .ar-lugar-card .ar-lugar{font-size:14px;line-height:1.7;margin-top:12px}
 @media(min-width:640px){.ar-lugares{grid-template-columns:1fr 1fr}.ar-lugar-card:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* links internos no texto e par de botões */
+.ar-link{color:#143C7A;text-decoration:underline;text-decoration-color:#C79A6A;text-decoration-thickness:1px;text-underline-offset:4px}
+.ar-link:hover{color:#C79A6A}
+.ar-botoes{display:grid;grid-template-columns:1fr;gap:14px;margin-top:34px}
+.ar-btn{display:flex;align-items:center;justify-content:center;height:56px;padding:0 24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none;transition:filter .15s ease,background .15s ease}
+.ar-btn-1{background:#C79A6A;color:#FFFFFF}
+.ar-btn-1:hover{filter:brightness(1.08)}
+.ar-btn-2{border:1px solid #143C7A;color:#143C7A}
+.ar-btn-2:hover{background:rgba(20,60,122,.06)}
+@media(min-width:640px){.ar-botoes{grid-template-columns:1fr 1fr}}

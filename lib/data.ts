@@ -295,6 +295,7 @@ export type BlogPost = {
 
 // posts — grid de artigos do Blog. Valores sin cambios.
 export const blogPosts: BlogPost[] = [
+  { id: "bl-8", cat: "Roteiros", read: "4 min", date: "29 Dez 2026", href: "Artigo.dc.html?post=como-aproveitar-o-calor-de-foz-do-iguacu", title: "Como aproveitar o calor de Foz do Iguaçu: guia de verão para curtir a cidade", excerpt: "Parque aquático, piscina, Cataratas e passeios refrescantes: veja como aproveitar o calor de Foz do Iguaçu no verão, com dicas para toda a família.", img: "/images/blog/aquamania-parque-aquatico-foz-do-iguacu.webp", ph: "Parque aquático Aquamania em Foz do Iguaçu no verão" },
   { id: "bl-7", cat: "Roteiros", read: "5 min", date: "8 Dez 2026", href: "Artigo.dc.html?post=reveillon-em-foz-do-iguacu-2027", title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", excerpt: "Opções para celebrar a virada em Foz do Iguaçu, com contatos e horários, e onde se hospedar com charme e tranquilidade.", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp", ph: "Foto — Réveillon em Foz do Iguaçu" },
   { id: "bl-6", cat: "Gastronomia", read: "3 min", date: "9 Set 2026", href: "Artigo.dc.html?post=restaurante-em-foz-do-iguacu-aipim-gastronomia", title: "Aipim Gastronomia em Foz do Iguaçu: o restaurante que vale incluir no seu roteiro", excerpt: "O Aipim Gastronomia é um restaurante em Foz do Iguaçu que combina sabores locais e ambiente aconchegante. Vale incluir no seu roteiro!", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", ph: "Foto — Buffet do restaurante Aipim Gastronomia em Foz do Iguaçu" },
   { id: "bl-5", cat: "Eventos", read: "6 min", date: "18 Ago 2026", href: "Artigo.dc.html?post=maratona-internacional-de-foz-do-iguacu-2026", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo da prova e onde ficar", excerpt: "A 16ª Maratona Internacional de Foz do Iguaçu acontece em 27 de setembro de 2026, da Itaipu às Cataratas. Veja percursos, horários, inscrições e onde se hospedar a 100 m da Avenida das Cataratas.", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", ph: "Foto — Largada da Maratona Internacional de Foz do Iguaçu" },
@@ -309,7 +310,7 @@ export type BlogCategory = { name: string; count: number };
 export const blogCategories: BlogCategory[] = [
   { name: "Gastronomia", count: 1 },
   { name: "Eventos", count: 1 },
-  { name: "Roteiros", count: 2 },
+  { name: "Roteiros", count: 3 },
   { name: "Dicas de viagem", count: 1 },
   { name: "Hospedagem", count: 1 },
   { name: "Atrações", count: 1 },
@@ -318,6 +319,7 @@ export const blogCategories: BlogCategory[] = [
 export type BlogRecent = { id: string; title: string; date: string; img: string; slug: string };
 
 export const blogRecent: BlogRecent[] = [
+  { id: "bl-rec-8", title: "Como aproveitar o calor de Foz do Iguaçu: guia de verão", date: "29 Dez 2026", img: "/images/blog/aquamania-parque-aquatico-foz-do-iguacu.webp", slug: "como-aproveitar-o-calor-de-foz-do-iguacu" },
   { id: "bl-rec-7", title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", date: "8 Dez 2026", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp", slug: "reveillon-em-foz-do-iguacu-2027" },
   { id: "bl-rec-6", title: "Aipim Gastronomia: o restaurante para incluir no roteiro", date: "9 Set 2026", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", slug: "restaurante-em-foz-do-iguacu-aipim-gastronomia" },
   { id: "bl-rec-5", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", slug: "maratona-internacional-de-foz-do-iguacu-2026" },
@@ -1023,11 +1025,12 @@ export const produtoRelated: ProdutoRelated[] = [
 ];
 
 // ============ DETALLE: ARTIGO (Artigo.dc.html) — indexado por slug ============
-// 4 posts reais. Cada um traz cabeçalho + body (ArtigoBlock[]) renderizado pelo
+// Cada um traz cabeçalho + body (ArtigoBlock[]) renderizado pelo
 // template. Os slugs coincidem com os href de blogPosts (?post=<slug>).
 
 // Bloque de cuerpo del artículo. Cada tipo se renderiza con los mismos estilos del
 // export (ar-p / ar-drop para el primero, ar-h2, blockquote, figure+figcaption).
+// Links internos no texto de p, h2 e list: [texto](/caminho), sem prefixo de idioma.
 export type ArtigoBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -1043,7 +1046,12 @@ export type ArtigoBlock =
   // e linhas de horário. Nome e telefone não se traduzem (vêm da base pt).
   | { type: "lugar"; nome: string; icone?: BeneficioIcone; text: string; tel: string; horario: string[] }
   // Nota em letra miúda (avisos, condições).
-  | { type: "nota"; text: string };
+  | { type: "nota"; text: string }
+  // Botões: `btn` abre o motor de reservas (cupom por defeito); `btn2` é um link interno.
+  | { type: "botoes"; btn: string; btn2: string; href2: string }
+  // Trecho ligado a uma promo (slug de lib/promos.ts): mostra `vigente` enquanto
+  // ela estiver anunciada e troca sozinho para `encerrada` depois do `fim`.
+  | { type: "promo"; slug: string; vigente: ArtigoBlock[]; encerrada: ArtigoBlock[] };
 
 export type ArtigoDetail = {
   category: string;
@@ -1051,6 +1059,8 @@ export type ArtigoDetail = {
   // Meta description própria (opcional); sem ela, usa o excerpt do listado.
   seoDesc?: string;
   cover: string;
+  // Alt da capa (opcional); sem ele, usa o título.
+  coverAlt?: string;
   date: string;
   author: string;
   readTime: string;
@@ -1058,6 +1068,57 @@ export type ArtigoDetail = {
 };
 
 export const artigoDetails: Record<string, ArtigoDetail> = {
+  "como-aproveitar-o-calor-de-foz-do-iguacu": {
+    category: "Roteiros",
+    title: "Como aproveitar o calor de Foz do Iguaçu: guia de verão para curtir a cidade",
+    cover: "/images/blog/aquamania-parque-aquatico-foz-do-iguacu.webp",
+    coverAlt: "Parque aquático Aquamania em Foz do Iguaçu no verão",
+    date: "29 de Dezembro, 2026",
+    author: "Equipe Pousada Cataratas",
+    readTime: "4 min de leitura",
+    body: [
+      { type: "p", text: "O verão em Foz do Iguaçu é intenso. Os dias são longos, o sol aparece cedo e o calor pede programas com água, sombra e muita disposição. A boa notícia é que a cidade tem tudo para transformar o calor em diversão: parque aquático, as Cataratas cheias de vida, atrações climatizadas e fins de tarde perfeitos para passear." },
+      { type: "p", text: "Neste guia, você encontra as melhores formas de curtir o calor de Foz, com dicas para quem viaja em família." },
+      { type: "h2", text: "1. Um dia inteiro no parque aquático" },
+      { type: "p", text: "Nada combina mais com o calor do que um parque aquático. O Aquamania fica a cerca de 5,6 km da Pousada Cataratas, menos de 10 minutos de carro, e é o programa preferido das crianças no verão: piscinas, tobogãs e um dia inteiro de brincadeira na água." },
+      { type: "p", text: "Dica: confira com a nossa equipe os dias e horários de funcionamento do parque durante a sua estadia." },
+      { type: "h2", text: "2. As [Cataratas do Iguaçu](/atracoes/cataratas), ainda mais refrescantes" },
+      { type: "p", text: "No verão, o volume de água costuma ser maior e a névoa das quedas refresca quem chega perto. Nas passarelas, prepare-se para se molhar: vale levar capa de chuva ou roupa leve que seque rápido. Para fugir do sol mais forte, chegue cedo, logo na abertura do parque." },
+      { type: "h2", text: "3. Piscina e descanso na pousada" },
+      { type: "p", text: "Entre um passeio e outro, voltar para a piscina faz toda a diferença. Na Pousada Cataratas, a piscina fica rodeada de jardim e espreguiçadeiras, ideal para as horas mais quentes do dia. Para os pequenos, o [Espaço Kids](/#espaco-kids) é climatizado." },
+      { type: "h2", text: "4. Passeios climatizados para as horas mais quentes" },
+      { type: "p", text: "Quando o sol estiver no auge, troque o passeio ao ar livre por um ambiente fechado. O [AquaFoz](/atracoes/aquafoz), o aquário em frente ao Parque Nacional, é uma ótima opção para toda a família. Um dia de compras em [Ciudad del Este](/atracoes/compras-paraguai), no Paraguai, também ajuda a fugir do calor." },
+      { type: "h2", text: "5. Fim de tarde no Marco das Três Fronteiras" },
+      { type: "p", text: "Quando o calor dá uma trégua, o [Marco das Três Fronteiras](/atracoes/marco-tres-fronteiras) é o lugar certo: o pôr do sol no encontro do Brasil, da Argentina e do Paraguai é um dos momentos mais bonitos de Foz." },
+      { type: "h2", text: "Dicas para curtir o calor sem perrengue" },
+      { type: "list", items: [
+        "Programe os passeios ao ar livre para o começo da manhã e o fim da tarde",
+        "Beba água o dia todo, principalmente com crianças",
+        "Use protetor solar, chapéu e óculos de sol, e reaplique o protetor depois da água",
+        "Leve roupas leves e uma muda extra para os passeios com água",
+        "Prefira uma hospedagem com ar-condicionado e piscina para descansar entre os passeios",
+      ] },
+      {
+        type: "promo",
+        slug: "verao-em-familia",
+        vigente: [
+          { type: "h2", text: "Verão em Família: entrada grátis no Aquamania" },
+          { type: "p", text: "Para aproveitar o calor de janeiro em família, a Pousada Cataratas preparou a promoção Verão em Família. Hospedando-se em janeiro de 2027, você ganha:" },
+          { type: "list", items: [
+            "1 entrada grátis para o parque aquático Aquamania por reserva",
+            "1 criança de até 10 anos grátis por apartamento, acompanhada de 2 adultos pagantes",
+            "Quartos para até 5 pessoas",
+            "10% de desconto a mais com o cupom CATARATAS10, reservando pelo site",
+          ] },
+          { type: "p", text: "Tudo com café da manhã incluso, piscina, Espaço Kids, Wi-Fi grátis e estacionamento gratuito, no coração de Foz do Iguaçu, a 100 metros da Avenida das Cataratas." },
+          { type: "botoes", btn: "Reservar agora", btn2: "Ver a promoção", href2: "/promocao/verao-em-familia" },
+        ],
+        encerrada: [
+          { type: "p", text: "[Confira as ofertas atuais da pousada](/promocoes)" },
+        ],
+      },
+    ],
+  },
   "reveillon-em-foz-do-iguacu-2027": {
     category: "Roteiros",
     title: "O que fazer no Réveillon 2027 em Foz do Iguaçu",
@@ -1346,13 +1407,14 @@ export const artigoTags: string[] = ["Cataratas", "Roteiros", "Transporte", "Hos
 export const artigoCategories: { name: string; count: number }[] = [
   { name: "Gastronomia", count: 1 },
   { name: "Eventos", count: 1 },
-  { name: "Roteiros", count: 2 },
+  { name: "Roteiros", count: 3 },
   { name: "Dicas de viagem", count: 1 },
   { name: "Hospedagem", count: 1 },
   { name: "Atrações", count: 1 },
 ];
 
 export const artigoRecent: { title: string; date: string; img: string; slug: string }[] = [
+  { title: "Como aproveitar o calor de Foz do Iguaçu: guia de verão", date: "29 Dez 2026", img: "/images/blog/aquamania-parque-aquatico-foz-do-iguacu.webp", slug: "como-aproveitar-o-calor-de-foz-do-iguacu" },
   { title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", date: "8 Dez 2026", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp", slug: "reveillon-em-foz-do-iguacu-2027" },
   { title: "Aipim Gastronomia: o restaurante para incluir no roteiro", date: "9 Set 2026", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp", slug: "restaurante-em-foz-do-iguacu-aipim-gastronomia" },
   { title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp", slug: "maratona-internacional-de-foz-do-iguacu-2026" },
@@ -1364,6 +1426,7 @@ export const artigoRecent: { title: string; date: string; img: string; slug: str
 
 // related: se filtra o post atual na página e mostra até 3.
 export const artigoRelated: { href: string; title: string; date: string; img: string }[] = [
+  { href: "/blog/como-aproveitar-o-calor-de-foz-do-iguacu", title: "Como aproveitar o calor de Foz do Iguaçu: guia de verão", date: "29 Dez 2026", img: "/images/blog/aquamania-parque-aquatico-foz-do-iguacu.webp" },
   { href: "/blog/reveillon-em-foz-do-iguacu-2027", title: "O que fazer no Réveillon 2027 em Foz do Iguaçu", date: "8 Dez 2026", img: "/images/blog/reveillon-em-foz-do-iguacu-2027.webp" },
   { href: "/blog/restaurante-em-foz-do-iguacu-aipim-gastronomia", title: "Aipim Gastronomia: o restaurante para incluir no roteiro", date: "9 Set 2026", img: "/images/blog/aipim-gastronomia-restaurante-em-foz-do-iguacu.webp" },
   { href: "/blog/maratona-internacional-de-foz-do-iguacu-2026", title: "Maratona Internacional de Foz do Iguaçu 2026: guia completo", date: "18 Ago 2026", img: "/images/blog/maratona-internacional-foz-do-iguacu-2026-largada-corredores.webp" },

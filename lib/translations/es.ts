@@ -9,7 +9,7 @@ const photos = (alts: string[]) =>
 const textos = (valores: string[]) =>
   valores.map((texto) => ({ texto })) as unknown as ProdutoDetail["beneficios"];
 
-type BodyDraft = { text?: string; items?: string[]; caption?: string; title?: string; btn?: string; btn2?: string; horario?: string[] };
+type BodyDraft = { vigente?: BodyDraft[]; encerrada?: BodyDraft[]; text?: string; items?: string[]; caption?: string; title?: string; btn?: string; btn2?: string; horario?: string[] };
 const body = (blocks: BodyDraft[]) => blocks as unknown as ArtigoBlock[];
 
 export const es: LocaleContent = {
@@ -185,6 +185,12 @@ export const es: LocaleContent = {
 
   // ============================ Blog (listado) ============================
   blogPosts: {
+    "bl-8": {
+      cat: "Rutas",
+      title: "Cómo aprovechar el calor de Foz de Iguazú: guía de verano para disfrutar la ciudad",
+      excerpt: "Parque acuático, piscina, Cataratas y paseos refrescantes: mira cómo aprovechar el calor de Foz de Iguazú en verano, con consejos para toda la familia.",
+      ph: "Parque acuático Aquamania en Foz de Iguazú en verano",
+    },
     "bl-7": {
       cat: "Rutas",
       title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú",
@@ -238,6 +244,7 @@ export const es: LocaleContent = {
   },
 
   blogRecent: {
+    "bl-rec-8": { title: "Cómo aprovechar el calor de Foz de Iguazú: guía de verano" },
     "bl-rec-7": { title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú" },
     "bl-rec-6": { title: "Aipim Gastronomia: el restaurante para sumar a tu ruta" },
     "bl-rec-5": { title: "Maratón Internacional de Foz de Iguazú 2026: guía completa" },
@@ -667,6 +674,43 @@ export const es: LocaleContent = {
 
   // ============================ Detalle Artigo (blog) ============================
   artigos: {
+    "como-aproveitar-o-calor-de-foz-do-iguacu": {
+      category: "Rutas",
+      title: "Cómo aprovechar el calor de Foz de Iguazú: guía de verano para disfrutar la ciudad",
+      coverAlt: "Parque acuático Aquamania en Foz de Iguazú en verano",
+      date: "29 de diciembre de 2026",
+      author: "Equipo Pousada Cataratas",
+      readTime: "4 min de lectura",
+      body: body([
+        { text: "El verano en Foz de Iguazú es intenso. Los días son largos, el sol sale temprano y el calor pide planes con agua, sombra y muchas ganas. La buena noticia es que la ciudad tiene todo para convertir el calor en diversión: parque acuático, las Cataratas llenas de vida, atracciones climatizadas y atardeceres perfectos para pasear." },
+        { text: "En esta guía encuentras las mejores formas de disfrutar el calor de Foz, con consejos para quienes viajan en familia." },
+        { text: "1. Un día entero en el parque acuático" },
+        { text: "Nada va mejor con el calor que un parque acuático. El Aquamania está a unos 5,6 km de la Pousada Cataratas, a menos de 10 minutos en auto, y es el plan preferido de los niños en verano: piscinas, toboganes y un día entero de juegos en el agua." },
+        { text: "Consejo: consulta con nuestro equipo los días y horarios de funcionamiento del parque durante tu estadía." },
+        { text: "2. Las [Cataratas del Iguazú](/atracoes/cataratas), todavía más refrescantes" },
+        { text: "En verano, el volumen de agua suele ser mayor y la bruma de los saltos refresca a quienes se acercan. En las pasarelas, prepárate para mojarte: conviene llevar impermeable o ropa liviana que se seque rápido. Para evitar el sol más fuerte, llega temprano, apenas abra el parque." },
+        { text: "3. Piscina y descanso en la posada" },
+        { text: "Entre un paseo y otro, volver a la piscina marca la diferencia. En la Pousada Cataratas, la piscina está rodeada de jardín y reposeras, ideal para las horas más calurosas del día. Para los más pequeños, el [Espacio Kids](/#espaco-kids) es climatizado." },
+        { text: "4. Paseos climatizados para las horas más calurosas" },
+        { text: "Cuando el sol esté en su punto más alto, cambia el paseo al aire libre por un ambiente cerrado. El [AquaFoz](/atracoes/aquafoz), el acuario frente al Parque Nacional, es una excelente opción para toda la familia. Un día de compras en [Ciudad del Este](/atracoes/compras-paraguai), en Paraguay, también ayuda a escapar del calor." },
+        { text: "5. Atardecer en el Hito de las Tres Fronteras" },
+        { text: "Cuando el calor da una tregua, el [Hito de las Tres Fronteras](/atracoes/marco-tres-fronteiras) es el lugar indicado: la puesta de sol en el encuentro de Brasil, Argentina y Paraguay es uno de los momentos más lindos de Foz." },
+        { text: "Consejos para disfrutar el calor sin contratiempos" },
+        { items: ["Programa los paseos al aire libre para las primeras horas de la mañana y el final de la tarde", "Toma agua durante todo el día, sobre todo si viajas con niños", "Usa protector solar, sombrero y lentes de sol, y vuelve a aplicar el protector después del agua", "Lleva ropa liviana y una muda extra para los paseos con agua", "Elige un alojamiento con aire acondicionado y piscina para descansar entre los paseos"] },
+        {
+          vigente: [
+            { text: "Verano en Familia: entrada gratis al Aquamania" },
+            { text: "Para aprovechar el calor de enero en familia, la Pousada Cataratas preparó la promoción Verano en Familia. Al alojarte en enero de 2027, recibes:" },
+            { items: ["1 entrada gratis al parque acuático Aquamania por reserva", "1 niño de hasta 10 años gratis por habitación, acompañado de 2 adultos que pagan", "Habitaciones para hasta 5 personas", "10% de descuento adicional con el cupón CATARATAS10, reservando por el sitio"] },
+            { text: "Todo con desayuno incluido, piscina, Espacio Kids, Wi-Fi gratis y estacionamiento gratis, en el corazón de Foz de Iguazú, a 100 metros de la Avenida das Cataratas." },
+            { btn: "Reservar ahora", btn2: "Ver la promoción" },
+          ],
+          encerrada: [
+            { text: "[Mira las ofertas actuales de la posada](/promocoes)" },
+          ],
+        },
+      ]),
+    },
     "reveillon-em-foz-do-iguacu-2027": {
       category: "Rutas",
       title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú",
@@ -953,6 +997,7 @@ export const es: LocaleContent = {
   },
 
   artigoRecent: {
+    "como-aproveitar-o-calor-de-foz-do-iguacu": { title: "Cómo aprovechar el calor de Foz de Iguazú: guía de verano" },
     "reveillon-em-foz-do-iguacu-2027": { title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú" },
     "restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: el restaurante para sumar a tu ruta" },
     "maratona-internacional-de-foz-do-iguacu-2026": { title: "Maratón Internacional de Foz de Iguazú 2026: guía completa" },
@@ -963,6 +1008,7 @@ export const es: LocaleContent = {
   },
 
   artigoRelated: {
+    "/blog/como-aproveitar-o-calor-de-foz-do-iguacu": { title: "Cómo aprovechar el calor de Foz de Iguazú: guía de verano" },
     "/blog/reveillon-em-foz-do-iguacu-2027": { title: "Qué hacer en Año Nuevo 2027 en Foz de Iguazú" },
     "/blog/restaurante-em-foz-do-iguacu-aipim-gastronomia": { title: "Aipim Gastronomia: el restaurante para sumar a tu ruta" },
     "/blog/maratona-internacional-de-foz-do-iguacu-2026": { title: "Maratón Internacional de Foz de Iguazú 2026: guía completa" },
