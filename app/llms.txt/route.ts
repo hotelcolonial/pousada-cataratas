@@ -1,4 +1,34 @@
-# Pousada Cataratas
+import { getProdutos } from "@/lib/data";
+import { promoResumo, promosLimitadas, promosPermanentes, type Promo } from "@/lib/promos";
+import { siteUrl } from "@/i18n/seo";
+import { localePath } from "@/i18n/config";
+
+// /llms.txt: resumo do site para assistentes de IA. O texto é fixo, exceto
+// "Promoções vigentes", que sai de lib/promos.ts + lib/data.ts. É gerado a cada
+// pedido, para uma promo vencida desaparecer logo.
+export const dynamic = "force-dynamic";
+
+const data = (iso: string) => iso.split("-").reverse().join("/");
+
+const vigencia = ({ fim }: Promo) => (fim ? `até ${data(fim)}` : "sem data de término");
+
+function promocoes(): string {
+  const produtos = getProdutos("pt");
+  const itens = [...promosLimitadas(), ...promosPermanentes()].map((promo) => {
+    const p = produtos[promo.slug];
+    return [
+      `### ${p.name}`,
+      "",
+      `- Inclui: ${promoResumo(p)}`,
+      ...(p.obs ? [`- Condições: ${p.obs}`] : []),
+      `- Vigência: ${vigencia(promo)}`,
+      `- URL: ${siteUrl}${localePath("pt", `/promocao/${promo.slug}`)}`,
+    ].join("\n");
+  });
+  return itens.length ? `## Promoções vigentes\n\n${itens.join("\n\n")}\n\n` : "";
+}
+
+const ANTES = `# Pousada Cataratas
 
 > Pousada no centro de Foz do Iguaçu (Paraná, Brasil), com 27 quartos para 2 a 5 hóspedes, café da manhã incluso, estacionamento gratuito, piscina e recepção 24 horas. Fica a 100 m da Av. das Cataratas, o caminho direto para o Parque Nacional do Iguaçu (cerca de 35 minutos de carro).
 
@@ -40,7 +70,9 @@ Todos os quartos têm ar-condicionado, Wi-Fi grátis, TV, frigobar, cofre, secad
 - Lavanderia (com custo à parte)
 - Hospedagem para grupos (excursões, equipes esportivas, empresas e agências)
 
-## Páginas principais
+`;
+
+const DEPOIS = `## Páginas principais
 
 ### Português
 - [Início](https://pousadacataratas.com.br/pt)
@@ -68,3 +100,10 @@ Todos os quartos têm ar-condicionado, Wi-Fi grátis, TV, frigobar, cofre, secad
 - [Attractions](https://pousadacataratas.com.br/en/atracoes)
 - [Groups](https://pousadacataratas.com.br/en/grupos)
 - [Blog](https://pousadacataratas.com.br/en/blog)
+`;
+
+export function GET() {
+  return new Response(ANTES + promocoes() + DEPOIS, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

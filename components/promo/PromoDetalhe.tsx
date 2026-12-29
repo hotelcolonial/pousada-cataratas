@@ -7,7 +7,7 @@ import { format } from "@/i18n/format";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { WHATSAPP_HREF, whatsappHref } from "@/lib/whatsapp";
 import { bookingUrl } from "@/lib/booking";
-import { breadcrumbLd } from "@/lib/jsonld";
+import { breadcrumbLd, faqLd } from "@/lib/jsonld";
 import type { ProdutoDetail, ProdutoRelated } from "@/lib/data";
 
 // ================= PLANTILLA DE DETALHE DE UMA PROMOÇÃO =================
@@ -221,6 +221,20 @@ export default function PromoDetalhe({
             <div key={g.src} style={{ position: "relative", width: "100%", aspectRatio: "4/3", overflow: "hidden", background: "#143C7A" }}>
               <SlotImg src={g.src} alt={g.alt} />
             </div>
+          ))}
+        </section>
+      )}
+
+      {/* ---------- PERGUNTAS FREQUENTES (só se a promo tiver e estiver vigente) ---------- */}
+      {p.faq && !encerrada && (
+        <section className="pp-faq">
+          <JsonLd data={faqLd(loc, p.faq)} />
+          <h2 className="pp-benef-h" style={{ fontFamily: "var(--font-gilda), Georgia, serif", fontWeight: 500, fontSize: "38px", lineHeight: 1.06, color: "#143C7A", margin: "0 0 28px", textAlign: "center" }}>{dict.promocaoOffer.faqTitle}</h2>
+          {p.faq.map((f) => (
+            <details key={f.pergunta}>
+              <summary><h3>{f.pergunta}</h3></summary>
+              <p>{f.resposta}</p>
+            </details>
           ))}
         </section>
       )}

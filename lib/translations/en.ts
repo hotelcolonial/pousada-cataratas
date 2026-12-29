@@ -571,6 +571,16 @@ export const en: LocaleContent = {
       seoTitle: "Family Summer in Foz do Iguaçu | Pousada Cataratas",
       seoDesc: "Stay at Pousada Cataratas in January and get 1 free ticket to the Aquamania water park. 1 child up to 10 stays free, and rooms sleep up to 5 guests.",
       hook: "A cozy stay in the heart of Foz do Iguaçu",
+      faq: [
+        { pergunta: "How many Aquamania tickets do I get?", resposta: "You get 1 free ticket to the Aquamania water park per booking." },
+        { pergunta: "Up to what age do children stay free?", resposta: "1 child up to 10 years old per room stays free with 2 paying adults." },
+        { pergunta: "Which dates is the offer valid for?", resposta: "The offer is valid for stays in January 2027." },
+        { pergunta: "How do I book this offer?", resposta: "The offer is valid for direct bookings with the guesthouse. Use the Book now button or talk to our team on WhatsApp." },
+        { pergunta: "Can I use the CATARATAS10 coupon together with this offer?", resposta: "Yes. When you book on our website, the CATARATAS10 coupon gives you 10% off and is applied automatically by the Book now button." },
+        { pergunta: "How many people can stay in one room?", resposta: "Rooms sleep up to 5 guests." },
+        { pergunta: "How far is Aquamania from the guesthouse?", resposta: "Aquamania is 5.6 km from the guesthouse, less than 10 minutes by car. The time is estimated by Google Maps and may vary with traffic." },
+        { pergunta: "What else is included in the stay?", resposta: "Breakfast, the pool and leisure areas, free Wi-Fi throughout the guesthouse and free parking." },
+      ],
       destaque: [
         { valor: "01", nota: "free ticket to Aquamania" },
         { valor: "01", nota: "child up to 10 years old stays free" },
@@ -578,6 +588,7 @@ export const en: LocaleContent = {
       beneficios: textos([
         "1 free ticket to the Aquamania water park",
         "1 child up to 10 years old stays free",
+        "+10% off with coupon CATARATAS10 when you book on our website",
         "Rooms for up to 5 guests",
         "Valid for stays in January",
         "Aquamania is less than 10 minutes by car from the guesthouse",

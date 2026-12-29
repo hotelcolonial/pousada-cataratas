@@ -749,6 +749,8 @@ export type ProdutoDetail = {
   // Trecho de `desc` que vira link (opcional), p.ex. "Espaço Kids" → a secção
   // da home. `href` é uma rota interna sem idioma, com âncora se for preciso.
   descLink?: { texto: string; href: string };
+  // Perguntas frequentes (opcional): visíveis na página e no schema FAQPage.
+  faq?: { pergunta: string; resposta: string }[];
   // Letra miúda por baixo dos botões (opcional): ressalvas do tipo "bebidas
   // não inclusas". Separar itens com " · ".
   obs?: string;
@@ -931,6 +933,7 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     beneficios: [
       { icone: "ingresso", texto: "1 entrada grátis para o parque aquático Aquamania" },
       { icone: "crianca", texto: "1 criança de até 10 anos grátis" },
+      { icone: "desconto", texto: "+10% de desconto com o cupom CATARATAS10 reservando pelo site" },
       { icone: "quarto", texto: "Quartos para até 5 pessoas" },
       { icone: "calendario", texto: "Válido para hospedagens em janeiro" },
       { icone: "parque", texto: "Aquamania a menos de 10 minutos de carro da pousada" },
@@ -943,6 +946,17 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     descLink: { texto: "Espaço Kids", href: "/#espaco-kids" },
     obs: "1 entrada no Aquamania por reserva e 1 criança de até 10 anos por apartamento, com 2 adultos pagantes · Válido para hospedagens em janeiro de 2027 e reservas diretas · Aquamania a 5,6 km da pousada; tempo de carro estimado pelo Google Maps, sujeito ao trânsito",
     waMessage: "Olá, vim do site e tenho interesse na promoção Verão em Família",
+    // Só condições já publicadas nesta página: não acrescentar nada sem confirmar.
+    faq: [
+      { pergunta: "Quantas entradas para o Aquamania eu ganho?", resposta: "Você ganha 1 entrada grátis para o parque aquático Aquamania por reserva." },
+      { pergunta: "Até que idade a criança se hospeda grátis?", resposta: "1 criança de até 10 anos por apartamento se hospeda grátis, acompanhada de 2 adultos pagantes." },
+      { pergunta: "Para quais datas a promoção é válida?", resposta: "A promoção é válida para hospedagens em janeiro de 2027." },
+      { pergunta: "Como faço para reservar com a promoção?", resposta: "A promoção é válida para reservas diretas com a pousada. Use o botão Reservar agora ou fale com a nossa equipe pelo WhatsApp." },
+      { pergunta: "Posso usar o cupom CATARATAS10 junto com a promoção?", resposta: "Sim. Reservando pelo site, o cupom CATARATAS10 dá 10% de desconto e é aplicado automaticamente pelo botão Reservar agora." },
+      { pergunta: "Quantas pessoas cabem no quarto?", resposta: "Os quartos recebem até 5 pessoas." },
+      { pergunta: "A que distância da pousada fica o Aquamania?", resposta: "O Aquamania fica a 5,6 km da pousada, a menos de 10 minutos de carro. O tempo é estimado pelo Google Maps e pode variar com o trânsito." },
+      { pergunta: "O que mais está incluso na hospedagem?", resposta: "Café da manhã, piscina e áreas de lazer, Wi-Fi grátis em toda a pousada e estacionamento gratuito." },
+    ],
     galeria: [
       { src: "/images/promos/aquamania-crianca-boia-cisne-piscina-foz-do-iguacu.webp", alt: "Menina em uma boia de cisne na piscina do parque aquático Aquamania em Foz do Iguaçu" },
       { src: "/images/real/home/espaco-kids-mesa-atividades-pousada-cataratas-foz-do-iguacu.webp", alt: "Espaço Kids da Pousada Cataratas em Foz do Iguaçu, com brinquedos e mesa de atividades" },

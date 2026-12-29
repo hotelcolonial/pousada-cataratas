@@ -4,9 +4,9 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { pageMeta } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbLd } from "@/lib/jsonld";
+import { breadcrumbLd, makesOfferLd, promoOfferLd } from "@/lib/jsonld";
 import { bookingUrl } from "@/lib/booking";
-import { dataFim, promosLimitadas, promosPermanentes, promoTexto } from "@/lib/promos";
+import { dataFim, promosLimitadas, promosPermanentes, promoResumo, promoTexto } from "@/lib/promos";
 import { WHATSAPP_HREF } from "@/lib/whatsapp";
 import { format } from "@/i18n/format";
 import { getProdutos } from "@/lib/data";
@@ -45,8 +45,12 @@ export default async function Promocoes({ params }: { params: Promise<{ lang: st
   const t = dict.promocoesList;
   const limitadas = promosLimitadas();
   const permanentes = promosPermanentes();
+  const ofertas = [...limitadas, ...permanentes].map((p) =>
+    promoOfferLd({ lang: loc, slug: p.slug, name: produtos[p.slug].name, description: promoResumo(produtos[p.slug], { semPreco: true }), fim: p.fim }),
+  );
   return (
     <>
+      {ofertas.length > 0 && <JsonLd data={makesOfferLd(loc, ofertas)} />}
       <JsonLd data={breadcrumbLd(loc, [{ name: dict.nav.inicio, path: "/" }, { name: dict.nav.promocoes, path: "/promocoes" }])} />
       {/* HEADER BANNER */}
       <section

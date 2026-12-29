@@ -66,6 +66,16 @@
 
   /* ---------- GALERIA + RELACIONADOS ---------- */
   .pp-galeria{max-width:1240px;margin:56px auto 0;padding:0 22px;display:grid;grid-template-columns:1fr;gap:26px}
+  /* Perguntas frequentes: <details> nativo, o texto vai sempre no HTML */
+  .pp-faq{max-width:820px;margin:0 auto;padding:72px 22px 0}
+  .pp-faq details{border-top:1px solid rgba(20,60,122,.14)}
+  .pp-faq details:last-child{border-bottom:1px solid rgba(20,60,122,.14)}
+  .pp-faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;list-style:none}
+  .pp-faq summary::-webkit-details-marker{display:none}
+  .pp-faq summary::after{content:"+";flex:none;font-weight:300;font-size:26px;line-height:1;color:#C79A6A}
+  .pp-faq details[open] summary::after{content:"\2212"}
+  .pp-faq h3{font-size:17px;font-weight:500;line-height:1.4;color:#143C7A;margin:0}
+  .pp-faq p{font-size:15px;line-height:1.7;color:#5C6B7A;margin:0;padding:0 40px 22px 0}
   .pp-rel{max-width:1240px;margin:0 auto;padding:62px 22px 96px}
   .pp-rel-grid{display:grid;grid-template-columns:1fr;gap:26px}
 

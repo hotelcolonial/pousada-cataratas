@@ -197,6 +197,58 @@ export function touristAttractionLd(opts: {
   };
 }
 
+// Offer de una promo vigente. Sin precio: la tarifa la da el motor de reservas.
+// `fim` (AAAA-MM-DD, hora de Brasilia) solo sale si la promo lo tiene.
+export function promoOfferLd(opts: {
+  lang: string;
+  slug: string;
+  name: string;
+  description: string;
+  fim?: string;
+}) {
+  const url = abs(localePath(opts.lang, `/promocao/${opts.slug}`));
+  return {
+    "@type": "Offer",
+    "@id": `${url}#offer`,
+    name: opts.name,
+    description: opts.description,
+    url,
+    ...(opts.fim ? { validThrough: `${opts.fim}T23:59:59-03:00` } : {}),
+    seller: lodgingRef,
+  };
+}
+
+// makesOffer sobre el mismo @id del LodgingBusiness del layout. Va solo en
+// /promocoes (que se regenera cada hora) y no en el layout: las páginas
+// estáticas seguirían anunciando promos vencidas.
+export function makesOfferLd(lang: string, offers: object[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "@id": LODGING_ID,
+    name: siteName,
+    url: abs(localePath(lang, "/")),
+    image: abs(defaultOgImage),
+    telephone: COMERCIAL.telefone,
+    address: ADDRESS,
+    makesOffer: offers,
+  };
+}
+
+// FAQPage: mismas preguntas y respuestas que se ven en la página.
+export function faqLd(lang: string, itens: { pergunta: string; resposta: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: itens.map((i) => ({
+      "@type": "Question",
+      name: i.pergunta,
+      acceptedAnswer: { "@type": "Answer", text: i.resposta },
+    })),
+  };
+}
+
 // BreadcrumbList para páginas interiores. `items` en orden: raíz → actual.
 export function breadcrumbLd(
   lang: string,

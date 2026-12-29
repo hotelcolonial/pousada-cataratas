@@ -4,7 +4,9 @@ import { produtoDetails, getProdutos, getProdutoRelated } from "@/lib/data";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { pageMeta } from "@/i18n/seo";
-import { promoEncerrada } from "@/lib/promos";
+import { promoEncerrada, promoResumo, promosAtivas } from "@/lib/promos";
+import { promoOfferLd } from "@/lib/jsonld";
+import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 
 // Regenera de hora a hora: depois do `fim` da promo a página passa a mostrar o
@@ -34,8 +36,14 @@ export default async function Produto({ params }: { params: Promise<{ lang: stri
   const dict = await getDictionary(lang);
   const produtos = getProdutos(loc);
   const p = produtos[slug] ?? produtos["longa-estadia"];
+  // Offer só enquanto a promo estiver anunciada (ativa e dentro da vigência).
+  const ativa = promosAtivas().find((a) => a.slug === slug);
 
   return (
+    <>
+    {ativa && (
+      <JsonLd data={{ "@context": "https://schema.org", ...promoOfferLd({ lang: loc, slug, name: p.name, description: promoResumo(p, { semPreco: true }), fim: ativa.fim }) }} />
+    )}
     <PromoDetalhe
       p={p}
       produtoRelated={getProdutoRelated(loc)}
@@ -45,5 +53,6 @@ export default async function Produto({ params }: { params: Promise<{ lang: stri
       slug={slug}
       encerrada={promoEncerrada(slug)}
     />
+    </>
   );
 }

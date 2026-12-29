@@ -591,6 +591,16 @@ export const es: LocaleContent = {
       seoTitle: "Verano en Familia en Foz de Iguazú | Pousada Cataratas",
       seoDesc: "Alójate en enero en la Pousada Cataratas y gana 1 entrada al parque acuático Aquamania. 1 niño de hasta 10 años gratis y habitaciones para hasta 5 personas.",
       hook: "Calidez en el corazón de Foz de Iguazú",
+      faq: [
+        { pergunta: "¿Cuántas entradas para el Aquamania recibo?", resposta: "Recibes 1 entrada gratis al parque acuático Aquamania por reserva." },
+        { pergunta: "¿Hasta qué edad el niño se aloja gratis?", resposta: "1 niño de hasta 10 años por habitación se aloja gratis, acompañado de 2 adultos que pagan." },
+        { pergunta: "¿Para qué fechas vale la promoción?", resposta: "La promoción es válida para estadías en enero de 2027." },
+        { pergunta: "¿Cómo reservo con la promoción?", resposta: "La promoción es válida para reservas directas con la posada. Usa el botón Reservar ahora o habla con nuestro equipo por WhatsApp." },
+        { pergunta: "¿Puedo usar el cupón CATARATAS10 junto con la promoción?", resposta: "Sí. Reservando por el sitio, el cupón CATARATAS10 da 10% de descuento y se aplica automáticamente con el botón Reservar ahora." },
+        { pergunta: "¿Cuántas personas entran en la habitación?", resposta: "Las habitaciones reciben hasta 5 personas." },
+        { pergunta: "¿A qué distancia de la posada está el Aquamania?", resposta: "El Aquamania está a 5,6 km de la posada, a menos de 10 minutos en auto. El tiempo es estimado por Google Maps y puede variar con el tránsito." },
+        { pergunta: "¿Qué más incluye el alojamiento?", resposta: "Desayuno, piscina y áreas de ocio, Wi-Fi gratis en toda la posada y estacionamiento gratis." },
+      ],
       destaque: [
         { valor: "01", nota: "entrada gratis al Aquamania" },
         { valor: "01", nota: "niño de hasta 10 años gratis" },
@@ -598,6 +608,7 @@ export const es: LocaleContent = {
       beneficios: textos([
         "1 entrada gratis al parque acuático Aquamania",
         "1 niño de hasta 10 años gratis",
+        "+10% de descuento con el cupón CATARATAS10 reservando por el sitio",
         "Habitaciones para hasta 5 personas",
         "Válido para estadías en enero",
         "Aquamania a menos de 10 minutos en auto de la posada",

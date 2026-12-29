@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/i18n/getDictionary";
+import type { ProdutoDetail } from "@/lib/data";
 
 // ========================= AS PROMOÇÕES DO SITE =========================
 // Este ficheiro é a ÚNICA lista de promoções. Lê-a quem precisar delas:
@@ -161,6 +162,21 @@ export const promosCarrossel = (): Promo[] => {
     ...ativas.filter((p) => !PRIMEIRO_NO_CARROSSEL.includes(p.slug)),
   ];
 };
+
+/** O que a promo inclui, numa frase só de factos: o destaque (se o número ainda
+ *  não estiver nos benefícios) + os benefícios. Para o Offer e o llms.txt.
+ *  `semPreco` deixa de fora os destaques em R$. */
+export function promoResumo(p: ProdutoDetail, { semPreco = false } = {}): string {
+  const beneficios = p.beneficios.map((b) => b.texto);
+  const destaques = (Array.isArray(p.destaque) ? p.destaque : [p.destaque])
+    .filter((d) => {
+      const n = d.valor.replace(/\D/g, "").replace(/^0+/, "");
+      const preco = d.valor.startsWith("R$");
+      return !(preco && semPreco) && !beneficios.some((b) => new RegExp(`\\b${n}\\b`).test(b));
+    })
+    .map((d) => [d.label, d.valor.replace(/^0+(?=\d)/, ""), d.nota].filter(Boolean).join(" "));
+  return [...destaques, ...beneficios].join("; ") + ".";
+}
 
 /** Vigentes com prazo, a que acaba primeiro à frente ("Por tempo limitado" em /promocoes). */
 export const promosLimitadas = (): (Promo & { fim: string })[] =>
