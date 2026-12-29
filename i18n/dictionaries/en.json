@@ -431,6 +431,13 @@
       "altCard": "Pool with a parasol at Pousada Cataratas in Foz do Iguaçu"
     },
     "sazonal": {
+      "eyebrow": "Enjoy",
+      "name": "Family Summer",
+      "sub": "Rooms for up to 5 guests",
+      "altHome": "Pool with sun loungers and a parasol at Pousada Cataratas in Foz do Iguaçu — Family Summer offer",
+      "altCard": "Family Summer offer artwork for Pousada Cataratas in Foz do Iguaçu: 1 free ticket to the Aquamania water park and 1 child up to 10 stays free"
+    },
+    "reveillon": {
       "eyebrow": "Celebrate",
       "name": "New Year's Eve 2027",
       "sub": "1 child up to 10 years old stays free",

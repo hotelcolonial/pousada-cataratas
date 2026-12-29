@@ -15,7 +15,7 @@ export const revalidate = 3600;
 // <lastmod> de todas as URLs. Data fixa de propósito: `new Date()` mudaria a
 // cada regeneração (de hora a hora) e o Google deixa de confiar num lastmod que
 // muda sem o conteúdo mudar. 👉 Atualizar esta data ao publicar mudanças de conteúdo.
-const LAST_MODIFIED = new Date("2026-12-09");
+const LAST_MODIFIED = new Date("2026-12-29");
 
 // Rutas fijas (sin prefijo de idioma). Los slugs de las rutas dinámicas son
 // iguales en los tres idiomas (Fase 1), así que solo cambia el prefijo.

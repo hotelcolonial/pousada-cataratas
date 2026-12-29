@@ -907,6 +907,47 @@ export const produtoDetails: Record<string, ProdutoDetail> = {
     descLink: { texto: "Espaço Kids", href: "/#espaco-kids" },
     waMessage: "Olá, vim do site e tenho interesse na promoção Outubro Kids",
   },
+  "verao-em-familia": {
+    name: "Verão em Família",
+    // O topo da página é a arte larga da promo; `banner` fica só de reserva.
+    banner: "/images/real/home/piscina-vista-espreguicadeiras-guarda-sois-pousada-cataratas-foz-do-iguacu.webp",
+    bannerArte: {
+      src: "/images/promos/verao-em-familia-banner-desktop-pousada-cataratas-foz-do-iguacu.webp",
+      width: 1920,
+      height: 540,
+      mobile: { src: "/images/promos/verao-em-familia-banner-mobile-pousada-cataratas-foz-do-iguacu.webp", width: 768, height: 576 },
+      alt: "Verão em Família na Pousada Cataratas em Foz do Iguaçu: hospede-se e ganhe 1 entrada grátis para o parque aquático Aquamania, mais 1 criança de até 10 anos grátis",
+    },
+    foto: "/images/real/home/piscina-jardim-espreguicadeiras-pousada-cataratas-foz-do-iguacu.webp",
+    fotoAlt: "Piscina com espreguiçadeiras e jardim da Pousada Cataratas em Foz do Iguaçu — promoção Verão em Família",
+    ogImage: "/images/promos/verao-em-familia-banner-desktop-pousada-cataratas-foz-do-iguacu.webp",
+    seoTitle: "Verão em Família em Foz do Iguaçu | Pousada Cataratas",
+    seoDesc: "Hospede-se em janeiro na Pousada Cataratas e ganhe 1 entrada para o parque aquático Aquamania. 1 criança de até 10 anos grátis e quartos para até 5 pessoas.",
+    hook: "Aconchego no coração de Foz do Iguaçu",
+    destaque: [
+      { valor: "01", nota: "entrada grátis para o Aquamania" },
+      { valor: "01", nota: "criança de até 10 anos grátis" },
+    ],
+    beneficios: [
+      { icone: "ingresso", texto: "1 entrada grátis para o parque aquático Aquamania" },
+      { icone: "crianca", texto: "1 criança de até 10 anos grátis" },
+      { icone: "quarto", texto: "Quartos para até 5 pessoas" },
+      { icone: "calendario", texto: "Válido para hospedagens em janeiro" },
+      { icone: "parque", texto: "Aquamania a menos de 10 minutos de carro da pousada" },
+      { icone: "cafe", texto: "Café da manhã incluso" },
+      { icone: "piscina", texto: "Piscina e áreas de lazer à vontade" },
+      { icone: "wifi", texto: "Wi-Fi grátis em toda a pousada" },
+      { icone: "estacionamento", texto: "Estacionamento gratuito" },
+    ],
+    desc: "Dias de calor pedem muita piscina: curta o Aquamania e, na volta, a piscina e o Espaço Kids da pousada, com a família toda no mesmo quarto.",
+    descLink: { texto: "Espaço Kids", href: "/#espaco-kids" },
+    obs: "1 entrada no Aquamania por reserva e 1 criança de até 10 anos por apartamento, com 2 adultos pagantes · Válido para hospedagens em janeiro de 2027 e reservas diretas · Aquamania a 5,6 km da pousada; tempo de carro estimado pelo Google Maps, sujeito ao trânsito",
+    waMessage: "Olá, vim do site e tenho interesse na promoção Verão em Família",
+    galeria: [
+      { src: "/images/promos/aquamania-parque-aquatico-foz-do-iguacu.webp", alt: "Vista aérea dos toboáguas do parque aquático Aquamania em Foz do Iguaçu" },
+      { src: "/images/real/home/espaco-kids-mesa-atividades-pousada-cataratas-foz-do-iguacu.webp", alt: "Espaço Kids da Pousada Cataratas em Foz do Iguaçu, com brinquedos e mesa de atividades" },
+    ],
+  },
   "reveillon-2027": {
     name: "Réveillon 2027",
     // O topo da página é a arte larga da promo; `banner` fica só de reserva.

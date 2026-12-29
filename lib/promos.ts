@@ -51,7 +51,8 @@ export function vigente(p: { fim?: string }, agora: Date = new Date()): boolean 
 
 // ---------------------------- SLOT SAZONAL ----------------------------
 // Um lugar da lista roda a cada temporada: foi "Agosto Encantador", depois
-// "Setembro Encantador", "Outubro Kids", agora é "Réveillon 2027".
+// "Setembro Encantador", "Outubro Kids", "Réveillon 2027", agora é "Verão em
+// Família".
 //
 // 👉 QUANDO A VIGÊNCIA ACABAR não é preciso fazer nada: depois de `fim` o lugar
 //    passa sozinho a mostrar a promo perene (Reserva antecipada). Para tirá-la
@@ -67,14 +68,13 @@ export const PROMO_SAZONAL = {
   /** O que se mostra enquanto `ativa` for true e a vigência não tiver acabado. */
   atual: {
     key: "sazonal",
-    slug: "reveillon-2027",
-    // Sem datas de estadia fixas (não é pacote): anunciada até à noite da
-    // virada, 31/12/2026. No dia 01/01 sai sozinha da home e de /promocoes.
-    fim: "2026-12-31",
-    // O card leva a arte da promo (vertical 3/4, a mesma proporção do card:
-    // entra inteira). A miniatura da lista da home é paisagem: foto da piscina.
-    imgHome: "/images/real/home/piscina-espreguicadeiras-arvores-pousada-cataratas-foz-do-iguacu.webp",
-    imgCard: "/images/promos/reveillon-2027-capa-pousada-cataratas-foz-do-iguacu.webp",
+    slug: "verao-em-familia",
+    // Válida para hospedagens em janeiro. No dia 01/02 sai sozinha do site.
+    fim: "2027-01-31",
+    // O card leva a arte vertical 3/4 da promo (entra inteira). A miniatura da
+    // lista da home é paisagem: foto da piscina.
+    imgHome: "/images/real/home/piscina-vista-espreguicadeiras-guarda-sois-pousada-cataratas-foz-do-iguacu.webp",
+    imgCard: "/images/promos/verao-em-familia-capa-pousada-cataratas-foz-do-iguacu.webp",
     cor: "accent",
   },
 
@@ -113,6 +113,19 @@ const promos = (): Promo[] => [
     ...slotSazonal(),
     ativa: true,
     destaque: true,
+  },
+  // Ainda vigente enquanto a promo de verão já ocupa o slot sazonal: fica nas
+  // listas (não no topo da home) e no pop-up, e sai sozinha depois de `fim`.
+  // Manter a entrada: é dela que a página tira o aviso de encerrada e o noindex.
+  {
+    key: "reveillon",
+    slug: "reveillon-2027",
+    fim: "2026-12-31",
+    imgHome: "/images/real/home/piscina-espreguicadeiras-arvores-pousada-cataratas-foz-do-iguacu.webp",
+    imgCard: "/images/promos/reveillon-2027-capa-pousada-cataratas-foz-do-iguacu.webp",
+    cor: "accent",
+    ativa: true,
+    destaque: false,
   },
   {
     key: "day-use",
