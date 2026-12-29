@@ -11,7 +11,8 @@ export default function robots(): MetadataRoute.Robots {
   }
   // Dominio real: indexable, con sitemap.
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // /controle: área interna da recepção (não rastrear).
+    rules: { userAgent: "*", allow: "/", disallow: "/controle" },
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
   };

@@ -39,7 +39,8 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Excluye _next, api, assets estáticos (images, fonts) y cualquier archivo
-  // con extensión. El resto pasa por el middleware para asegurar el prefijo.
-  matcher: ["/((?!_next|api|images|fonts|favicon.ico|.*\\..*).*)"],
+  // Excluye _next, api, assets estáticos (images, fonts), el área interna
+  // /controle (sin prefijo de idioma) y cualquier archivo con extensión. El
+  // resto pasa por el middleware para asegurar el prefijo.
+  matcher: ["/((?!_next|api|images|fonts|controle(?:/|$)|favicon.ico|.*\\..*).*)"],
 };
