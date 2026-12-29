@@ -4,6 +4,7 @@ import BookingBar from "@/components/home/BookingBar";
 import PromoPopup from "@/components/home/PromoPopup";
 import Testimonials from "@/components/home/Testimonials";
 import Reconhecimento from "@/components/home/Reconhecimento";
+import OfertasCarrossel from "@/components/home/OfertasCarrossel";
 import ContatoStrip from "@/components/ContatoStrip";
 import { getProdutos, getRgCards, getTesti, tagAccent, tagDark } from "@/lib/data";
 import { isLocale, localePath } from "@/i18n/config";
@@ -11,7 +12,7 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { format } from "@/i18n/format";
 import { pageMeta } from "@/i18n/seo";
 import { bookingUrl } from "@/lib/booking";
-import { promosAtivas, promosDestaque, promoTexto, PROMO_BTN_BG } from "@/lib/promos";
+import { promosAtivas, promosCarrossel, promoTexto, PROMO_BTN_BG } from "@/lib/promos";
 import PromoCard from "@/components/promo/PromoCard";
 import { formatRating } from "@/lib/tripadvisor";
 import type { Metadata } from "next";
@@ -147,8 +148,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </section>
 
       {/* ============ OFERTAS EM DESTAQUE ============ */}
-      {/* Primeira coisa depois do hero: as promoções marcadas com `destaque`
-          em lib/promos.ts, no mesmo card usado na grelha de /promocoes. */}
+      {/* Primeira coisa depois do hero: carrossel com todas as promoções
+          vigentes (ordem em `promosCarrossel`, lib/promos.ts), no mesmo card
+          usado na grelha de /promocoes. */}
       <section className="pc-ofertas">
         <div className="pc-ofertas-head">
           <span style={{ fontFamily: "var(--font-hnc), sans-serif", fontSize: "12px", letterSpacing: ".32em", textTransform: "uppercase", color: "#C79A6A" }}>
@@ -160,8 +162,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div style={{ width: "54px", height: "1px", background: "#C79A6A", margin: "26px auto 0" }} />
         </div>
 
-        <div className="pc-ofertas-grid">
-          {promosDestaque().map((p) => (
+        <OfertasCarrossel textos={{ anterior: dict.testimonials.anterior, proximo: dict.testimonials.proximo, irPara: dict.home.ofertasIrPara }}>
+          {promosCarrossel().map((p) => (
             <PromoCard
               key={p.slug}
               promo={p}
@@ -171,7 +173,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               lang={lang}
             />
           ))}
-        </div>
+        </OfertasCarrossel>
 
         <div style={{ display: "flex", justifyContent: "center", marginTop: "52px" }}>
           <a href={localePath(lang, "/promocoes")} className="pc-ofertas-todas">

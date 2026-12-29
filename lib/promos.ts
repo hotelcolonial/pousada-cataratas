@@ -2,7 +2,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 
 // ========================= AS PROMOÇÕES DO SITE =========================
 // Este ficheiro é a ÚNICA lista de promoções. Lê-a quem precisar delas:
-//   • a secção "Ofertas especiais" no topo da home (só as `destaque`)
+//   • a secção "Ofertas especiais" no topo da home (carrossel, todas as ativas)
 //   • a lista "Confira as Promoções" mais abaixo na home (todas as ativas)
 //   • a grelha de /promocoes (todas as ativas)
 // Aqui ficam só o slug, as imagens e os interruptores; os TEXTOS de cada promo
@@ -15,8 +15,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 // 👉 PROMO COM PRAZO: `fim: "AAAA-MM-DD"` (último dia da vigência, inclusive,
 //    hora de Brasília). No dia seguinte sai sozinha da home e de /promocoes —
 //    as duas páginas regeneram-se de hora a hora (`revalidate`).
-// 👉 MUDAR QUAIS APARECEM NO TOPO DA HOME: mexer no `destaque`. São 3 cards
-//    numa linha, por isso convém manter exatamente três com `destaque: true`.
+// 👉 MUDAR A ORDEM DO CARROSSEL DA HOME: `PRIMEIRO_NO_CARROSSEL`, mais abaixo.
 // 👉 PROMO NOVA: acrescentar uma entrada aqui + o bloco de textos com a mesma
 //    `key` nos três dicionários. Os textos da página de detalhe vivem em
 //    `produtoDetails` (lib/data.ts + lib/translations).
@@ -37,8 +36,6 @@ export type Promo = {
   cor: "accent" | "dark";
   /** Anunciada na home e na grelha? */
   ativa: boolean;
-  /** Entra na secção de ofertas do topo da home? */
-  destaque: boolean;
   /** Último dia da vigência (AAAA-MM-DD, inclusive). Sem isto, não caduca. */
   fim?: string;
 };
@@ -107,15 +104,13 @@ const promos = (): Promo[] => [
     imgCard: "/images/real/home/piscina-guarda-sol-pousada-cataratas-foz-do-iguacu.webp",
     cor: "dark",
     ativa: true,
-    destaque: true,
   },
   {
     ...slotSazonal(),
     ativa: true,
-    destaque: true,
   },
   // Ainda vigente enquanto a promo de verão já ocupa o slot sazonal: fica nas
-  // listas (não no topo da home) e no pop-up, e sai sozinha depois de `fim`.
+  // listas, no carrossel da home e no pop-up, e sai sozinha depois de `fim`.
   // Manter a entrada: é dela que a página tira o aviso de encerrada e o noindex.
   {
     key: "reveillon",
@@ -125,7 +120,6 @@ const promos = (): Promo[] => [
     imgCard: "/images/promos/reveillon-2027-capa-pousada-cataratas-foz-do-iguacu.webp",
     cor: "accent",
     ativa: true,
-    destaque: false,
   },
   {
     key: "day-use",
@@ -134,7 +128,6 @@ const promos = (): Promo[] => [
     imgCard: "/images/real/home/piscina-lazer-pousada-cataratas-foz-do-iguacu.webp",
     cor: "dark",
     ativa: true,
-    destaque: false,
   },
   {
     key: "longa-estadia",
@@ -146,15 +139,24 @@ const promos = (): Promo[] => [
     imgCard: "/images/real/promocoes/restaurante-aipim-gastronomia-buffet-almoco-pousada-cataratas-foz-do-iguacu.webp",
     cor: "dark",
     ativa: true,
-    destaque: true,
   },
 ];
 
 /** As promoções anunciadas, por ordem. */
 export const promosAtivas = (): Promo[] => promos().filter((p) => p.ativa && vigente(p));
 
-/** As que abrem a home, na secção de ofertas por baixo do hero. */
-export const promosDestaque = (): Promo[] => promos().filter((p) => p.ativa && p.destaque && vigente(p));
+// Slugs que abrem o carrossel da home, por esta ordem (os que estiverem
+// vigentes). As restantes seguem na ordem da lista. Não afeta /promocoes.
+const PRIMEIRO_NO_CARROSSEL = ["reveillon-2027", "verao-em-familia"];
+
+/** O carrossel de ofertas da home, por baixo do hero: todas as vigentes. */
+export const promosCarrossel = (): Promo[] => {
+  const ativas = promosAtivas();
+  return [
+    ...PRIMEIRO_NO_CARROSSEL.flatMap((slug) => ativas.filter((p) => p.slug === slug)),
+    ...ativas.filter((p) => !PRIMEIRO_NO_CARROSSEL.includes(p.slug)),
+  ];
+};
 
 /** Data de fim (AAAA-MM-DD) da promo com este slug, se tiver prazo. */
 export function fimDaPromo(slug: string): string | undefined {
